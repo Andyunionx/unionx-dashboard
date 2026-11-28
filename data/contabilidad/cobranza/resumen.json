@@ -1,32 +1,32 @@
 {
-  "generado_en": "2026-11-28T00:48:15.621631",
+  "generado_en": "2026-11-28T14:41:44.878863",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 13281,
-  "total_monto_pendiente_clp": 687402562.0,
+  "total_documentos_pendientes": 13594,
+  "total_monto_pendiente_clp": 686827264.0,
   "monto_por_aging": {
     "+90 días": 98174582.0,
-    "1-30 días": 272890070.0,
-    "31-60 días": 175338229.0,
+    "1-30 días": 283635673.0,
+    "31-60 días": 175096457.0,
     "61-90 días": 39982440.0,
-    "Vigente": 101017241.0
+    "Vigente": 89938112.0
   },
   "monto_por_tipo": {
-    "BOLETA": 614945233.0,
+    "BOLETA": 614369935.0,
     "FACTURA": 72457329.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 163481019.0
+      "monto": 166489956.0
     },
     {
       "partner": "Cliente Kitchen Center",
-      "monto": 100325750.0
+      "monto": 102349228.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 45003853.0
+      "monto": 46870184.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -34,7 +34,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 27975000.0
+      "monto": 29026692.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -50,31 +50,27 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 15896038.0
+      "monto": 16105612.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 15410110.0
+      "monto": 16032357.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 13270140.0
-    },
-    {
-      "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
-      "monto": 11591909.0
+      "monto": 13541966.0
     },
     {
       "partner": "Lhotse Store",
-      "monto": 11099081.0
+      "monto": 11726638.0
+    },
+    {
+      "partner": "Cliente Ripley",
+      "monto": 11204455.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
       "monto": 10696349.0
-    },
-    {
-      "partner": "Cliente Ripley",
-      "monto": 10316715.0
     },
     {
       "partner": "Global Reward Solutions",
@@ -86,7 +82,7 @@
     },
     {
       "partner": "abc S.A.",
-      "monto": 6189410.0
+      "monto": 6023859.0
     },
     {
       "partner": "WALMART CHILE COM. LTDA",
@@ -95,6 +91,10 @@
     {
       "partner": "Walmart Serv. Generales Ltda.",
       "monto": 5540689.0
+    },
+    {
+      "partner": "ZZ-DUPLICADO NO USAR (usar id 16) - Cliente Mercado Libre",
+      "monto": 5155020.0
     }
   ],
   "notas_credito_count": 875,
