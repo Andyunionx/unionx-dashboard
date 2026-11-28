@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-11-28T11:27:19.381198",
+  "generado_en": "2026-11-28T22:03:04.862311",
   "mes_actual": "2026-11",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.06897522522522523,
-      "total_pickings": 10656,
-      "on_time": 736,
-      "on_time_pct": 0.06906906906906907,
-      "in_full": 10650,
-      "in_full_pct": 0.9994369369369369,
-      "both": 735,
+      "valor": 0.06565700025815334,
+      "total_pickings": 11621,
+      "on_time": 764,
+      "on_time_pct": 0.06574305137251528,
+      "in_full": 11615,
+      "in_full_pct": 0.9994836933138285,
+      "both": 763,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06645569620253164,
-      "total_pickings": 316,
+      "valor": 0.06461538461538462,
+      "total_pickings": 325,
       "on_time": 22,
-      "on_time_pct": 0.06962025316455696,
-      "in_full": 312,
-      "in_full_pct": 0.9873417721518988,
+      "on_time_pct": 0.06769230769230769,
+      "in_full": 321,
+      "in_full_pct": 0.9876923076923076,
       "both": 21,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997083485235144,
-      "ok": 13711,
-      "total": 13715,
+      "valor": 0.9997319753417314,
+      "ok": 14920,
+      "total": 14924,
       "errores": 4,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.890472027972028,
-      "total_so": 11454,
-      "total_con_pickings": 11440,
-      "cumplidos": 10187,
+      "valor": 0.9155449770190414,
+      "total_so": 12198,
+      "total_con_pickings": 12184,
+      "cumplidos": 11155,
       "parciales": 18,
-      "sin_iniciar": 1235,
+      "sin_iniciar": 1011,
       "error": null
     },
     "oct_30d": {
-      "valor": 23.374350997519016,
-      "n_orders": 10838,
+      "valor": 23.193432361628478,
+      "n_orders": 11812,
       "min_h": 0.0002777777777777778,
       "max_h": 659.6175,
-      "mediana_h": 5.259166666666666,
+      "mediana_h": 6.858055555555556,
       "detalle": [
         {
           "so": "S308091",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 12756,
+      "lineas": 13968,
       "mes": "2026-11",
       "error": null
     },
@@ -373,14 +373,14 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 19,
-          "tarde": 19,
+          "total": 21,
+          "tarde": 21,
           "on_time_pct": 0.0
         },
         {
           "cliente": "Global Reward Solutions",
-          "total": 61,
-          "tarde": 61,
+          "total": 64,
+          "tarde": 64,
           "on_time_pct": 0.0
         },
         {
@@ -391,8 +391,8 @@
         },
         {
           "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
-          "total": 4,
-          "tarde": 4,
+          "total": 5,
+          "tarde": 5,
           "on_time_pct": 0.0
         },
         {
@@ -415,9 +415,9 @@
         },
         {
           "cliente": "Cliente Mercado Libre",
-          "total": 24,
-          "tarde": 21,
-          "on_time_pct": 0.125
+          "total": 25,
+          "tarde": 22,
+          "on_time_pct": 0.12
         },
         {
           "cliente": "Cencosud Retail S.A",
@@ -8434,31 +8434,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.06897522522522523,
-      "total_pickings": 10656,
-      "on_time": 736,
-      "on_time_pct": 0.06906906906906907,
-      "in_full": 10650,
-      "in_full_pct": 0.9994369369369369,
-      "both": 735,
+      "valor": 0.06565700025815334,
+      "total_pickings": 11621,
+      "on_time": 764,
+      "on_time_pct": 0.06574305137251528,
+      "in_full": 11615,
+      "in_full_pct": 0.9994836933138285,
+      "both": 763,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06645569620253164,
-      "total_pickings": 316,
+      "valor": 0.06461538461538462,
+      "total_pickings": 325,
       "on_time": 22,
-      "on_time_pct": 0.06962025316455696,
-      "in_full": 312,
-      "in_full_pct": 0.9873417721518988,
+      "on_time_pct": 0.06769230769230769,
+      "in_full": 321,
+      "in_full_pct": 0.9876923076923076,
       "both": 21,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997083485235144,
-      "ok": 13711,
-      "total": 13715,
+      "valor": 0.9997319753417314,
+      "ok": 14920,
+      "total": 14924,
       "errores": 4,
       "error": null
     }
