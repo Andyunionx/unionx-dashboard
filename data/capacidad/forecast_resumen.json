@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-11-28T20:51:10.895065",
+  "generado_en": "2026-11-29T01:45:43.375177",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -14,16 +14,16 @@
     "posiciones_ocupadas_hoy": 736,
     "posiciones_libres_hoy": 641,
     "pct_ocupacion_hoy": 53.4,
-    "m3_stock_calculado": 775.8
+    "m3_stock_calculado": 774.4
   },
   "pico_proyectado": {
-    "fecha": "2026-11-28",
-    "posiciones_ocupadas": 736.0,
-    "pct_ocupacion": 53.4
+    "fecha": "2026-11-29",
+    "posiciones_ocupadas": 727.5,
+    "pct_ocupacion": 52.8
   },
   "minimo_proyectado": {
     "fecha": "2027-01-27",
-    "posiciones_ocupadas": 584.4,
+    "posiciones_ocupadas": 584.5,
     "pct_ocupacion": 42.4
   },
   "primer_critico": null,
@@ -56,18 +56,18 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 45.6,
-  "pallets_total_salientes_horizonte": 151.6,
+  "pallets_total_salientes_horizonte": 151.5,
   "m3_total_entrante_horizonte": 54.7,
-  "m3_total_saliente_horizonte": 181.9,
+  "m3_total_saliente_horizonte": 181.8,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 780,
     "sku_fallback": 6,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 68536.0,
-    "demanda_cumplida_unidades": 17041.0,
-    "demanda_no_cubierta_unidades_total": 51495.0,
-    "pct_demanda_cumplida": 24.9,
+    "demanda_cumplida_unidades": 17031.0,
+    "demanda_no_cubierta_unidades_total": 51505.0,
+    "pct_demanda_cumplida": 24.8,
     "sku_sin_match_stock_count": 37,
     "top_no_cubiertos": [
       {
@@ -77,7 +77,7 @@
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 15060.0,
+        "unid_no_cubiertas": 15062.0,
         "sin_match_stock": true
       },
       {
@@ -102,7 +102,7 @@
       },
       {
         "sku": "SMBATSAV9-CR",
-        "unid_no_cubiertas": 327.0,
+        "unid_no_cubiertas": 328.0,
         "sin_match_stock": true
       },
       {
@@ -117,7 +117,7 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 246.0,
+        "unid_no_cubiertas": 247.0,
         "sin_match_stock": true
       },
       {
@@ -152,6 +152,11 @@
       },
       {
         "sku": "1650302269777",
+        "unid_no_cubiertas": 86.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "1650301031879",
         "unid_no_cubiertas": 85.0,
         "sin_match_stock": true
       },
@@ -161,13 +166,8 @@
         "sin_match_stock": true
       },
       {
-        "sku": "1650301031879",
-        "unid_no_cubiertas": 84.0,
-        "sin_match_stock": true
-      },
-      {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 73.0,
+        "unid_no_cubiertas": 75.0,
         "sin_match_stock": true
       }
     ],
