@@ -194,9 +194,19 @@ print(f"candidatos (reglas Max): {len(cand)} · manuales: {len(manuales)}")
 
 marcas = collections.defaultdict(list)   # estado_nc -> ticket ids
 por_oc = collections.defaultdict(list)
+# Andrés, 29-nov: el Portal Postventa deja la nota «Cambio aprobado — despachar» cuando aprueba un
+# cambio. Si el ticket la tiene, no se emite NC aunque diga «Devolución» (4 NC mal emitidas, 18-24 nov).
+con_nota_cambio = set()
+_ids = [c["t"]["id"] for c in cand]
+for i in range(0, len(_ids), 500):
+    con_nota_cambio |= {m["res_id"] for m in ex("mail.message", "search_read",
+                        [("model", "=", "helpdesk.ticket"), ("res_id", "in", _ids[i:i+500]), ("body", "ilike", "Cambio aprobado")],
+                        fields=["res_id"], limit=5000)}
 for c in cand:
     tid = c["t"]["id"]
-    if not c["oc"]:
+    if tid in con_nota_cambio:
+        marcas["revisar"].append((tid, "nota «Cambio aprobado» del portal: confirmar si es cambio o devolución"))
+    elif not c["oc"]:
         marcas["revisar"].append((tid, "sin Nº de orden"))
     elif not c["prod"] or not c["qty"]:
         marcas["revisar"].append((tid, "sin producto/cantidad"))

@@ -31,6 +31,8 @@ Reglas (Max, correo 17-sep-2026, confirmadas 22-sep; complemento de Andrés 05-o
   Max, 9-nov (pulso 46): fuera del agente de forma permanente los tickets creados en 2025 (la
   boleta venció hace rato) y las devoluciones masivas de Paris («-Masivo» en el título: se
   ingresan por registro, sin OC).
+  Andrés, 29-nov: recepcionado exige también «F. recepción PV» en tickets desde el 01-nov (el portal llena «Estado» al crear el
+  ticket); y el agente no emite si el ticket tiene la nota del portal «Cambio aprobado».
   Andrés, 25-nov: las DEVOLUCIONES de Kitchen Center pasan al agente (cada pedido tiene su
   boleta, como un marketplace; a mano quedaban sin NC y sin devolución de inventario). Sus
   «Cambio» siguen fuera (regla 1) hasta que Max confirme cómo los usa en ese canal.
@@ -54,6 +56,7 @@ _CANON = {c.lower(): c for c in (CANALES_AUTOMATICOS | CANALES_WEB_AUTOMATICOS |
                                   | CANALES_FIDELIZACION | CANALES_DISTRIBUCION | {CANAL_KITCHEN})}
 RE_PV_TITULO = re.compile(r"\bPV\s*[#\-_]?\s*\d{3,}", re.I)
 TICKETS_DESDE = "2026-01-01"                      # Max, 9-nov: los de 2025 quedan fuera
+RECEPCION_FECHA_DESDE = "2026-11-01"              # Andrés, 29-nov: desde aquí se exige F. recepción PV
 RE_MASIVO = re.compile(r"-\s*masivo\b", re.I)     # Max, 9-nov: devoluciones masivas Paris, sin OC
 
 # Buckets de clasificación de un ticket
@@ -132,6 +135,10 @@ def clasificar(t):
     estado = texto(t, "Estado")
     if estado not in ESTADOS_RECEPCIONADO:
         return NO_RECEPCIONADO, estado or "(vacío)"
+    # Andrés, 29-nov: el Portal Postventa llena «Estado» al crear el ticket, antes de que llegue el
+    # producto (4 NC emitidas en cambios, 18 y 24-nov). Recepcionado = con F. recepción PV.
+    if str(t.get("create_date") or "")[:10] >= RECEPCION_FECHA_DESDE and not prop(t, "F. recepción PV"):
+        return NO_RECEPCIONADO, "sin F. recepción PV"
     if texto(t, "Aplica Reembolso") == "No":
         return SIN_REEMBOLSO, "Aplica Reembolso = No"
     return CANDIDATO, estado
