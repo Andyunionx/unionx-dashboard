@@ -19,6 +19,24 @@ except ImportError:
 from app.core.odoo_client import OdooClient
 from app.services.base_service import BaseOdooService
 
+# Envíos y pedidos boleteados a mano (equipo Website, 30-nov-2026, caso de Gabriela): traen el pedido web en
+# «Referencia Cliente» (client_order_ref) y no en channel_order_reference. Prefijos de las tiendas propias: # = unionx.cl,
+# LH = Lhotse, SH = Simplit (verificado en el RAW jun–nov). Lokal también numera con #, pero su cliente está en la Maestra
+# y su canal no pasa por esta regla.
+_REF_WEB_CLIENTE = re.compile(r'^\s*(#|LH|SH)\s?-?(\d+)\s*$', re.IGNORECASE)
+_CANALES_WEB = {'UnionX web', 'Lhotse web', 'Simplit web'}
+
+
+def _ref_web(orden) -> str:
+    """channel_order_reference; si viene vacío, la Referencia Cliente cuando tiene forma de pedido web (#123, LH123, SH123)."""
+    if not orden:
+        return ''
+    ch = str(orden.get('channel_order_reference') or '').strip()
+    if ch:
+        return ch
+    m = _REF_WEB_CLIENTE.match(str(orden.get('client_order_ref') or ''))
+    return f"{m.group(1).upper()}{m.group(2)}" if m else ''
+
 
 def _pedido_limpio(name):
     """Normaliza la columna 'Pedido' (col E del RAW). En la facturación manual el nombre
@@ -996,6 +1014,12 @@ class VentasService(BaseOdooService):
             # "Cliente X" (dropship), si no -> "UnionX B2B". Evita ventas sin canal.
             if not canal and partner_name:
                 pn = str(partner_name).strip().lower()
+                ref = str(channel_ref or '').upper()
+                # pedido boleteado a mano con la referencia del pedido web (30-nov-2026): canal de la tienda del prefijo
+                if _REF_WEB_CLIENTE.match(ref):
+                    return 'Lhotse web' if ref.startswith('LH') else ('Simplit web' if ref.startswith('SH') else 'UnionX web')
+                if pn == 'lhotse store':
+                    return 'Lhotse web'
                 canal = 'UnionX web' if pn.startswith('cliente ') else 'UnionX B2B'
             return canal
 
@@ -1343,7 +1367,7 @@ class VentasService(BaseOdooService):
             # Resolver canal (B2B website -> cliente Maestra -> fallback channel_raw)
             partner_name = orden.get('partner_id', [None, ''])[1] if orden.get('partner_id') else ''
             channel_raw_odoo = orden.get('channel', '') or ''
-            channel_ref_odoo = orden.get('channel_order_reference', '') or ''
+            channel_ref_odoo = _ref_web(orden)
             website_name = ''
             if orden.get('website_id'):
                 w = orden['website_id']
@@ -1435,7 +1459,7 @@ class VentasService(BaseOdooService):
                     'Documento': factura.get('name', '') if factura else '',
                     'Fecha Documento': factura.get('invoice_date', '') if factura else '',
                     'Pedido': _pedido_limpio(orden.get('name', '')),
-                    'Pedido Marketplace': orden.get('channel_order_reference', '') or '',
+                    'Pedido Marketplace': (orden.get('channel_order_reference', '') or '') or (channel_ref_odoo if canal_raw in _CANALES_WEB else ''),
                     'Yuju Pack Id': orden.get('yuju_pack_id', '') or '',
                     'Ref Cliente': orden.get('client_order_ref', '') or '',
                     'Estado Pedido': orden.get('state', ''),
@@ -1638,7 +1662,7 @@ class VentasService(BaseOdooService):
                         canal_nc = _resolver_canal(
                             partner_nc,
                             (orden_orig.get('channel') if orden_orig else '') or '',
-                            (orden_orig.get('channel_order_reference') if orden_orig else '') or '',
+                            _ref_web(orden_orig),
                             '',
                             _pl_nc[1] if isinstance(_pl_nc, (list, tuple)) and len(_pl_nc) > 1 else ''
                         )
