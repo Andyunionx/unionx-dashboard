@@ -1166,6 +1166,22 @@ class VentasService(BaseOdooService):
             try:
                 _tr = pd.read_csv(self.planillas_dir / 'tarifario_recibelo.csv')
                 _rec_zona = {str(r['comuna_norm']): float(r['tarifa']) for _, r in _tr.iterrows()}
+                _rec_zona_tipo = {str(r['comuna_norm']): str(r['zona']) for _, r in _tr.iterrows()}
+                # Desde el 1-sep-2026 Recíbelo cobra por talla (base por zona + recargo por talla; plantilla de reglas de
+                # Gabriela 27-nov-2026, Same Day, neto). Talla del pedido = la mayor de sus SKU según la talla que Recíbelo cobró
+                # por ese SKU en sep–oct (recibelo_talla_sku.csv); SKU sin historial = S (77% de los envíos reales son S; las medidas
+                # de caja embalada de Odoo sobrestiman la talla). Next Day (desde 13-nov) no se distingue en Odoo: va como Same Day.
+                _REC_DESDE_TALLA = '2026-09-01'
+                _rec_tt = {}
+                _rec_talla = {}
+                _ORDEN_T = ['S', 'L', 'XL', '3XL', '5XL']
+                try:
+                    _tt = pd.read_csv(self.planillas_dir / 'recibelo_tarifa_talla.csv')
+                    _rec_tt = {(str(r['zona']), str(r['talla'])): float(r['tarifa']) for _, r in _tt.iterrows()}
+                    _ts = pd.read_csv(self.planillas_dir / 'recibelo_talla_sku.csv', dtype={'sku': str})
+                    _rec_talla = {str(r['sku']).strip(): str(r['talla']) for _, r in _ts.iterrows()}
+                except Exception as _e2:
+                    print(f"  [envio] Recíbelo por talla omitido: {type(_e2).__name__}: {_e2}")
                 _rr = pd.read_csv(self.planillas_dir / 'recibelo_recargo_sku.csv', dtype={'sku': str})
                 _rec_recargo = {str(r['sku']).strip(): float(r['recargo']) for _, r in _rr.iterrows()}
                 _REC_RECARGO_DEF = 371.0
@@ -1179,8 +1195,13 @@ class VentasService(BaseOdooService):
                     _cn = _comuna_orden.get(_oid, '')
                     _cn = _COM_ALIAS.get(_cn, _cn)
                     if _cn in _rec_zona:
-                        _rc = max([_rec_recargo.get(x, 0.0) for x in _sks] or [0.0])
-                        _envio_orden_rec[_oid] = _rec_zona[_cn] + (_rc if _rc else _REC_RECARGO_DEF)
+                        _fo = str((ordenes_dict.get(_oid) or {}).get('date_order') or '')[:10]
+                        if _rec_tt and _fo >= _REC_DESDE_TALLA:
+                            _tl = max([_ORDEN_T.index(_rec_talla.get(x, 'S')) for x in _sks if x and not x.startswith('Delivery')] or [0])
+                            _envio_orden_rec[_oid] = _rec_tt.get((_rec_zona_tipo.get(_cn, 'CENTRO'), _ORDEN_T[_tl]), _rec_zona[_cn])
+                        else:
+                            _rc = max([_rec_recargo.get(x, 0.0) for x in _sks] or [0.0])
+                            _envio_orden_rec[_oid] = _rec_zona[_cn] + (_rc if _rc else _REC_RECARGO_DEF)
                 print(f"  [envio] Recíbelo {len(_rec_zona)} comunas RM · {len(_rec_recargo)} SKUs con recargo · {len(_envio_orden_rec)} pedidos en cobertura")
             except Exception as _e:
                 print(f"  [envio] Recíbelo omitido: {type(_e).__name__}: {_e}")
