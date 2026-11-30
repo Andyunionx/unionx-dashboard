@@ -255,6 +255,24 @@ def enriquecer_cmr_df(df: pd.DataFrame) -> pd.DataFrame:
             n_ref += origen == 'ref'; n_fs += origen == 'fs'
             break
     print(f"   [CMR] {n} filas enriquecidas (por ref #: {n_ref}, por fecha+sku: {n_fs}), venta bruta +${total:,.0f}", flush=True)
+
+    # Segunda pasada (Andrés 30-nov-2026): líneas web a $0 de un pedido que SÍ está en el Sheet pero con otro SKU
+    # (regalo o variante dentro del canje; el Sheet trae un SKU por pedido). Antes quedaban en la web a $0 con su costo y
+    # golpeaban el margen de las webs. Pasan a CMR con venta $0 y su costo (es costo del canje). No toca líneas con venta
+    # ni líneas de envío.
+    if tiene_pm:
+        nombres = {str(x).strip() for x in df_cmr['cmr_name'] if str(x).strip()}
+        envio = df['sku'].astype(str).str.contains('elivery|nvio', case=False, na=False)
+        if 'es_despacho' in df.columns:
+            envio = envio | df['es_despacho'].map(lambda v: str(v).strip().lower() in ('true', '1', 'si', 'sí'))
+        resto = [i for i in df.index[cand_mask & ~envio]
+                 if i not in asignados and str(df.at[i, 'pedido_marketplace']).strip() in nombres]
+        for i in resto:
+            _aplicar(i, {'venta_neta': 0.0, 'venta_bruta': 0.0})
+            asignados.add(i)
+        if resto:
+            costo_r = float(pd.to_numeric(df.loc[resto, 'costo_total'], errors='coerce').fillna(0).sum())
+            print(f"   [CMR] {len(resto)} líneas a $0 del mismo pedido CMR con otro SKU pasan a CMR (costo ${costo_r:,.0f})", flush=True)
     sin_monto = df_cmr['venta_bruta'].apply(_n).eq(0)
     if sin_monto.any():
         _m = df_cmr.loc[sin_monto, 'fecha'].apply(lambda d: d.strftime('%Y-%m') if hasattr(d, 'strftime') else '?').value_counts().to_dict()
