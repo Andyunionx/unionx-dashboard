@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-11-29T21:11:50.975494",
+  "generado_en": "2026-11-30T02:19:14.443787",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -14,16 +14,16 @@
     "posiciones_ocupadas_hoy": 733,
     "posiciones_libres_hoy": 644,
     "pct_ocupacion_hoy": 53.2,
-    "m3_stock_calculado": 770.4
+    "m3_stock_calculado": 768.0
   },
   "pico_proyectado": {
-    "fecha": "2026-11-29",
-    "posiciones_ocupadas": 733.0,
-    "pct_ocupacion": 53.2
+    "fecha": "2026-11-30",
+    "posiciones_ocupadas": 723.3,
+    "pct_ocupacion": 52.5
   },
   "minimo_proyectado": {
     "fecha": "2027-01-27",
-    "posiciones_ocupadas": 579.8,
+    "posiciones_ocupadas": 580.2,
     "pct_ocupacion": 42.1
   },
   "primer_critico": null,
@@ -56,19 +56,19 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 45.6,
-  "pallets_total_salientes_horizonte": 153.2,
+  "pallets_total_salientes_horizonte": 152.8,
   "m3_total_entrante_horizonte": 54.7,
-  "m3_total_saliente_horizonte": 183.8,
+  "m3_total_saliente_horizonte": 183.4,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 780,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 66837.0,
-    "demanda_cumplida_unidades": 17387.0,
-    "demanda_no_cubierta_unidades_total": 49450.0,
+    "demanda_cumplida_unidades": 17363.0,
+    "demanda_no_cubierta_unidades_total": 49474.0,
     "pct_demanda_cumplida": 26.0,
-    "sku_sin_match_stock_count": 37,
+    "sku_sin_match_stock_count": 38,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
@@ -77,7 +77,7 @@
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 13214.0,
+        "unid_no_cubiertas": 13215.0,
         "sin_match_stock": true
       },
       {
@@ -122,7 +122,7 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 263.0,
+        "unid_no_cubiertas": 264.0,
         "sin_match_stock": true
       },
       {
@@ -132,7 +132,7 @@
       },
       {
         "sku": "LHSHNUCO-PK",
-        "unid_no_cubiertas": 229.0,
+        "unid_no_cubiertas": 230.0,
         "sin_match_stock": true
       },
       {
@@ -152,7 +152,7 @@
       },
       {
         "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 104.0,
+        "unid_no_cubiertas": 106.0,
         "sin_match_stock": true
       },
       {
@@ -162,7 +162,7 @@
       },
       {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 93.0,
+        "unid_no_cubiertas": 94.0,
         "sin_match_stock": true
       },
       {
