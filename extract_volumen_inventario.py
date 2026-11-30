@@ -42,7 +42,12 @@ OUT_RESUMEN = OUT_DIR / "volumen_inventario_hist_resumen.json"
 # KPI semanal tenga la semana anterior fresca. state="done" ya garantiza
 # pickings cerrados; 2 días cubre ajustes/devoluciones en vuelo sin perder
 # frescura. (Antes 7 días era muy conservador y dejaba el WMS ~1 semana atrás.)
-DIAS_BUFFER_VIVO = 2
+# 30-nov-2026: 2 -> 0, corte = hoy 00:00 UTC (date_done de Odoo está en UTC):
+# entra hasta ayer ~21:00 hora Chile. Con 2 días, el Pulso KPI del lunes salía
+# sin vie-sáb-dom de la semana que reporta (el del 23-29 nov tenía solo lun-jue).
+# Se mantiene el corte por FECHA (no por hora) porque _ops_pedidos_helper y
+# _ops_wms_helper empalman el tramo vivo de Odoo a partir de esa fecha.
+DIAS_BUFFER_VIVO = 0
 
 # Ubicaciones de las bodegas de fulfillment de marketplaces (ML, Falabella,
 # Paris, Ripley, Walmart, Entel). Los despachos DESDE estas bodegas los ejecuta
@@ -140,7 +145,7 @@ def main():
           flush=True)
 
     # Rango: desde hace N meses, hasta hace 7 días (buffer vivo)
-    hasta_dt = datetime.now() - timedelta(days=DIAS_BUFFER_VIVO)
+    hasta_dt = datetime.utcnow() - timedelta(days=DIAS_BUFFER_VIVO)
     desde_dt = (datetime.now().replace(day=1)
                 - timedelta(days=args.meses * 31))
     desde = desde_dt.strftime("%Y-%m-%d")

@@ -25,7 +25,7 @@ AZ = "#1F4E79"; UNX = "#4884FC"; GR = "#EBF0F8"; VE = "#16a34a"; RO = "#dc2626";
 def clp(n): return "$" + "{:,.0f}".format(n).replace(",", ".")
 def miles(n): return "{:,.0f}".format(n).replace(",", ".")
 
-PERS_DEFAULT, HRS_PERS_DEFAULT = 5, 42.0  # semana normal = 210 h-pers
+PERS_DEFAULT, HRS_PERS_DEFAULT = 6, 42.0  # semana normal = 252 h-pers (6 personas, Andrés 30-nov-2026; antes 5)
 # Mes de referencia = mes anterior cerrado (regla: mes actual − 1). Dinámico.
 _REF = datetime.date.today().replace(day=1) - datetime.timedelta(days=1)
 MES_REF, YEAR_REF = _REF.month, _REF.year
@@ -47,6 +47,10 @@ HORAS_SEMANA = {
     "2026-07-13/2026-07-19": 132.0,  # S29: 4 pers, feriado jue 16 → 4x(9+9+9+6)
     "2026-07-20/2026-07-26": 168.0,  # S30: 4 pers x 42
     "2026-07-27/2026-08-02": 168.0,  # S31: 4 pers x 42 (Jul 27-31)
+    # Black 2026 (plan de Andrés, 6 personas): L-J 9 h + V 6 h = 252, + sáb 28 4x5 + dom 29 3x5
+    "2026-11-23/2026-11-29": 287.0,
+    # lun 30 y mar 1 6x12 + mié 2 y jue 3 6x9 + vie 4 6x6 (POR CONFIRMAR con lo real)
+    "2026-11-30/2026-12-06": 288.0,
 }
 def horas_de(sem_str): return HORAS_SEMANA.get(sem_str, PERS_DEFAULT * HRS_PERS_DEFAULT)
 
@@ -60,7 +64,21 @@ def _wlbl(p): return f"{p.start_time:%d}-{p.end_time:%d} {p.end_time:%b}"
 # -- WMS (Odoo) por semana ---------------------------------------------------
 wms = pd.read_parquet(ROOT / "data/operaciones/volumen_inventario_hist.parquet")
 wms["fecha_done"] = pd.to_datetime(wms["fecha_done"])
+# Odoo entrega date_done en UTC: pasar a hora de Chile para que el corte de la
+# semana (domingo 24:00) sea el de la bodega y no 3-4 h antes.
+if wms["fecha_done"].dt.tz is None:
+    wms["fecha_done"] = (wms["fecha_done"].dt.tz_localize("UTC")
+                         .dt.tz_convert("America/Santiago").dt.tz_localize(None))
 wms["sem"] = wms["fecha_done"].dt.to_period("W-SUN")
+# Movimientos que son registro y no trabajo de la bodega (30-nov-2026):
+#  - devoluciones a proveedor (destino Partners/Vendors): p. ej. CA1/OUT/306438-39,
+#    6.296 botellas HydroCore duplicadas devueltas en el sistema a Topwill el 23-nov.
+#  - re-registro de una salida ya contada: CA1/OUT/306453 (Pro Gift, 3.000 u; la salida
+#    física fue CA1/OUT/305666 el 18-nov, reversada y rehecha en Odoo el 23-nov).
+EXCLUIR_PICKINGS = ("CA1/OUT/306453",)
+_es_registro = (wms["location_dest"].fillna("").str.contains("Vendors")
+                | wms["name"].isin(EXCLUIR_PICKINGS))
+wms = wms[~_es_registro]
 # Traslados masivos de stock de terceros/relacionadas: no son trabajo normal del equipo y
 # distorsionan volumen, productividad y COP (Andrés 2-nov-2026: Dinasty, como La Vinoteca).
 # Ej.: CA1/OUT/299530 a Dinasty, 34.012 u el 22-oct → octubre pasaba de ~30,9 mil a 67,7 mil u.
@@ -81,14 +99,30 @@ def _filt(df, k):
     if k == "pick": return df[df["picking_type_name"].isin(PICKS)]
     return df[df["picking_type_name"].str.contains("Delivery Orders", na=False)
               & df["picking_type_name"].str.contains("Carrascal", na=False)]
+# Régimen de cada entrega (30-nov-2026, OK Andrés): B2C = despacho unitario
+# (<= UDS_MAX_B2C u por despacho); bulk = B2B, distribución y reposición a Full
+# (por caja). Proxy por tamaño: el WMS no trae el canal.
+UDS_MAX_B2C = 10
+def _vol(d):
+    e = _filt(d, "ent")
+    bulk = (e["n_unidades"] > UDS_MAX_B2C)
+    if "categoria_wms" in e.columns:
+        bulk = bulk | (e["categoria_wms"] == "reposicion_fulfillment")
+    return dict(upick=_filt(d, "pick")["n_unidades"].sum(), pent=len(e),
+                uent=e["n_unidades"].sum(),
+                ub2c=e.loc[~bulk, "n_unidades"].sum(), ubulk=e.loc[bulk, "n_unidades"].sum())
 def wms_sem(sem):
-    d = wms[wms["sem"] == sem]
-    return dict(upick=_filt(d, "pick")["n_unidades"].sum(), pent=len(_filt(d, "ent")),
-                uent=_filt(d, "ent")["n_unidades"].sum())
+    return _vol(wms[wms["sem"] == sem])
 wa, wp = wms_sem(W_ACT), wms_sem(W_PREV)
+# Frescura: si el WMS no llega al cierre de la semana, el pulso lo dice arriba.
+# (30-nov-2026: el pulso del 23-29 nov salió con datos solo hasta el jueves 26.)
+WMS_HASTA = wms["fecha_done"].max()
+_falta_h = (W_ACT.end_time - WMS_HASTA).total_seconds() / 3600
+SEM_INCOMPLETA = _falta_h > 12
+_DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+WMS_HASTA_LBL = f"{_DIAS[WMS_HASTA.weekday()]} {WMS_HASTA:%d-%m %H:%M}"
 wmay = wms[(wms["fecha_done"].dt.year == YEAR_REF) & (wms["fecha_done"].dt.month == MES_REF)]
-wmay_v = dict(upick=_filt(wmay, "pick")["n_unidades"].sum(), pent=len(_filt(wmay, "ent")),
-              uent=_filt(wmay, "ent")["n_unidades"].sum())
+wmay_v = _vol(wmay)
 
 # -- Mes en curso: acumulado por SEMANAS CERRADAS (alinea uds + horas) --------
 MES_ACT, YEAR_ACT = _hoy.month, _hoy.year
@@ -99,8 +133,7 @@ MES_ACT_LBL = MESES.get(MES_ACT, str(MES_ACT)).capitalize()
 SEM_MES = [p for p in sorted(set(wms["sem"].dropna().unique()))
            if p <= W_ACT and p.end_time.month == MES_ACT and p.end_time.year == YEAR_ACT]
 wmes = wms[wms["sem"].isin(SEM_MES)]
-wmes_v = dict(upick=_filt(wmes, "pick")["n_unidades"].sum(), pent=len(_filt(wmes, "ent")),
-              uent=_filt(wmes, "ent")["n_unidades"].sum())
+wmes_v = _vol(wmes)
 h_mes = sum(horas_de(_key(p)) for p in SEM_MES)
 n_sem_mes = len(SEM_MES)
 
@@ -141,6 +174,17 @@ def cp(ped): return costo_sem / ped if ped else 0
 # operacional del mes de referencia → comparación consistente (COP/unidad movida).
 copu_a, copu_p, copu_may = cu(wa["uent"]), cu(wp["uent"]), (costo_mes / wmay_v["uent"] if wmay_v["uent"] else 0)
 copp_a, copp_p, copp_may = cp(wa["pent"]), cp(wp["pent"]), (costo_mes / wmay_v["pent"] if wmay_v["pent"] else 0)
+# COP por régimen: el costo se reparte en «unidades equivalentes» = B2C + PESO_BULK × bulk.
+# PESO_BULK = 0,53 = COP/u B2B ÷ COP/u B2C del costeo ABC de mayo-2026 ($1.003 / $1.888):
+# una unidad bulk consume ~la mitad que una B2C. COP B2C = costo ÷ uds equivalentes;
+# COP bulk = PESO_BULK × COP B2C. Así B2C × COP B2C + bulk × COP bulk = costo total.
+PESO_BULK = 0.53
+def cop_reg(costo, v):
+    eq = v["ub2c"] + PESO_BULK * v["ubulk"]
+    if not eq: return 0, 0
+    return costo / eq, PESO_BULK * costo / eq
+(copb_a, copk_a), (copb_p, copk_p) = cop_reg(costo_sem, wa), cop_reg(costo_sem, wp)
+copb_may, copk_may = cop_reg(costo_mes, wmay_v)
 pctv_a = costo_sem / vna * 100 if vna else 0
 pctv_p = costo_sem / vnp * 100 if vnp else 0
 pctv_may = costo_mes / vn_may * 100 if vn_may else 0
@@ -186,6 +230,8 @@ def rop(i, lbl, a, p, mes, may):
 op_tbl = f'<table style="width:100%;border-collapse:collapse;">{HOP}' + \
     rop(0, "Uds pickeadas", wa["upick"], wp["upick"], wmes_v["upick"], wmay_v["upick"]) + \
     rop(1, "Uds entregadas", wa["uent"], wp["uent"], wmes_v["uent"], wmay_v["uent"]) + \
+    rop(0, "&nbsp;&nbsp;· B2C (unitario)", wa["ub2c"], wp["ub2c"], wmes_v["ub2c"], wmay_v["ub2c"]) + \
+    rop(1, "&nbsp;&nbsp;· Bulk (B2B y Full)", wa["ubulk"], wp["ubulk"], wmes_v["ubulk"], wmay_v["ubulk"]) + \
     rop(0, "Pedidos despachados", wa["pent"], wp["pent"], wmes_v["pent"], wmay_v["pent"]) + \
     rop(1, "Horas (h·pers)", h_act, h_prev, h_mes, HORAS_MES_REF) + "</table>"
 
@@ -203,15 +249,21 @@ _p1 = lambda x: f"{x:.1f}"
 ef_tbl = f'<table style="width:100%;border-collapse:collapse;">{HEF}' + \
     reff(0, "Productividad (uds pick/h)", prod_a, prod_p, prod_mes, prod_may, _p1, True) + \
     reff(1, "COP / unidad", copu_a, copu_p, None, copu_may, clp, False) + \
+    reff(0, "&nbsp;&nbsp;· COP / unidad B2C", copb_a, copb_p, None, copb_may, clp, False) + \
+    reff(1, "&nbsp;&nbsp;· COP / unidad bulk", copk_a, copk_p, None, copk_may, clp, False) + \
     reff(0, "COP / pedido", copp_a, copp_p, None, copp_may, clp, False) + \
     reff(1, "% Costo / venta", None, None, None, pctv_may, lambda x: f"{x:.1f}%", False) + "</table>"
 
 otif_txt = " → ".join(f"{m[-2:]} {v:.1f}%" for m, v in otif_ser) if otif_ser else "s/d"
 otif_dir = (f"{DN} cayendo" if (otif_ser and otif_ser[-1][1] < otif_ser[0][1]) else "➡️ estable")
 
+BANNER = (f'<div style="margin-top:8px;padding:8px 10px;background:#FEF2F2;border-left:4px solid {RO};'
+          f'font-size:13px;color:{RO};"><b>Semana incompleta:</b> el WMS llega solo hasta el {WMS_HASTA_LBL}. '
+          'Volumen, productividad y COP de la semana no son comparables.</div>') if SEM_INCOMPLETA else ""
 html = f"""<div style="font-family:Arial,sans-serif;color:#222;max-width:740px;line-height:1.5;">
 <h2 style="color:{AZ};margin-bottom:2px;">\U0001f4c8 Pulso KPI Operacional — Semanal</h2>
-<div style="color:#64748b;font-size:12px;">Semana <b>{lbl_a}</b> · vs semana anterior {lbl_p} · vs {MES_REF_LBL} (mes)</div>
+<div style="color:#64748b;font-size:12px;">Semana <b>{lbl_a}</b> · vs semana anterior {lbl_p} · vs {MES_REF_LBL} (mes) · WMS al {WMS_HASTA_LBL}</div>
+{BANNER}
 
 <h3 style="color:{AZ};border-bottom:2px solid {GR};padding-bottom:3px;margin-top:16px;">Operación</h3>
 {op_tbl}
@@ -220,7 +272,8 @@ html = f"""<div style="font-family:Arial,sans-serif;color:#222;max-width:740px;l
 <h3 style="color:{AZ};border-bottom:2px solid {GR};padding-bottom:3px;margin-top:16px;">Eficiencia (vs {MES_REF_LBL} mes)</h3>
 {ef_tbl}
 <div style="font-size:11px;color:{GR2};">Productividad = uds pickeadas / horas reales de la semana (bench {BENCH} uds/h).
-COP = costo op prorrateado ({clp(costo_mes)}/mes ÷ 4,33 = {clp(costo_sem)}/sem) ÷ <b>unidades MOVIDAS por la bodega</b> (WMS, no venta — la venta del mes en curso lagea; sin traslados masivos de Dinasty y La Vinoteca). Comparación consistente vs {MES_REF_LBL} (mismo denominador operacional).
+COP = costo op prorrateado ({clp(costo_mes)}/mes ÷ 4,33 = {clp(costo_sem)}/sem) ÷ <b>unidades MOVIDAS por la bodega</b> (WMS, no venta — la venta del mes en curso lagea; sin traslados masivos de Dinasty y La Vinoteca ni devoluciones a proveedor). El costo es fijo: no incluye horas extra de eventos. Comparación consistente vs {MES_REF_LBL} (mismo denominador operacional).
+COP por régimen: el costo se reparte en unidades equivalentes (1 u bulk = 0,53 u B2C, costeo ABC); B2C = despachos de hasta {UDS_MAX_B2C} u, bulk = B2B, distribución y reposición a Full. El COP/unidad total cambia con la mezcla; por régimen, no.
 % Costo/venta se reporta <b>solo mensual</b> ({MES_REF_LBL} {pctv_may:.1f}%): la venta del mes en curso no cierra, no es confiable semanal. COP acum no se muestra (Cyber lo distorsiona).</div>
 
 <h3 style="color:{AZ};border-bottom:2px solid {GR};padding-bottom:3px;margin-top:16px;">Servicio &amp; Stock</h3>
@@ -230,6 +283,7 @@ COP = costo op prorrateado ({clp(costo_mes)}/mes ÷ 4,33 = {clp(costo_sem)}/sem)
 </div>"""
 
 if __name__ == "__main__":
+    print(f"WMS hasta {WMS_HASTA_LBL} | semana incompleta: {SEM_INCOMPLETA} (faltan {_falta_h:.0f} h)")
     print(f"Sem actual {lbl_a} ({_key(W_ACT)}) | anterior {lbl_p} | horas: act {h_act:.0f} prev {h_prev:.0f} mayo {HORAS_MES_REF:.0f}")
     print(f"Uds pick: act {miles(wa['upick'])} | prev {miles(wp['upick'])} | mayo {miles(wmay_v['upick'])}")
     print(f"Uds ent : act {miles(wa['uent'])} | prev {miles(wp['uent'])} | mayo {miles(wmay_v['uent'])}")
@@ -238,6 +292,9 @@ if __name__ == "__main__":
     print(f"  pick {miles(wmes_v['upick'])} | ent {miles(wmes_v['uent'])} | ped {miles(wmes_v['pent'])} | horas {h_mes:.0f} | prod {prod_mes:.1f} uds/h | COP/uds {clp(copu_mes)} | %cto/vta {pctv_mes:.1f}%")
     print(f"Costo   : mes {clp(costo_mes)} | sem {clp(costo_sem)}")
     print(f"COP/uds : act {clp(copu_a)} | prev {clp(copu_p)} | mayo {clp(copu_may)}")
+    print(f"Uds B2C/bulk: act {miles(wa['ub2c'])}/{miles(wa['ubulk'])} | prev {miles(wp['ub2c'])}/{miles(wp['ubulk'])} | ref {miles(wmay_v['ub2c'])}/{miles(wmay_v['ubulk'])}")
+    print(f"COP B2C : act {clp(copb_a)} | prev {clp(copb_p)} | ref {clp(copb_may)}")
+    print(f"COP bulk: act {clp(copk_a)} | prev {clp(copk_p)} | ref {clp(copk_may)}")
     print(f"COP/ped : act {clp(copp_a)} | prev {clp(copp_p)} | mayo {clp(copp_may)}")
     print(f"%cto/vta: act {pctv_a:.1f}% | prev {pctv_p:.1f}% | mayo {pctv_may:.1f}%")
     _outp = ROOT / "data" / "outputs" / f"pulso_kpi_{_key(W_ACT).replace('/', '_')}.html"
