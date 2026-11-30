@@ -330,16 +330,31 @@ _CMR_ATTR = ['bodega', 'categoria_macro', 'categoria_padre', 'categoria_hijo', '
              'estado_canal', 'producto']
 
 
+# Fila web con venta > 0 y el MISMO pedido + SKU que una línea del Drive = copago en plata del canje (nov-2026: 42 líneas,
+# $0,43 MM web; Drive $1,73 MM). Evidencia: copago + «Venta CMR Bruto» = precio (Secaplatos $300 + $16.690 = $16.990), o sea
+# son dos partes del mismo pago. False (vigente) = el copago queda en la web y el Drive entra en CMR, sin doble conteo.
+# True = el copago se reemplaza por la línea del Drive (comportamiento anterior para estas líneas).
+CMR_REBUILD_REEMPLAZA_COPAGO = False
+
+
 def reconstruir_cmr_desde_drive(df_mes):
     """Reconstruye CMR usando el Drive como FUENTE DE VERDAD, para meses CERRADOS.
 
-    MUEVE la venta/costo del pedido UnionX web al canal CMR (sin duplicar ingresos
-    ni costos, sin dejar residuo en web): saca las filas de órdenes CMR (canal CMR o
-    pedido_marketplace == Name #20xxx del Drive) y las reemplaza por 1 fila por línea
-    del Drive, con costo/categoría/marca heredados del pedido web original.
-
-    Idempotente. Solo para meses CERRADOS (el Drive debe estar completo) — NO usar en
-    el mes vivo. Si no hay credenciales o el sheet falla, devuelve df_mes sin cambios.
+    Reemplaza SOLO las filas que tienen par en el Drive (30-nov-2026, Andrés: antes sacaba TODAS las filas de los
+    pedidos CMR y en nov-2026 se perdían −$1,1 MM de venta web y −$475 mil de costo):
+      1. Cada línea del Drive se casa con UNA fila «Venta» de producto del RAW: primero por (pedido_marketplace, SKU);
+         si no hay, por (fecha, SKU) entre las filas que ya son canal CMR o web a $0 (mismo respaldo que el enriquecimiento).
+         Solo son candidatas filas ya en CMR o web a $0 (una fila web con venta nunca se reemplaza).
+         Esa fila se reemplaza por la línea del Drive (canal CMR, venta del Drive, costo y atributos de la fila del RAW).
+         Una línea del Drive sin fila en el RAW entra con costo 0 (como antes).
+      2. Filas de pedidos CMR SIN par en el Drive:
+         · venta > 0 en un canal web (lo que el cliente pagó aparte) y envíos web → se quedan tal cual;
+         · web a $0 con costo (regalo o variante del canje) → pasan a CMR con venta $0 y su costo;
+         · canal CMR sin par → se quedan en CMR con venta $0 y su costo (su venta solo puede venir del Drive);
+         · envíos de canal CMR → salen (el Envío CMR se rehace desde el Drive como ingreso).
+      3. Devoluciones y demás movimientos no se tocan.
+    Idempotente (correrlo dos veces da lo mismo). Solo para meses CERRADOS — NO usar en el mes vivo.
+    Si no hay credenciales o el sheet falla, devuelve df_mes sin cambios.
     """
     if df_mes is None or df_mes.empty or not CREDENTIALS.exists():
         return df_mes
@@ -354,20 +369,47 @@ def reconstruir_cmr_desde_drive(df_mes):
     cmr = cmr[cmr['fecha'].apply(lambda d: d is not None and d.strftime('%Y-%m') in meses)].copy()
     if cmr.empty:
         return df_mes
+    df = df_mes.copy()
     names = set(cmr['cmr_name'].astype(str).str.strip())
-    pm = (df_mes['pedido_marketplace'].astype(str).str.strip()
-          if 'pedido_marketplace' in df_mes.columns else pd.Series('', index=df_mes.index))
-    es_cmr = (df_mes['canal'] == 'CMR') | pm.isin(names)
-    removed = df_mes[es_cmr]
-    keep = df_mes[~es_cmr]
-    attr = {}
-    for _, r in removed.iterrows():
-        attr.setdefault((str(r.get('pedido_marketplace', '')).strip(), str(r['sku']).strip()), r)
+    pm = (df['pedido_marketplace'].astype(str).str.strip()
+          if 'pedido_marketplace' in df.columns else pd.Series('', index=df.index))
+    sku_s = df['sku'].astype(str).str.strip()
+    fecha_s = pd.to_datetime(df['fecha_venta'], errors='coerce').dt.strftime('%Y-%m-%d')
+    vb = pd.to_numeric(df['venta_bruta'], errors='coerce').fillna(0)
+    web = df['canal'].isin(['UnionX web', 'Shopify', 'Lhotse web', 'Simplit web'])
+    venta = df['tipo_movimiento'] == 'Venta'
+    envio = sku_s.str.contains('elivery|nvio', case=False, na=False)
+    if 'es_despacho' in df.columns:
+        envio = envio | df['es_despacho'].map(lambda v: str(v).strip().lower() in ('true', '1', 'si', 'sí'))
+    es_cmr = (df['canal'] == 'CMR') | pm.isin(names)
+    prod = es_cmr & venta & ~envio                          # filas de producto de pedidos CMR
+    # candidatas a par: ya en CMR o web a $0. Una fila web con venta > 0 es plata que pagó el cliente: nunca se reemplaza.
+    cand = prod & ((df['canal'] == 'CMR') | (web & (vb == 0)))
+    por_ref, por_fs = {}, {}
+    for i in df.index[cand]:
+        por_ref.setdefault((pm[i], sku_s[i]), []).append(i)
+        por_fs.setdefault((fecha_s[i], sku_s[i]), []).append(i)
+    if CMR_REBUILD_REEMPLAZA_COPAGO:
+        # mismo pedido y mismo SKU, pero la fila web trae un copago en plata: se trata como el producto del canje (va al
+        # final de la lista, así primero se usan las filas a $0 / CMR) y su venta web se reemplaza por la del Drive
+        for i in df.index[prod & web & (vb != 0)]:
+            por_ref.setdefault((pm[i], sku_s[i]), []).append(i)
+
     NUM = set(c for c in cols if pd.api.types.is_numeric_dtype(df_mes[c]))
-    filas = []
+    usados, filas, n_ref, n_fs, n_sin = set(), [], 0, 0, 0
     for _, c in cmr.iterrows():
         f = c['fecha']; name = str(c['cmr_name']).strip(); sku = str(c['sku']).strip()
-        a = attr.get((name, sku))
+        i = next((k for k in por_ref.get((name, sku), []) if k not in usados), None)
+        if i is not None:
+            n_ref += 1
+        else:
+            i = next((k for k in por_fs.get((f.isoformat(), sku), []) if k not in usados), None)
+            n_fs += i is not None
+        a = df.loc[i] if i is not None else None
+        if i is not None:
+            usados.add(i)
+        else:
+            n_sin += 1
         neta = _n(c['venta_neta']); bruta = _n(c['venta_bruta'])
         costo = _n(pd.to_numeric(a['costo_total'], errors='coerce')) if a is not None else 0.0
         row = {col: (0 if col in NUM else '') for col in cols}
@@ -403,6 +445,21 @@ def reconstruir_cmr_desde_drive(df_mes):
                 'margen_front': env / 1.19, 'margen_final': env / 1.19,
             })
             filas.append(erow)
+
+    # filas de pedidos CMR sin par en el Drive
+    sin_par = df.index[prod & ~df.index.isin(list(usados))]
+    a_cmr = [i for i in sin_par if df.at[i, 'canal'] == 'CMR' or vb[i] == 0]    # regalos web a $0 y CMR sin par
+    for i in a_cmr:
+        costo = _n(pd.to_numeric(df.at[i, 'costo_total'], errors='coerce'))
+        df.at[i, 'canal'] = 'CMR'; df.at[i, 'tipo_negocio'] = 'Fidelización'
+        df.at[i, 'venta_bruta'] = 0; df.at[i, 'venta_neta'] = 0
+        df.at[i, 'margen_front'] = -costo; df.at[i, 'margen_final'] = -costo
+        for col in ('comision', 'comision_pct', 'logistica', 'marketing'):
+            if col in cols:
+                df.at[i, col] = 0
+    env_cmr = (df['canal'] == 'CMR') & envio & venta                          # se rehace desde el Drive
+    sacar = df.index.isin(list(usados)) | env_cmr
+    keep = df[~sacar]
     cmr_new = pd.DataFrame(filas).reindex(columns=cols)
     for col in cols:
         try:
@@ -411,9 +468,10 @@ def reconstruir_cmr_desde_drive(df_mes):
             if pd.api.types.is_numeric_dtype(df_mes[col]):
                 cmr_new[col] = pd.to_numeric(cmr_new[col], errors='coerce').fillna(0).astype(df_mes[col].dtype)
     out = pd.concat([keep, cmr_new], ignore_index=True)
-    vb = pd.to_numeric(cmr_new['venta_bruta'], errors='coerce').sum()
-    print(f"   [CMR-rebuild] {len(removed)} filas de órdenes CMR → {len(cmr_new)} del Drive "
-          f"(canal CMR, venta bruta ${vb:,.0f})", flush=True)
+    vbn = pd.to_numeric(cmr_new['venta_bruta'], errors='coerce').sum()
+    print(f"   [CMR-rebuild] {len(usados)} filas con par en el Drive (por pedido+SKU {n_ref}, por fecha+SKU {n_fs}; "
+          f"{n_sin} líneas del Drive sin fila en el RAW) → {len(cmr_new)} filas CMR (venta bruta ${vbn:,.0f}); "
+          f"{len(a_cmr)} filas sin par a CMR con venta $0; {len(sin_par) - len(a_cmr)} con venta quedan en la web", flush=True)
     return out
 
 
