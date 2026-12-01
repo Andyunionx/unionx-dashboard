@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-01T03:32:33.786762",
+  "generado_en": "2026-12-01T05:17:57.816120",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -14,7 +14,7 @@
     "posiciones_ocupadas_hoy": 723,
     "posiciones_libres_hoy": 654,
     "pct_ocupacion_hoy": 52.5,
-    "m3_stock_calculado": 742.5
+    "m3_stock_calculado": 742.0
   },
   "pico_proyectado": {
     "fecha": "2026-12-01",
@@ -65,8 +65,8 @@
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 66211.0,
-    "demanda_cumplida_unidades": 16864.0,
-    "demanda_no_cubierta_unidades_total": 49347.0,
+    "demanda_cumplida_unidades": 16858.0,
+    "demanda_no_cubierta_unidades_total": 49353.0,
     "pct_demanda_cumplida": 25.5,
     "sku_sin_match_stock_count": 37,
     "top_no_cubiertos": [
@@ -97,7 +97,7 @@
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 418.0,
+        "unid_no_cubiertas": 419.0,
         "sin_match_stock": true
       },
       {
@@ -112,7 +112,7 @@
       },
       {
         "sku": "SMBATSAV9-CR",
-        "unid_no_cubiertas": 295.0,
+        "unid_no_cubiertas": 296.0,
         "sin_match_stock": true
       },
       {
