@@ -1,7 +1,7 @@
-name: "Black Pulso (canales digitales 08, 12, 16 y 22 h, vie 27 → lun 30-nov)"
+name: "Black Pulso (canales digitales 08, 12, 16 y 22 h, vie 27-nov → mar 1-dic)"
 
 # Pulso del Black 2026, solo canales digitales (Marketplace + Fidelización + Páginas propias).
-# Lo dispara black_reloj.yml a las 08, 12, 16 y 22 h CLT entre el vie 27-nov 12:00 y el lun 30-nov 22:00.
+# Lo dispara black_reloj.yml a las 08, 12, 16 y 22 h CLT entre el vie 27-nov 12:00 y el mar 1-dic 22:00.
 # Cada corrida re-extrae el mes en curso desde Odoo DENTRO del runner (no hace commit del parquet: no toca main)
 # y enviar_pulso_black.py arma el correo; antes valida la venta del día contra Odoo (state=sale, tolerancia 10%).
 

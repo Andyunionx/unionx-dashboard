@@ -6,7 +6,7 @@ reemplazo del cron, que llega con horas de atraso. Un turno dura ~5 h (+40 min d
 la próxima hora de pulso, dispara y repite; al acabar el turno se vuelve a disparar a sí mismo. El cron del workflow solo
 lo arranca (o lo rearranca si la cadena se corta); el `concurrency` evita dos relojes a la vez.
 
-Ventana: vie 27-nov 12:00 CLT → lun 30-nov 22:00 CLT. Chile en horario de verano: CLT = UTC−3.
+Ventana: vie 27-nov 12:00 CLT → mar 1-dic 22:00 CLT (extendida por Andrés el 30-nov). Chile en horario de verano: CLT = UTC−3.
 Uso: python black_reloj.py [--simular | --prueba]
   --simular: muestra qué haría sin disparar · --prueba: dispara una vez el pulso en modo borrador (solo a Andrés)
 """
@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 
 CLT = timezone(timedelta(hours=-3))
 DESDE = datetime(2026, 11, 27, 12, 0, tzinfo=CLT)
-HASTA = datetime(2026, 11, 30, 22, 0, tzinfo=CLT)        # último disparo: lun 30 a las 22:00
+HASTA = datetime(2026, 12, 1, 22, 0, tzinfo=CLT)         # último disparo: mar 1-dic a las 22:00 (extendido 30-nov)
 HORAS = {8, 12, 16, 22}                                   # hora CLT de cada pulso
 TURNO = timedelta(hours=5)
 HOLGURA = timedelta(minutes=40)     # un pulso que cae hasta 40 min después del turno se espera igual (job: tope 5 h 50)

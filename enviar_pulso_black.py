@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pulso Black UnionX 2026 — canales digitales (vie 27 → lun 30 de noviembre de 2026).
+Pulso Black UnionX 2026 — canales digitales (vie 27-nov → mar 1-dic de 2026; martes agregado por Andrés el 30-nov).
 
 Correo a las 08:00, 12:00, 16:00 y 22:00 CLT (Andrés, 27-nov; parte el vie 27 a las 12:00) con:
   · la venta digital acumulada del Black contra el Black 2025 (mismo día de la semana, −364 días) y el plan A;
@@ -61,12 +61,13 @@ EMAIL_FROM = os.environ.get('EMAIL_FROM', 'onboarding@resend.dev')
 PREBORRADOR = os.environ.get('BLACK_PREBORRADOR', '0') == '1'
 
 # ───────────────────────── configuración del evento ─────────────────────────
-DIAS = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30']
-LBL = ['vie 27', 'sáb 28', 'dom 29', 'lun 30']
-LY = ['2025-11-28', '2025-11-29', '2025-11-30', '2025-12-01']          # −364: mismo día de la semana
-LY_LBL = ['vie 28-nov-25', 'sáb 29-nov-25', 'dom 30-nov-25', 'lun 1-dic-25']
+DIAS = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']   # mar 1-dic: Andrés 30-nov
+LBL = ['vie 27', 'sáb 28', 'dom 29', 'lun 30', 'mar 1']
+LY = ['2025-11-28', '2025-11-29', '2025-11-30', '2025-12-01', '2025-12-02']          # −364: mismo día de la semana
+LY_LBL = ['vie 28-nov-25', 'sáb 29-nov-25', 'dom 30-nov-25', 'lun 1-dic-25', 'mar 2-dic-25']
+N = len(DIAS)          # días del Black; idx N = Black terminado
 RANGO_INICIO = datetime(2026, 11, 27, 0, 0, tzinfo=TZ)
-RANGO_FIN = datetime(2026, 11, 30, 23, 59, tzinfo=TZ)   # último pulso: lun 30 a las 22:00 (sin cierre de medianoche)
+RANGO_FIN = datetime(2026, 12, 1, 23, 59, tzinfo=TZ)    # último pulso: mar 1-dic a las 22:00 (extendido por Andrés 30-nov)
 PLAN_JSON = PROJECT_ROOT / 'data' / 'planificacion' / 'plan_black_2026.json'
 IVA = 1.19
 LINEAS = ['Marketplace', 'Fidelización', 'Páginas propias']
@@ -101,7 +102,7 @@ _TOD_DATOS = {}   # día → hora de la última venta en el parquet (la fija con
 
 def corte():
     """(día comercial, índice 0..3 del día del Black, hora de corte HH:MM:SS, momento).
-    Antes de las 06:00 cuenta como cierre del día anterior. idx −1 = antes del Black; 4 = Black terminado."""
+    Antes de las 06:00 cuenta como cierre del día anterior. idx −1 = antes del Black; N = Black terminado."""
     a = ahora()
     dia = a if a.hour >= 6 else a - timedelta(days=1)
     dia_s = dia.strftime('%Y-%m-%d')
@@ -109,14 +110,14 @@ def corte():
     if dia_s in DIAS:
         idx = DIAS.index(dia_s)
     elif dia_s > DIAS[-1]:
-        idx = 4
+        idx = N
     else:
         idx = -1
-    tod = '23:59:59' if cierre or idx == 4 else a.strftime('%H:%M:%S')
+    tod = '23:59:59' if cierre or idx == N else a.strftime('%H:%M:%S')
     # si el dato llega hasta antes del corte, se compara hasta la última venta registrada (si no, 2025 sumaría horas
     # que hoy todavía no están en el RAW)
     ult = _TOD_DATOS.get(dia_s)
-    if ult and ult < tod and idx <= 3:
+    if ult and ult < tod and idx <= N - 1:
         tod = ult
     return dia_s, idx, tod, a
 
@@ -162,7 +163,7 @@ def series(df):
     out = {}
     for s, fechas in (('ty', DIAS), ('ly', LY)):
         x = v[v['fv'].isin(fechas)].copy()
-        x['d'] = x['fv'].map(dict(zip(fechas, range(4))))
+        x['d'] = x['fv'].map(dict(zip(fechas, range(N))))
         out[s] = x
     return out
 
@@ -276,26 +277,26 @@ def full_ly_d_c(S, canal, d):
 # ───────────────────────── correo ─────────────────────────
 def render_html(S, plan, plan_fuente, fuente_txt, M=None):
     dia_s, idx, tod, a = corte()
-    i_hoy = min(max(idx, 0), 3)
-    cerrado = idx > 3 or tod >= '23:59'
-    T, llegados = parejo(S, idx if idx <= 3 else 4, tod)
+    i_hoy = min(max(idx, 0), N - 1)
+    cerrado = idx > N - 1 or tod >= '23:59'
+    T, llegados = parejo(S, idx if idx <= N - 1 else N, tod)
     lin = linea_de(S)
     grupos = grupos_dia(S, lin)
     todos = [c for _, m_, o_ in grupos for c in m_ + o_]
     nuevos = sorted(c for c in S['ty']['canal'].unique() if c not in set(S['ly']['canal']))
-    lote_pend = [c for c in FIJOS_LOTE if c not in llegados] if idx <= 3 else []
+    lote_pend = [c for c in FIJOS_LOTE if c not in llegados] if idx <= N - 1 else []
 
     # ── cifras base
     b_ty, b_ly = T['ty']['venta_bruta'].sum(), T['ly']['venta_bruta'].sum()
     ped_ty = T['ty']['pedido'].nunique()
     hoy_ty = T['ty'].loc[T['ty']['d'] == i_hoy, 'venta_bruta'].sum()
     hoy_ly = T['ly'].loc[T['ly']['d'] == i_hoy, 'venta_bruta'].sum()
-    full_ly_d = S['ly'].groupby('d')['venta_bruta'].sum().reindex(range(4), fill_value=0)
+    full_ly_d = S['ly'].groupby('d')['venta_bruta'].sum().reindex(range(N), fill_value=0)
     # plan A: días cerrados completos; día en curso al corte = plan del día × parte del día que llevaba 2025 a esta hora
-    plan_d = [sum(v[d] for v in plan.values()) for d in range(4)] if plan else [0] * 4
+    plan_d = [sum(v[d] for v in plan.values()) for d in range(N)] if plan else [0] * N
     curva = 1.0 if cerrado else (hoy_ly / full_ly_d[i_hoy] if full_ly_d[i_hoy] else 0)
     plan_corte = (sum(plan_d[:i_hoy]) + plan_d[i_hoy] * curva) if plan else 0
-    if idx > 3:
+    if idx > N - 1:
         plan_corte = sum(plan_d)
     g_ty = T['ty'].groupby('canal')['venta_bruta'].sum()
     g_ly = T['ly'].groupby('canal')['venta_bruta'].sum()
@@ -331,7 +332,7 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
         bullets.append(f'<b>Acumulado del Black</b> (vie 27 00:00 → {dia_lbl} {hora_txt}): {fmt_m(b_ty)} contra {fmt_m(b_ly)} '
                        f'del Black 2025 a la misma altura (<b style="color:{col(v_tot)}">{pct_txt(v_tot)}</b>, '
                        f'{"+" if b_ty >= b_ly else "−"}{fmt_m(abs(b_ty - b_ly))}).{txt_n}')
-    if idx <= 3 and i_hoy > 0:
+    if idx <= N - 1 and i_hoy > 0:
         vh = var(hoy_ty, hoy_ly)
         bullets.append(f'<b>Hoy {dia_lbl}</b> hasta las {hora_txt}: {fmt_m(hoy_ty)} contra {fmt_m(hoy_ly)} el {LY_LBL[i_hoy]}'
                        + (f' (<b style="color:{col(vh)}">{pct_txt(vh)}</b>)' if vh is not None else '') + '.')
@@ -347,7 +348,7 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
                        f'(el {LY_LBL[i_hoy]} sumó {fmt_m(ref)}).')
     if plan:
         p_av = b_ty / plan_corte * 100 if plan_corte else 0
-        bullets.append(f'<b>Plan A</b> (plan de Nicole al 100%): {fmt_m(sum(plan_d))} para los cuatro días; al corte tocaba '
+        bullets.append(f'<b>Plan A</b> (plan de Nicole al 100%): {fmt_m(sum(plan_d))} para los {N} días del Black; al corte tocaba '
                        f'{fmt_m(plan_corte)} y vamos en <b style="color:{col(p_av - 100)}">{pct_txt(p_av, 0, False)}</b>.')
 
     kpi = lambda et, v, s, c='#C9D3E0': (f'<td style="padding:10px 10px 6px;vertical-align:top;width:25%">'  # noqa: E731
@@ -361,7 +362,7 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
     k3 = kpi(f'Hoy {dia_lbl}', fmt_m(hoy_ty), f'{pct_txt(vh)} vs {LY_LBL[i_hoy]}' if vh is not None else '—', cv(vh))
     k4 = kpi('vs plan A al corte', pct_txt(b_ty / plan_corte * 100, 0, False) if plan_corte else '—',
              f'tocaba {fmt_m(plan_corte)}' if plan_corte else 'sin plan')
-    estado = ('Black terminado' if idx > 3 else (f'cierre {dia_lbl}' if cerrado else f'{dia_lbl} · datos hasta las {tod[:5]}'))
+    estado = ('Black terminado' if idx > N - 1 else (f'cierre {dia_lbl}' if cerrado else f'{dia_lbl} · datos hasta las {tod[:5]}'))
     head = (f'<div style="background:{NAVY};color:#fff;padding:18px 16px 8px;border-radius:6px 6px 0 0">'
             f'<div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9FB3CC">Pulso Black UnionX · canales digitales · {estado}</div>'
             f'<div style="font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 4px">{titular}</div>'
@@ -419,7 +420,7 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
         v25 = full_ly_d_c(S, c, i_hoy)
         if abs(v26) < 50_000 and abs(v25) < 50_000:      # lotes chicos: no aportan a la lectura
             continue
-        llego = c in llegados or idx > 3
+        llego = c in llegados or idx > N - 1
         filas_lote.append(f'<tr>{td("&nbsp;&nbsp;" + c, align="left")}'
                           + f'<td colspan="{len(tramos)}" align="left" style="{TD};color:{GRIS};font-size:11.5px">'
                           + ('lote cargado' if llego else 'el lote de hoy aún no llega') + '</td>'
@@ -444,13 +445,13 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
     filas = []
 
     def fila_d(nombre, canales, bold=False, bg=None):
-        vals = [sum(cd.get((c, d), 0) for c in canales) for d in range(4)]
+        vals = [sum(cd.get((c, d), 0) for c in canales) for d in range(N)]
         tl = T['ly'].loc[T['ly']['canal'].isin(canales), 'venta_bruta'].sum()
-        p = sum(plan.get(c, [0] * 4)[d] for c in canales for d in range(4)) if plan else 0
-        pend = len(canales) == 1 and canales[0] in LOTE and canales[0] not in llegados and idx <= 3
-        cel = ''.join(td('·', gris=True, bg=bg) if (d > i_hoy and idx <= 3) else
+        p = sum(plan.get(c, [0] * N)[d] for c in canales for d in range(N)) if plan else 0
+        pend = len(canales) == 1 and canales[0] in LOTE and canales[0] not in llegados and idx <= N - 1
+        cel = ''.join(td('·', gris=True, bg=bg) if (d > i_hoy and idx <= N - 1) else
                       (td('pend.', gris=True, bg=bg) if (pend and d == i_hoy and not vals[d]) else
-                       td(mm(vals[d]) if vals[d] else '—', bold=bold, bg=bg, gris=(vals[d] == 0))) for d in range(4))
+                       td(mm(vals[d]) if vals[d] else '—', bold=bold, bg=bg, gris=(vals[d] == 0))) for d in range(N))
         return (f'<tr>{td(nombre, bold=bold, align="left", bg=bg)}{cel}{td(mm(sum(vals)), bold=True, bg=bg)}'
                 f'{td(mm(tl), bg=bg, gris=True)}{td_var(sum(vals), tl, bold=bold, bg=bg)}{td(mm(p) if p else "—", bg=bg, gris=True)}</tr>')
 
@@ -463,15 +464,15 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
     ly_d = T['ly'].groupby('d')['venta_bruta'].sum()
     ty_d = T['ty'].groupby('d')['venta_bruta'].sum()
     r_ly, r_var, r_plan, r_pp = [], [], [], []
-    for d in range(4):
-        if d > i_hoy and idx <= 3:
+    for d in range(N):
+        if d > i_hoy and idx <= N - 1:
             r_ly.append(td(mm(full_ly_d[d]), gris=True))
             r_var.append(td('·', gris=True))
             r_pp.append(td('·', gris=True))
         else:
             r_ly.append(td(mm(ly_d.get(d, 0)), gris=True))
             r_var.append(td_var(ty_d.get(d, 0), ly_d.get(d, 0)))
-            pc = plan_d[d] * (curva if (d == i_hoy and idx <= 3) else 1) if plan else 0
+            pc = plan_d[d] * (curva if (d == i_hoy and idx <= N - 1) else 1) if plan else 0
             r_pp.append(td(pct_txt(ty_d.get(d, 0) / pc * 100, 0, False) if pc else '—'))
         r_plan.append(td(mm(plan_d[d]) if plan else '—', gris=True))
     vac = td('') + td('') + td('')
@@ -481,14 +482,14 @@ def render_html(S, plan, plan_fuente, fuente_txt, M=None):
         filas.append(f'<tr>{td("Plan A del día", align="left", gris=True)}{"".join(r_plan)}{td(mm(sum(plan_d)), gris=True)}{vac}</tr>')
         filas.append(f'<tr>{td("Real / plan A", align="left", bold=True)}{"".join(r_pp)}'
                      f'{td(pct_txt(b_ty / plan_corte * 100, 0, False) if plan_corte else "—", bold=True)}{vac}</tr>')
-    en_curso = idx <= 3 and not cerrado
+    en_curso = idx <= N - 1 and not cerrado
     cab_d = (['Black · $ millones'] + [l + ('*' if (d == i_hoy and en_curso) else '') for d, l in enumerate(LBL)]
              + ['Black', '2025', 'Var.', 'Plan A'])
-    nota_d = ('Cada día contra el mismo día de la semana del Black 2025: ' + ', '.join(f'{LBL[d]} ↔ {LY_LBL[d]}' for d in range(4)) + '. '
+    nota_d = ('Cada día contra el mismo día de la semana del Black 2025: ' + ', '.join(f'{LBL[d]} ↔ {LY_LBL[d]}' for d in range(N)) + '. '
               + (f'*Día en curso hasta las {tod[:5]}, contra 2025 a la misma hora; los días que vienen muestran, en gris, el día completo '
                  f'de 2025. ' if en_curso else '')
               + 'El Black 2025 empezó el jueves 27-nov: ese día no entra en la comparación. † Entra en un lote al día. '
-              + (f'Plan A = {plan_fuente}. La columna «Plan A» es el plan de los cuatro días por canal; «Real / plan A» del día en curso '
+              + (f'Plan A = {plan_fuente}. La columna «Plan A» es el plan de los {N} días por canal; «Real / plan A» del día en curso '
                  f'usa el plan del día × la parte del día que llevaba 2025 a esta hora ({pct_txt(curva * 100, 0, False)}).' if plan else ''))
     sec_dia = seccion('03', 'Por canal y día del Black', tabla(cab_d, filas, nota_d))
 
@@ -525,13 +526,13 @@ def margen(df, S):
     Mercado Libre (completa) y en parte en Falabella y Walmart; el resto tiene margen final = margen directo. Única comparación
     válida de margen final: Mercado Libre."""
     dia_s, idx, tod, _ = corte()
-    i = idx if idx <= 3 else 4
+    i = idx if idx <= N - 1 else N
     llegados = set(S['ty'].loc[(S['ty']['d'] == i) & S['ty']['canal'].isin(LOTE), 'canal'])
     d = df[df['tipo_negocio'].isin(LINEAS)]
     A = {}
     for s_, fechas in (('ty', DIAS), ('ly', LY)):
         x = d[d['fv'].isin(fechas)].copy()
-        x['d'] = x['fv'].map(dict(zip(fechas, range(4))))
+        x['d'] = x['fv'].map(dict(zip(fechas, range(N))))
         lote = x['canal'].isin(LOTE)
         hoy_lote = lote & (x['canal'].isin(llegados) if s_ == 'ly' else True)
         A[s_] = x[(x['d'] < i) | ((x['d'] == i) & (hoy_lote | (~lote & (x['tod'] <= tod))))]
@@ -655,8 +656,8 @@ def _gmail(asunto, html, to_list, adjuntos=()):
 def asunto_de(r):
     pre = '[PRE-BORRADOR] ' if PREBORRADOR else ''
     idx = r['idx']
-    cuando = 'cierre' if (idx > 3 or r['tod'] >= '23:59') else r['tod'][:5]
-    dia = LBL[min(max(idx, 0), 3)]
+    cuando = 'cierre' if (idx > N - 1 or r['tod'] >= '23:59') else r['tod'][:5]
+    dia = LBL[min(max(idx, 0), N - 1)]
     v = r['var']
     vtxt = f" · {pct_txt(v)} vs Black 2025" if v is not None else ''
     return f"{pre}Black digital UnionX · {dia} {cuando} · {fmt_m(r['b_ty'])} acumulado{vtxt}"
