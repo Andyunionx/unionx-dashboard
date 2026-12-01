@@ -765,7 +765,7 @@ def main():
         print(f"[SKIP] {a:%Y-%m-%d %H:%M} fuera del Black ({RANGO_INICIO:%d-%m %H:%M} → {RANGO_FIN:%d-%m %H:%M})", flush=True)
         return 0
     cfg = os.environ.get('BLACK_EMAIL_HOURS', '').strip()
-    horas = {int(x) for x in cfg.split(',') if x.strip().isdigit()} if cfg else {8, 12, 16, 22}
+    horas = {int(x) for x in cfg.split(',') if x.strip().isdigit()} if cfg else {9, 12, 16, 22}   # mar 1-dic: 09 en vez de 08 (Andrés)
     ok_hora = a.hour in horas or os.environ.get('BLACK_FORCE_EMAIL') == '1'
     if not solo and not ok_hora:
         print(f"[SKIP email] {a.hour} h CLT — el correo sale a las {sorted(horas)} h.", flush=True)
