@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pulso Black UnionX 2026 — canales digitales (vie 27-nov → mié 2-dic de 2026; martes agregado por Andrés el 30-nov, miércoles desde las 12:00 el 2-dic).
+Pulso Black UnionX 2026 — canales digitales (vie 27-nov → jue 3-dic de 2026; martes agregado por Andrés el 30-nov, miércoles desde las 12:00 y jueves el 2-dic).
 
 Correo a las 08:00, 12:00, 16:00 y 22:00 CLT (Andrés, 27-nov; parte el vie 27 a las 12:00) con:
   · la venta digital acumulada del Black contra el Black 2025 (mismo día de la semana, −364 días) y el plan A;
@@ -61,13 +61,13 @@ EMAIL_FROM = os.environ.get('EMAIL_FROM', 'onboarding@resend.dev')
 PREBORRADOR = os.environ.get('BLACK_PREBORRADOR', '0') == '1'
 
 # ───────────────────────── configuración del evento ─────────────────────────
-DIAS = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02']   # mar 1-dic: Andrés 30-nov; mié 2-dic: Andrés 2-dic
-LBL = ['vie 27', 'sáb 28', 'dom 29', 'lun 30', 'mar 1', 'mié 2']
-LY = ['2025-11-28', '2025-11-29', '2025-11-30', '2025-12-01', '2025-12-02', '2025-12-03']          # −364: mismo día de la semana
-LY_LBL = ['vie 28-nov-25', 'sáb 29-nov-25', 'dom 30-nov-25', 'lun 1-dic-25', 'mar 2-dic-25', 'mié 3-dic-25']
+DIAS = ['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03']   # mar 1-dic: Andrés 30-nov; mié 2 y jue 3-dic: Andrés 2-dic
+LBL = ['vie 27', 'sáb 28', 'dom 29', 'lun 30', 'mar 1', 'mié 2', 'jue 3']
+LY = ['2025-11-28', '2025-11-29', '2025-11-30', '2025-12-01', '2025-12-02', '2025-12-03', '2025-12-04']          # −364: mismo día de la semana
+LY_LBL = ['vie 28-nov-25', 'sáb 29-nov-25', 'dom 30-nov-25', 'lun 1-dic-25', 'mar 2-dic-25', 'mié 3-dic-25', 'jue 4-dic-25']
 N = len(DIAS)          # días del Black; idx N = Black terminado
 RANGO_INICIO = datetime(2026, 11, 27, 0, 0, tzinfo=TZ)
-RANGO_FIN = datetime(2026, 12, 2, 23, 59, tzinfo=TZ)    # último pulso: mié 2-dic a las 22:00 (extendido por Andrés 2-dic)
+RANGO_FIN = datetime(2026, 12, 3, 23, 59, tzinfo=TZ)    # último pulso: jue 3-dic a las 22:00 (extendido por Andrés 2-dic)
 PLAN_JSON = PROJECT_ROOT / 'data' / 'planificacion' / 'plan_black_2026.json'
 IVA = 1.19
 LINEAS = ['Marketplace', 'Fidelización', 'Páginas propias']
@@ -765,7 +765,7 @@ def main():
         print(f"[SKIP] {a:%Y-%m-%d %H:%M} fuera del Black ({RANGO_INICIO:%d-%m %H:%M} → {RANGO_FIN:%d-%m %H:%M})", flush=True)
         return 0
     cfg = os.environ.get('BLACK_EMAIL_HOURS', '').strip()
-    horas = {int(x) for x in cfg.split(',') if x.strip().isdigit()} if cfg else {12, 16, 22}   # mié 2-dic: desde las 12 (Andrés)
+    horas = {int(x) for x in cfg.split(',') if x.strip().isdigit()} if cfg else {8, 12, 16, 22}   # mié 2-dic: desde las 12; jue 3-dic: 08, 12, 16 y 22 (Andrés)
     ok_hora = a.hour in horas or os.environ.get('BLACK_FORCE_EMAIL') == '1'
     if not solo and not ok_hora:
         print(f"[SKIP email] {a.hour} h CLT — el correo sale a las {sorted(horas)} h.", flush=True)

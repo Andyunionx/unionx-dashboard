@@ -17,8 +17,8 @@ from datetime import datetime, timedelta, timezone
 
 CLT = timezone(timedelta(hours=-3))
 DESDE = datetime(2026, 11, 27, 12, 0, tzinfo=CLT)
-HASTA = datetime(2026, 12, 2, 22, 0, tzinfo=CLT)         # último disparo: mié 2-dic a las 22:00 (extendido 2-dic)
-HORAS = {12, 16, 22}                                      # hora CLT de cada pulso (mié 2-dic: desde las 12, Andrés)
+HASTA = datetime(2026, 12, 3, 22, 0, tzinfo=CLT)         # último disparo: jue 3-dic a las 22:00 (extendido 2-dic)
+HORAS = {8, 12, 16, 22}                                   # hora CLT de cada pulso (mié 2-dic desde las 12; jue 3-dic completo)
 TURNO = timedelta(hours=5)
 HOLGURA = timedelta(minutes=40)     # un pulso que cae hasta 40 min después del turno se espera igual (job: tope 5 h 50)
 SIMULAR = '--simular' in sys.argv
