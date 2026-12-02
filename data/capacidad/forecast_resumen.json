@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-01T05:17:57.816120",
+  "generado_en": "2026-12-02T00:40:52.450622",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1377,
-    "posiciones_ocupadas_hoy": 723,
-    "posiciones_libres_hoy": 654,
-    "pct_ocupacion_hoy": 52.5,
-    "m3_stock_calculado": 742.0
+    "posiciones_ocupadas_hoy": 717,
+    "posiciones_libres_hoy": 660,
+    "pct_ocupacion_hoy": 52.1,
+    "m3_stock_calculado": 733.3
   },
   "pico_proyectado": {
-    "fecha": "2026-12-01",
-    "posiciones_ocupadas": 723.0,
-    "pct_ocupacion": 52.5
+    "fecha": "2026-12-02",
+    "posiciones_ocupadas": 708.6,
+    "pct_ocupacion": 51.5
   },
   "minimo_proyectado": {
     "fecha": "2027-01-29",
-    "posiciones_ocupadas": 580.1,
-    "pct_ocupacion": 42.1
+    "posiciones_ocupadas": 575.6,
+    "pct_ocupacion": 41.8
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -56,28 +56,28 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 45.6,
-  "pallets_total_salientes_horizonte": 142.9,
+  "pallets_total_salientes_horizonte": 141.4,
   "m3_total_entrante_horizonte": 54.7,
-  "m3_total_saliente_horizonte": 171.5,
+  "m3_total_saliente_horizonte": 169.6,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 777,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 66211.0,
-    "demanda_cumplida_unidades": 16858.0,
-    "demanda_no_cubierta_unidades_total": 49353.0,
-    "pct_demanda_cumplida": 25.5,
+    "demanda_cumplida_unidades": 16727.0,
+    "demanda_no_cubierta_unidades_total": 49484.0,
+    "pct_demanda_cumplida": 25.3,
     "sku_sin_match_stock_count": 37,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 23077.0,
+        "unid_no_cubiertas": 23081.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 13268.0,
+        "unid_no_cubiertas": 13276.0,
         "sin_match_stock": true
       },
       {
@@ -97,32 +97,32 @@
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 419.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 327.0,
+        "unid_no_cubiertas": 422.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 327.0,
+        "unid_no_cubiertas": 345.0,
         "sin_match_stock": true
       },
       {
-        "sku": "SMBATSAV9-CR",
-        "unid_no_cubiertas": 296.0,
+        "sku": "LVSILLERGO-BL",
+        "unid_no_cubiertas": 329.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933857637909",
-        "unid_no_cubiertas": 284.0,
+        "unid_no_cubiertas": 304.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "SMBATSAV9-CR",
+        "unid_no_cubiertas": 298.0,
         "sin_match_stock": true
       },
       {
         "sku": "1659991971809",
-        "unid_no_cubiertas": 264.0,
+        "unid_no_cubiertas": 265.0,
         "sin_match_stock": true
       },
       {
@@ -138,6 +138,11 @@
       {
         "sku": "LVPROORI",
         "unid_no_cubiertas": 169.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "1661872956577",
+        "unid_no_cubiertas": 152.0,
         "sin_match_stock": true
       },
       {
@@ -161,13 +166,8 @@
         "sin_match_stock": true
       },
       {
-        "sku": "1661872956577",
-        "unid_no_cubiertas": 92.0,
-        "sin_match_stock": true
-      },
-      {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 87.0,
+        "unid_no_cubiertas": 88.0,
         "sin_match_stock": true
       }
     ],
