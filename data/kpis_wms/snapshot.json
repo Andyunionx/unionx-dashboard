@@ -1,40 +1,159 @@
 {
-  "generado_en": "2026-12-02T12:57:13.618800",
+  "generado_en": "2026-12-03T17:04:41.591042",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.06014439954957938,
-      "total_pickings": 15097,
-      "on_time": 909,
-      "on_time_pct": 0.06021063787507452,
-      "in_full": 15093,
-      "in_full_pct": 0.9997350466980195,
-      "both": 908,
+      "valor": 0.05902824253781288,
+      "total_pickings": 14942,
+      "on_time": 885,
+      "on_time_pct": 0.059229018872975506,
+      "in_full": 14936,
+      "in_full_pct": 0.9995984473296747,
+      "both": 882,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06542056074766354,
-      "total_pickings": 321,
+      "valor": 0.06796116504854369,
+      "total_pickings": 309,
       "on_time": 22,
-      "on_time_pct": 0.06853582554517133,
-      "in_full": 317,
-      "in_full_pct": 0.9875389408099688,
+      "on_time_pct": 0.07119741100323625,
+      "in_full": 305,
+      "in_full_pct": 0.9870550161812298,
       "both": 21,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.999793846312426,
-      "ok": 19399,
-      "total": 19403,
+      "valor": 0.99979376127868,
+      "ok": 19391,
+      "total": 19395,
       "errores": 4,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.5599150646838353,
-      "n_recepciones": 919,
+      "valor": 2.6497397317188986,
+      "n_recepciones": 936,
       "min": 0.0002777777777777778,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01790",
+          "proveedor": "Falabella Retail, Falabella Full · Cajas (A) · Lo Espejo",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 15:04",
+          "done": "2026-12-03 15:04"
+        },
+        {
+          "picking": "BFFa/RET/00172",
+          "proveedor": "Cliente Falabella Fcom, Isaías Penchulef",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 14:29",
+          "done": "2026-12-03 14:29"
+        },
+        {
+          "picking": "CA1/RET/01789",
+          "proveedor": "Cliente Paris, joaquin ulloa",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFFa/RET/00170",
+          "proveedor": "Cliente Falabella Fcom, MARCELA CASTRO",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFFa/RET/00171",
+          "proveedor": "Cliente Falabella Fcom, Hugo Montero",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFP/RET/00026",
+          "proveedor": "Cliente Paris, Leonardo Nolasco Provoste Alarcon",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "CA1/RET/01785",
+          "proveedor": "Cliente Shopify, Diego Maldonado",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:32",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "OOB/IN/00004",
+          "proveedor": "Cliente Shopify, cuiping zheng",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01786",
+          "proveedor": "Cliente Falabella Fcom, Andrés Escobar",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01787",
+          "proveedor": "Cliente Falabella Fcom, jessica burgos leon",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01788",
+          "proveedor": "Cliente Falabella Fcom, Vanessa Duarte Souquet",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/IN/01125",
+          "proveedor": "Shenzhen Topwill Electronic Co. Ltd",
+          "horas": 127.6,
+          "scheduled": "2026-11-27 12:08",
+          "done": "2026-12-02 19:42"
+        },
+        {
+          "picking": "CA1/RET/01784",
+          "proveedor": "Cliente Kitchen Center",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 19:35",
+          "done": "2026-12-02 19:35"
+        },
+        {
+          "picking": "CA1/RET/01782",
+          "proveedor": "Cliente Falabella Fcom, Christian Celis Lister",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:34",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "CA1/RET/01783",
+          "proveedor": "Cliente Paris, MARCELA CONCHA",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "BFFa/RET/00168",
+          "proveedor": "Cliente Falabella Fcom, Edita Olivares Jorquera",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "BFFa/RET/00169",
+          "proveedor": "Cliente Falabella Fcom, Carolina Mora Richards",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
         {
           "picking": "CA1/RET/01781",
           "proveedor": "Cliente Falabella Fcom, Carmen Besa Vergara",
@@ -55,144 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-01 18:02",
           "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01779",
-          "proveedor": "Cliente Mercado Libre, Fernando Quiñones",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:02",
-          "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01780",
-          "proveedor": "Cliente Falabella Fcom, Maria Elgueta",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:02",
-          "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01777",
-          "proveedor": "Cliente Mercado Libre, José Manuel Silva Lecaros",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:01",
-          "done": "2026-12-01 18:01"
-        },
-        {
-          "picking": "BFML/RET/00065",
-          "proveedor": "Cliente Mercado Libre, Yolanda Elena Pino Menares",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "BFML/RET/00066",
-          "proveedor": "Cliente Mercado Libre, natalia mondaca Escobar",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:03",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "BFFa/RET/00166",
-          "proveedor": "Cliente Falabella Fcom, Coraly Camacony tapia",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:03",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "CA1/RET/01775",
-          "proveedor": "Cliente Kitchen Center",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:02"
-        },
-        {
-          "picking": "CA1/RET/01776",
-          "proveedor": "Cliente Mercado Libre, Alexis estay",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:02"
-        },
-        {
-          "picking": "CA1/RET/01772",
-          "proveedor": "Cliente Mercado Libre, Javiera Alarcon",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01773",
-          "proveedor": "Cliente Mercado Libre, Juan Manzur",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01774",
-          "proveedor": "Cliente Mercado Libre, Isidora del Pilar Guzmán Larraín",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01769",
-          "proveedor": "Cliente Mercado Libre, Constanza Paz Marini Carvajal",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01770",
-          "proveedor": "Cliente Mercado Libre, Isabel Marulanda",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01771",
-          "proveedor": "Cliente Mercado Libre, Giovanna valdivia",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01767",
-          "proveedor": "Cliente Ripley, Pablo Bastidas Perez",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
-        },
-        {
-          "picking": "CA1/RET/01768",
-          "proveedor": "Cliente Paris, Sasha Bertolotto",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
-        },
-        {
-          "picking": "BFFa/RET/00164",
-          "proveedor": "Cliente Falabella Fcom, Jonathan Jiménez Riquelme",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.8866132936138522,
-      "total_so": 16130,
-      "total_con_pickings": 16113,
-      "cumplidos": 14286,
+      "valor": 0.8663327499849134,
+      "total_so": 16588,
+      "total_con_pickings": 16571,
+      "cumplidos": 14356,
       "parciales": 18,
-      "sin_iniciar": 1809,
+      "sin_iniciar": 2197,
       "error": null
     },
     "oct_30d": {
-      "valor": 23.82989149702861,
-      "n_orders": 15294,
+      "valor": 22.36290031060005,
+      "n_orders": 15132,
       "min_h": 0.0002777777777777778,
       "max_h": 659.6175,
-      "mediana_h": 14.599444444444444,
+      "mediana_h": 13.432777777777778,
       "detalle": [
         {
           "so": "S308091",
@@ -286,32 +286,11 @@
           "fecha_despacho": "2026-11-06 12:49"
         },
         {
-          "so": "S302588",
-          "cliente": "Cliente Mercado Libre, MARCELO CREO DIAZ",
-          "horas": 601.3,
-          "fecha_orden": "2026-10-08 12:30",
-          "fecha_despacho": "2026-11-02 13:46"
-        },
-        {
           "so": "S306892",
           "cliente": "RETAIL  COMMUNICATION CHILE S.A.",
           "horas": 599.1,
           "fecha_orden": "2026-10-29 14:09",
           "fecha_despacho": "2026-11-23 13:17"
-        },
-        {
-          "so": "S303221",
-          "cliente": "Cliente Shopify, Rodrigo Cárdenas",
-          "horas": 588.5,
-          "fecha_orden": "2026-10-09 01:19",
-          "fecha_despacho": "2026-11-02 13:48"
-        },
-        {
-          "so": "S303742",
-          "cliente": "Cliente Mercado Libre, Zlatica Vrsalovic",
-          "horas": 568.3,
-          "fecha_orden": "2026-10-09 21:27",
-          "fecha_despacho": "2026-11-02 13:46"
         },
         {
           "so": "S304292",
@@ -333,6 +312,27 @@
           "horas": 553.1,
           "fecha_orden": "2026-10-14 11:51",
           "fecha_despacho": "2026-11-06 12:56"
+        },
+        {
+          "so": "S304746",
+          "cliente": "Cliente Mercado Libre, Pabla Carvajal",
+          "horas": 539.4,
+          "fecha_orden": "2026-10-12 05:46",
+          "fecha_despacho": "2026-11-03 17:07"
+        },
+        {
+          "so": "S304947",
+          "cliente": "Cliente Mercado Libre, Valentina Karla Bilbao Pontigo",
+          "horas": 523.4,
+          "fecha_orden": "2026-10-12 21:44",
+          "fecha_despacho": "2026-11-03 17:07"
+        },
+        {
+          "so": "S305079",
+          "cliente": "Cliente Mercado Libre, Eduardo Antonio Soto Álvarez",
+          "horas": 516.6,
+          "fecha_orden": "2026-10-13 04:34",
+          "fecha_despacho": "2026-11-03 17:07"
         }
       ],
       "error": null
@@ -346,14 +346,14 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 2150,
+      "lineas": 3073,
       "mes": "2026-12",
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 298,
-      "outgoing": 29596,
-      "internal": 20106,
+      "incoming": 306,
+      "outgoing": 29710,
+      "internal": 19984,
       "total": 50000,
       "error": null
     },
@@ -366,21 +366,15 @@
           "on_time_pct": 0.0
         },
         {
-          "cliente": "Global Reward Solutions",
-          "total": 73,
-          "tarde": 73,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Celmedia Fidelizacion SPA",
-          "total": 23,
-          "tarde": 23,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "Sawa SPA",
           "total": 57,
           "tarde": 57,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Global Reward Solutions",
+          "total": 64,
+          "tarde": 64,
           "on_time_pct": 0.0
         },
         {
@@ -391,8 +385,14 @@
         },
         {
           "cliente": "Lokal SpA",
-          "total": 11,
-          "tarde": 11,
+          "total": 13,
+          "tarde": 13,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Celmedia Fidelizacion SPA",
+          "total": 22,
+          "tarde": 22,
           "on_time_pct": 0.0
         },
         {
@@ -427,9 +427,9 @@
         },
         {
           "cliente": "Cencosud Retail S.A",
-          "total": 4,
+          "total": 3,
           "tarde": 1,
-          "on_time_pct": 0.75
+          "on_time_pct": 0.6666666666666666
         },
         {
           "cliente": "Shenzhen Topwill Electronic Co. Ltd",
@@ -439,7 +439,7 @@
         },
         {
           "cliente": "All In Marketing Spa",
-          "total": 3,
+          "total": 4,
           "tarde": 0,
           "on_time_pct": 1.0
         }
@@ -631,79 +631,129 @@
           "key": "2026-11"
         },
         "resumen": {
-          "n_ordenes": 1173,
-          "cancelacion_clp": 409657.61171699996,
-          "quiebre_clp": 199584.77753,
-          "n_canceladas": 29,
-          "n_quiebres": 6,
-          "n_medidos": 1138,
-          "ns_empresa_pct": 0.9929701230228472,
-          "ns_courier_pct": 0.9639718804920914,
-          "otif_total_pct": 0.9586994727592267,
-          "n_empresa_ok": 1130,
-          "n_courier_ok": 1097,
-          "n_otif_ok": 1091
+          "n_ordenes": 6100,
+          "cancelacion_clp": 4878842.838587,
+          "quiebre_clp": 1331943.77753,
+          "n_canceladas": 168,
+          "n_quiebres": 21,
+          "n_medidos": 5911,
+          "ns_empresa_pct": 0.9905261377093555,
+          "ns_courier_pct": 0.9490779901877855,
+          "otif_total_pct": 0.9402808323464726,
+          "n_empresa_ok": 5855,
+          "n_courier_ok": 5610,
+          "n_otif_ok": 5558
         },
         "por_cliente": [
           {
             "CLIENTE": "MERCADO LIBRE F",
-            "ORDENES": 267,
-            "A_TPO_EMP": 265,
-            "A_TPO_COU": 259,
-            "OTIF": 259,
-            "NS_EMP_PCT": 0.9925,
-            "NS_COU_PCT": 0.97,
-            "OTIF_PCT": 0.97
+            "ORDENES": 1447,
+            "A_TPO_EMP": 1410,
+            "A_TPO_COU": 1353,
+            "OTIF": 1352,
+            "NS_EMP_PCT": 0.9744,
+            "NS_COU_PCT": 0.935,
+            "OTIF_PCT": 0.9343
           },
           {
             "CLIENTE": "MERCADO LIBRE C",
-            "ORDENES": 174,
-            "A_TPO_EMP": 170,
-            "A_TPO_COU": 170,
-            "OTIF": 170,
-            "NS_EMP_PCT": 0.977,
-            "NS_COU_PCT": 0.977,
-            "OTIF_PCT": 0.977
-          },
-          {
-            "CLIENTE": "FALABELLA HDC",
-            "ORDENES": 127,
-            "A_TPO_EMP": 120,
-            "A_TPO_COU": 120,
-            "OTIF": 120,
-            "NS_EMP_PCT": 0.9449,
-            "NS_COU_PCT": 0.9449,
-            "OTIF_PCT": 0.9449
-          },
-          {
-            "CLIENTE": "TRAVEL DUTY",
-            "ORDENES": 125,
-            "A_TPO_EMP": 122,
-            "A_TPO_COU": 122,
-            "OTIF": 122,
-            "NS_EMP_PCT": 0.976,
-            "NS_COU_PCT": 0.976,
-            "OTIF_PCT": 0.976
+            "ORDENES": 920,
+            "A_TPO_EMP": 884,
+            "A_TPO_COU": 891,
+            "OTIF": 879,
+            "NS_EMP_PCT": 0.9609,
+            "NS_COU_PCT": 0.9685,
+            "OTIF_PCT": 0.9554
           },
           {
             "CLIENTE": "PAGINAS",
-            "ORDENES": 123,
-            "A_TPO_EMP": 121,
-            "A_TPO_COU": 109,
-            "OTIF": 108,
-            "NS_EMP_PCT": 0.9837,
-            "NS_COU_PCT": 0.8862,
-            "OTIF_PCT": 0.878
+            "ORDENES": 825,
+            "A_TPO_EMP": 794,
+            "A_TPO_COU": 764,
+            "OTIF": 738,
+            "NS_EMP_PCT": 0.9624,
+            "NS_COU_PCT": 0.9261,
+            "OTIF_PCT": 0.8945
+          },
+          {
+            "CLIENTE": "FALABELLA HDC",
+            "ORDENES": 546,
+            "A_TPO_EMP": 521,
+            "A_TPO_COU": 514,
+            "OTIF": 514,
+            "NS_EMP_PCT": 0.9542,
+            "NS_COU_PCT": 0.9414,
+            "OTIF_PCT": 0.9414
           },
           {
             "CLIENTE": "LATAM PASS",
-            "ORDENES": 111,
-            "A_TPO_EMP": 101,
-            "A_TPO_COU": 100,
-            "OTIF": 100,
-            "NS_EMP_PCT": 0.9099,
-            "NS_COU_PCT": 0.9009,
-            "OTIF_PCT": 0.9009
+            "ORDENES": 463,
+            "A_TPO_EMP": 435,
+            "A_TPO_COU": 421,
+            "OTIF": 421,
+            "NS_EMP_PCT": 0.9395,
+            "NS_COU_PCT": 0.9093,
+            "OTIF_PCT": 0.9093
+          },
+          {
+            "CLIENTE": "TRAVEL DUTY",
+            "ORDENES": 421,
+            "A_TPO_EMP": 418,
+            "A_TPO_COU": 418,
+            "OTIF": 418,
+            "NS_EMP_PCT": 0.9929,
+            "NS_COU_PCT": 0.9929,
+            "OTIF_PCT": 0.9929
+          },
+          {
+            "CLIENTE": "KITCHEN",
+            "ORDENES": 342,
+            "A_TPO_EMP": 337,
+            "A_TPO_COU": 322,
+            "OTIF": 320,
+            "NS_EMP_PCT": 0.9854,
+            "NS_COU_PCT": 0.9415,
+            "OTIF_PCT": 0.9357
+          },
+          {
+            "CLIENTE": "PARIS C",
+            "ORDENES": 323,
+            "A_TPO_EMP": 300,
+            "A_TPO_COU": 279,
+            "OTIF": 275,
+            "NS_EMP_PCT": 0.9288,
+            "NS_COU_PCT": 0.8638,
+            "OTIF_PCT": 0.8514
+          },
+          {
+            "CLIENTE": "FALABELLA F",
+            "ORDENES": 204,
+            "A_TPO_EMP": 193,
+            "A_TPO_COU": 189,
+            "OTIF": 188,
+            "NS_EMP_PCT": 0.9461,
+            "NS_COU_PCT": 0.9265,
+            "OTIF_PCT": 0.9216
+          },
+          {
+            "CLIENTE": "WALMART",
+            "ORDENES": 176,
+            "A_TPO_EMP": 154,
+            "A_TPO_COU": 147,
+            "OTIF": 147,
+            "NS_EMP_PCT": 0.875,
+            "NS_COU_PCT": 0.8352,
+            "OTIF_PCT": 0.8352
+          },
+          {
+            "CLIENTE": "RIPLEY RT",
+            "ORDENES": 123,
+            "A_TPO_EMP": 117,
+            "A_TPO_COU": 28,
+            "OTIF": 28,
+            "NS_EMP_PCT": 0.9512,
+            "NS_COU_PCT": 0.2276,
+            "OTIF_PCT": 0.2276
           },
           {
             "CLIENTE": "PARIS",
@@ -716,6 +766,26 @@
             "OTIF_PCT": 0.9091
           },
           {
+            "CLIENTE": "RIPLEY FP",
+            "ORDENES": 81,
+            "A_TPO_EMP": 74,
+            "A_TPO_COU": 73,
+            "OTIF": 71,
+            "NS_EMP_PCT": 0.9136,
+            "NS_COU_PCT": 0.9012,
+            "OTIF_PCT": 0.8765
+          },
+          {
+            "CLIENTE": "GRS",
+            "ORDENES": 67,
+            "A_TPO_EMP": 67,
+            "A_TPO_COU": 64,
+            "OTIF": 64,
+            "NS_EMP_PCT": 1.0,
+            "NS_COU_PCT": 0.9552,
+            "OTIF_PCT": 0.9552
+          },
+          {
             "CLIENTE": "KITCHEN CENTER",
             "ORDENES": 57,
             "A_TPO_EMP": 57,
@@ -726,119 +796,171 @@
             "OTIF_PCT": 0.9123
           },
           {
-            "CLIENTE": "FALABELLA F",
-            "ORDENES": 29,
-            "A_TPO_EMP": 27,
-            "A_TPO_COU": 27,
-            "OTIF": 27,
-            "NS_EMP_PCT": 0.931,
-            "NS_COU_PCT": 0.931,
-            "OTIF_PCT": 0.931
+            "CLIENTE": "BICE",
+            "ORDENES": 11,
+            "A_TPO_EMP": 6,
+            "A_TPO_COU": 10,
+            "OTIF": 6,
+            "NS_EMP_PCT": 0.5455,
+            "NS_COU_PCT": 0.9091,
+            "OTIF_PCT": 0.5455
           },
           {
-            "CLIENTE": "RIPLEY FP",
-            "ORDENES": 16,
-            "A_TPO_EMP": 14,
-            "A_TPO_COU": 15,
-            "OTIF": 14,
-            "NS_EMP_PCT": 0.875,
-            "NS_COU_PCT": 0.9375,
-            "OTIF_PCT": 0.875
+            "CLIENTE": "RIPLEY FT",
+            "ORDENES": 5,
+            "A_TPO_EMP": 4,
+            "A_TPO_COU": 4,
+            "OTIF": 4,
+            "NS_EMP_PCT": 0.8,
+            "NS_COU_PCT": 0.8,
+            "OTIF_PCT": 0.8
           },
           {
-            "CLIENTE": "GRS",
-            "ORDENES": 16,
-            "A_TPO_EMP": 16,
-            "A_TPO_COU": 16,
-            "OTIF": 16,
+            "CLIENTE": "PARIS F",
+            "ORDENES": 1,
+            "A_TPO_EMP": 1,
+            "A_TPO_COU": 1,
+            "OTIF": 1,
             "NS_EMP_PCT": 1.0,
             "NS_COU_PCT": 1.0,
             "OTIF_PCT": 1.0
           },
           {
-            "CLIENTE": "WALMART",
-            "ORDENES": 16,
-            "A_TPO_EMP": 16,
-            "A_TPO_COU": 15,
-            "OTIF": 15,
-            "NS_EMP_PCT": 1.0,
-            "NS_COU_PCT": 0.9375,
-            "OTIF_PCT": 0.9375
-          },
-          {
-            "CLIENTE": "RIPLEY RT",
-            "ORDENES": 15,
-            "A_TPO_EMP": 15,
-            "A_TPO_COU": 5,
-            "OTIF": 5,
-            "NS_EMP_PCT": 1.0,
-            "NS_COU_PCT": 0.3333,
-            "OTIF_PCT": 0.3333
-          },
-          {
-            "CLIENTE": "BICE",
-            "ORDENES": 7,
-            "A_TPO_EMP": 2,
-            "A_TPO_COU": 6,
-            "OTIF": 2,
-            "NS_EMP_PCT": 0.2857,
-            "NS_COU_PCT": 0.8571,
-            "OTIF_PCT": 0.2857
-          },
-          {
-            "CLIENTE": "RIPLEY FT",
-            "ORDENES": 2,
-            "A_TPO_EMP": 1,
-            "A_TPO_COU": 1,
-            "OTIF": 1,
-            "NS_EMP_PCT": 0.5,
-            "NS_COU_PCT": 0.5,
-            "OTIF_PCT": 0.5
-          },
-          {
             "CLIENTE": "TOTAL",
-            "ORDENES": 1173,
-            "A_TPO_EMP": 1130,
-            "NS_EMP_PCT": 0.9633418584825234,
-            "A_TPO_COU": 1097,
-            "NS_COU_PCT": 0.9352088661551577,
-            "OTIF": 1091,
-            "OTIF_PCT": 0.9300937766410913
+            "ORDENES": 6100,
+            "A_TPO_EMP": 5855,
+            "NS_EMP_PCT": 0.9598360655737705,
+            "A_TPO_COU": 5610,
+            "NS_COU_PCT": 0.919672131147541,
+            "OTIF": 5558,
+            "OTIF_PCT": 0.9111475409836065
           }
         ],
         "pareto_quiebres": [
           {
+            "SKU": "LVPANTOTPUB-50",
+            "monto": 882345.0,
+            "n_ordenes": 1,
+            "pct": 0.6624491325273875,
+            "pct_acumulado": 0.6624491325273875
+          },
+          {
             "SKU": "DYNTALPOW",
             "monto": 181491.0,
             "n_ordenes": 3,
-            "pct": 0.9093428980209661,
-            "pct_acumulado": 0.9093428980209661
+            "pct": 0.13626025592203514,
+            "pct_acumulado": 0.7987093884494226
+          },
+          {
+            "SKU": "67933859111971",
+            "monto": 55411.0,
+            "n_ordenes": 2,
+            "pct": 0.04160160581459074,
+            "pct_acumulado": 0.8403109942640133
+          },
+          {
+            "SKU": "Pack265",
+            "monto": 39395.0,
+            "n_ordenes": 1,
+            "pct": 0.029577074246373507,
+            "pct_acumulado": 0.8698880685103868
+          },
+          {
+            "SKU": "CELIV-02",
+            "monto": 28487.0,
+            "n_ordenes": 1,
+            "pct": 0.021387539384603173,
+            "pct_acumulado": 0.8912756078949899
+          },
+          {
+            "SKU": "IMA-CLR20",
+            "monto": 19319.0,
+            "n_ordenes": 1,
+            "pct": 0.01450436596942987,
+            "pct_acumulado": 0.9057799738644198
+          },
+          {
+            "SKU": "158120B",
+            "monto": 19310.0,
+            "n_ordenes": 2,
+            "pct": 0.014497608927464713,
+            "pct_acumulado": 0.9202775827918845
           },
           {
             "SKU": "LHAUDFIBUD-BK",
             "monto": 18058.82353,
             "n_ordenes": 1,
-            "pct": 0.09048196838201021,
-            "pct_acumulado": 0.9998248664029763
+            "pct": 0.013558247603730597,
+            "pct_acumulado": 0.9338358303956151
+          },
+          {
+            "SKU": "1627418212924",
+            "monto": 16714.0,
+            "n_ordenes": 1,
+            "pct": 0.012548577711737193,
+            "pct_acumulado": 0.9463844081073524
+          },
+          {
+            "SKU": "1635956592996",
+            "monto": 15958.0,
+            "n_ordenes": 1,
+            "pct": 0.011980986186664003,
+            "pct_acumulado": 0.9583653942940163
+          },
+          {
+            "SKU": "MCO053",
+            "monto": 15118.0,
+            "n_ordenes": 1,
+            "pct": 0.01135032893658268,
+            "pct_acumulado": 0.9697157232305991
+          },
+          {
+            "SKU": "8809563101054",
+            "monto": 15118.0,
+            "n_ordenes": 1,
+            "pct": 0.01135032893658268,
+            "pct_acumulado": 0.9810660521671818
+          },
+          {
+            "SKU": "Pack481-L",
+            "monto": 14277.0,
+            "n_ordenes": 1,
+            "pct": 0.010718920904060783,
+            "pct_acumulado": 0.9917849730712426
+          },
+          {
+            "SKU": "75380",
+            "monto": 6714.0,
+            "n_ordenes": 1,
+            "pct": 0.005040753306007151,
+            "pct_acumulado": 0.9968257263772498
+          },
+          {
+            "SKU": "72749N",
+            "monto": 4193.0,
+            "n_ordenes": 1,
+            "pct": 0.003148030773322607,
+            "pct_acumulado": 0.9999737571505724
           },
           {
             "SKU": "67898303200803",
             "monto": 21.0,
             "n_ordenes": 1,
-            "pct": 0.00010521844531376371,
-            "pct_acumulado": 0.99993008484829
+            "pct": 1.576643125203309e-05,
+            "pct_acumulado": 0.9999895235818244
           },
           {
             "SKU": "LTS26-WSB01XL-TL",
             "monto": 13.954,
             "n_ordenes": 1,
-            "pct": 6.991515170991709e-05,
-            "pct_acumulado": 1.0
+            "pct": 1.0476418175755702e-05,
+            "pct_acumulado": 1.0000000000000002
           }
         ],
         "opciones_filtros": {
           "couriers": [
             "Todos",
+            "ACUERDO",
             "BLUEXPRESS",
             "COLECTA",
             "HDC",
@@ -852,12 +974,15 @@
             "FALABELLA F",
             "FALABELLA HDC",
             "GRS",
+            "KITCHEN",
             "KITCHEN CENTER",
             "LATAM PASS",
             "MERCADO LIBRE C",
             "MERCADO LIBRE F",
             "PAGINAS",
             "PARIS",
+            "PARIS C",
+            "PARIS F",
             "RIPLEY FP",
             "RIPLEY FT",
             "RIPLEY RT",
@@ -867,9 +992,15 @@
           "servicios": [
             "Todos",
             "ACUERDO1",
+            "ACUERDO2",
             "BLUEXPRESS",
+            "Blue Express",
+            "Blue Express (regiones)",
+            "Blue Express Priority",
             "COLECTA1",
             "COLECTA2",
+            "DESPACHO EATTOUCH API",
+            "ENVÍO CMR",
             "FLEX",
             "FLEX1",
             "FLEX2",
@@ -878,14 +1009,47 @@
             "HDC",
             "Next Day",
             "Priority",
+            "Recibelo",
+            "Recibelo (RM)",
+            "Recibelo ⚡",
+            "Recíbelo 🕒",
             "Retiro Tienda Ripley Antofagasta_BE",
+            "Retiro Tienda Ripley Arica_BE",
             "Retiro Tienda Ripley Chillan_BE",
+            "Retiro Tienda Ripley Copiapo_BE",
+            "Retiro Tienda Ripley Coquimbo_BE",
+            "Retiro Tienda Ripley Costanera Center_BE",
             "Retiro Tienda Ripley Crillon_BE",
             "Retiro Tienda Ripley Curico_BE",
+            "Retiro Tienda Ripley El Trebol_BE",
+            "Retiro Tienda Ripley Florida_BE",
+            "Retiro Tienda Ripley Huechuraba_BE",
+            "Retiro Tienda Ripley Iquique_BE",
             "Retiro Tienda Ripley La Calera_BE",
+            "Retiro Tienda Ripley Los Andes_BE",
+            "Retiro Tienda Ripley Los Angeles_BE",
+            "Retiro Tienda Ripley Maipu_BE",
             "Retiro Tienda Ripley Mall Calama_BE",
             "Retiro Tienda Ripley Mall Concepcion_BE",
+            "Retiro Tienda Ripley Marina Arauco_BE",
+            "Retiro Tienda Ripley Nueva Alameda_BE",
+            "Retiro Tienda Ripley Nueva Valdivia_BE",
             "Retiro Tienda Ripley Parque Arauco_BE",
+            "Retiro Tienda Ripley Plaza Egana_BE",
+            "Retiro Tienda Ripley Plaza Oeste_BE",
+            "Retiro Tienda Ripley Plaza Vespucio_BE",
+            "Retiro Tienda Ripley Portal Temuco_BE",
+            "Retiro Tienda Ripley Pto.Montt Costanera_BE",
+            "Retiro Tienda Ripley Puente_BE",
+            "Retiro Tienda Ripley Puerto Montt_BE",
+            "Retiro Tienda Ripley Punta Arenas_BE",
+            "Retiro Tienda Ripley Quilpue_BE",
+            "Retiro Tienda Ripley Rancagua_BE",
+            "Retiro Tienda Ripley San Bernardo_BE",
+            "Retiro Tienda Ripley San Fernando_BE",
+            "Retiro Tienda Ripley Talca_BE",
+            "Retiro Tienda Ripley Temuco_BE",
+            "Retiro Tienda Ripley Tobalaba_BE",
             "Retiro Tienda Ripley Valparaiso_BE",
             "Retiro Tienda Ripley Vina Del Mar_BE",
             "Same Day"
@@ -2906,45 +3070,52 @@
       "2026-11": [
         {
           "CURIER": "RECIBELO",
-          "n_pedidos": 444,
-          "ns_courier_pct": 97.7,
-          "ns_empresa_pct": 99.3,
-          "otif_total_pct": 97.2
+          "n_pedidos": 2434,
+          "ns_courier_pct": 95.6,
+          "ns_empresa_pct": 99.4,
+          "otif_total_pct": 95.1
         },
         {
           "CURIER": "BLUEXPRESS",
-          "n_pedidos": 253,
-          "ns_courier_pct": 92.6,
-          "ns_empresa_pct": 97.9,
-          "otif_total_pct": 90.9
+          "n_pedidos": 1470,
+          "ns_courier_pct": 88.8,
+          "ns_empresa_pct": 98.1,
+          "otif_total_pct": 87.0
         },
         {
           "CURIER": "COLECTA",
-          "n_pedidos": 176,
-          "ns_courier_pct": 95.3,
+          "n_pedidos": 871,
+          "ns_courier_pct": 98.6,
           "ns_empresa_pct": 100.0,
-          "otif_total_pct": 95.3
+          "otif_total_pct": 98.6
         },
         {
           "CURIER": "HOME DELIVERY CORP",
-          "n_pedidos": 127,
-          "ns_courier_pct": 100.0,
+          "n_pedidos": 546,
+          "ns_courier_pct": 98.7,
           "ns_empresa_pct": 100.0,
-          "otif_total_pct": 100.0
+          "otif_total_pct": 98.7
         },
         {
           "CURIER": "STARKEN",
-          "n_pedidos": 127,
+          "n_pedidos": 440,
           "ns_courier_pct": 100.0,
-          "ns_empresa_pct": 100.0,
-          "otif_total_pct": 100.0
+          "ns_empresa_pct": 99.8,
+          "otif_total_pct": 99.8
         },
         {
           "CURIER": "WELIVERY",
-          "n_pedidos": 46,
-          "ns_courier_pct": 89.1,
-          "ns_empresa_pct": 100.0,
-          "otif_total_pct": 89.1
+          "n_pedidos": 295,
+          "ns_courier_pct": 93.9,
+          "ns_empresa_pct": 99.3,
+          "otif_total_pct": 93.2
+        },
+        {
+          "CURIER": "ACUERDO",
+          "n_pedidos": 23,
+          "ns_courier_pct": 94.1,
+          "ns_empresa_pct": 29.4,
+          "otif_total_pct": 29.4
         }
       ],
       "2026-10": [
@@ -3515,13 +3686,13 @@
           "desde": "2025-12-26",
           "hasta": "2026-11-25"
         },
-        "n_ordenes": 82563,
-        "n_empresa_ok": 79416,
-        "n_courier_ok": 74916,
-        "n_otif_ok": 74249,
+        "n_ordenes": 87490,
+        "n_empresa_ok": 84141,
+        "n_courier_ok": 79429,
+        "n_otif_ok": 78716,
         "ns_empresa_pct": 96.2,
-        "ns_courier_pct": 90.7,
-        "otif_total_pct": 89.9,
+        "ns_courier_pct": 90.8,
+        "otif_total_pct": 90.0,
         "trend": [
           {
             "key": "2026-01",
@@ -3628,60 +3799,60 @@
             "mes": 11,
             "anio": 2026,
             "label_corto": "11/26",
-            "n_ordenes": 1173,
-            "ns_empresa_pct": 96.3,
-            "ns_courier_pct": 93.5,
-            "otif_total_pct": 93.0
+            "n_ordenes": 6100,
+            "ns_empresa_pct": 96.0,
+            "ns_courier_pct": 92.0,
+            "otif_total_pct": 91.1
           }
         ],
         "por_courier": [
           {
             "CURIER": "RECIBELO",
-            "n_pedidos": 29834,
-            "pct_volumen": 36.2,
-            "ns_courier_pct": 89.6,
-            "otif_total_pct": 89.1,
+            "n_pedidos": 31824,
+            "pct_volumen": 36.4,
+            "ns_courier_pct": 89.8,
+            "otif_total_pct": 89.2,
             "ns_empresa_pct": 96.8
           },
           {
             "CURIER": "BLUEXPRESS",
-            "n_pedidos": 19389,
-            "pct_volumen": 23.5,
-            "ns_courier_pct": 87.4,
-            "otif_total_pct": 85.3,
-            "ns_empresa_pct": 94.8
+            "n_pedidos": 20606,
+            "pct_volumen": 23.6,
+            "ns_courier_pct": 87.2,
+            "otif_total_pct": 85.2,
+            "ns_empresa_pct": 94.9
           },
           {
             "CURIER": "HOME DELIVERY CORP",
-            "n_pedidos": 13170,
-            "pct_volumen": 16.0,
-            "ns_courier_pct": 95.5,
+            "n_pedidos": 13589,
+            "pct_volumen": 15.5,
+            "ns_courier_pct": 95.4,
             "otif_total_pct": 95.4,
             "ns_empresa_pct": 95.5
           },
           {
             "CURIER": "COLECTA",
-            "n_pedidos": 9415,
-            "pct_volumen": 11.4,
-            "ns_courier_pct": 93.4,
-            "otif_total_pct": 93.4,
-            "ns_empresa_pct": 96.6
+            "n_pedidos": 10110,
+            "pct_volumen": 11.6,
+            "ns_courier_pct": 93.7,
+            "otif_total_pct": 93.7,
+            "ns_empresa_pct": 96.8
           },
           {
             "CURIER": "STARKEN",
-            "n_pedidos": 4816,
-            "pct_volumen": 5.8,
+            "n_pedidos": 5129,
+            "pct_volumen": 5.9,
             "ns_courier_pct": 99.3,
             "otif_total_pct": 98.8,
             "ns_empresa_pct": 98.8
           },
           {
             "CURIER": "WELIVERY",
-            "n_pedidos": 4259,
+            "n_pedidos": 4508,
             "pct_volumen": 5.2,
             "ns_courier_pct": 93.8,
             "otif_total_pct": 92.6,
-            "ns_empresa_pct": 97.7
+            "ns_empresa_pct": 97.8
           },
           {
             "CURIER": "RIPLEY",
@@ -3722,69 +3893,85 @@
             "ns_courier_pct": 0.0,
             "otif_total_pct": 0.0,
             "ns_empresa_pct": 100.0
+          },
+          {
+            "CURIER": "ACUERDO",
+            "n_pedidos": 23,
+            "pct_volumen": 0.0,
+            "ns_courier_pct": 69.6,
+            "otif_total_pct": 21.7,
+            "ns_empresa_pct": 21.7
           }
         ],
         "por_canal": [
           {
             "CANAL": "MERCADO LIBRE F",
-            "n_pedidos": 17626,
-            "pct_volumen": 21.3,
+            "n_pedidos": 18806,
+            "pct_volumen": 21.5,
             "ns_empresa_pct": 97.1,
             "ns_courier_pct": 92.8,
             "otif_total_pct": 92.7
           },
           {
             "CANAL": "FALABELLA HDC",
-            "n_pedidos": 13132,
-            "pct_volumen": 15.9,
+            "n_pedidos": 13551,
+            "pct_volumen": 15.5,
             "ns_empresa_pct": 95.5,
             "ns_courier_pct": 95.4,
             "otif_total_pct": 95.4
           },
           {
             "CANAL": "PAGINAS",
-            "n_pedidos": 10079,
-            "pct_volumen": 12.2,
+            "n_pedidos": 10781,
+            "pct_volumen": 12.3,
             "ns_empresa_pct": 95.8,
-            "ns_courier_pct": 86.6,
-            "otif_total_pct": 83.6
+            "ns_courier_pct": 87.0,
+            "otif_total_pct": 84.0
           },
           {
             "CANAL": "MERCADO LIBRE C",
-            "n_pedidos": 9114,
-            "pct_volumen": 11.0,
-            "ns_empresa_pct": 96.5,
+            "n_pedidos": 9860,
+            "pct_volumen": 11.3,
+            "ns_empresa_pct": 96.4,
             "ns_courier_pct": 96.6,
-            "otif_total_pct": 96.4
+            "otif_total_pct": 96.3
           },
           {
             "CANAL": "KITCHEN CENTER",
             "n_pedidos": 5895,
-            "pct_volumen": 7.1,
+            "pct_volumen": 6.7,
             "ns_empresa_pct": 97.9,
             "ns_courier_pct": 94.9,
             "otif_total_pct": 93.7
           },
           {
+            "CANAL": "FALABELLA F",
+            "n_pedidos": 5706,
+            "pct_volumen": 6.5,
+            "ns_empresa_pct": 96.8,
+            "ns_courier_pct": 89.8,
+            "otif_total_pct": 89.3
+          },
+          {
             "CANAL": "PARIS",
             "n_pedidos": 5703,
-            "pct_volumen": 6.9,
+            "pct_volumen": 6.5,
             "ns_empresa_pct": 94.6,
             "ns_courier_pct": 90.2,
             "otif_total_pct": 89.2
           },
           {
-            "CANAL": "FALABELLA F",
-            "n_pedidos": 5531,
-            "pct_volumen": 6.7,
-            "ns_empresa_pct": 96.9,
-            "ns_courier_pct": 89.7,
-            "otif_total_pct": 89.2
+            "CANAL": "WALMART",
+            "n_pedidos": 3682,
+            "pct_volumen": 4.2,
+            "ns_empresa_pct": 97.4,
+            "ns_courier_pct": 92.8,
+            "otif_total_pct": 91.9
           },
           {
             "CANAL": "RIPLEY",
             "n_pedidos": 3665,
-            "pct_volumen": 4.4,
+            "pct_volumen": 4.2,
             "ns_empresa_pct": 91.2,
             "ns_courier_pct": 47.8,
             "otif_total_pct": 46.5
@@ -3792,74 +3979,74 @@
           {
             "CANAL": "DUTY TRAVEL",
             "n_pedidos": 3655,
-            "pct_volumen": 4.4,
+            "pct_volumen": 4.2,
             "ns_empresa_pct": 99.1,
             "ns_courier_pct": 99.6,
             "otif_total_pct": 99.1
           },
           {
-            "CANAL": "WALMART",
-            "n_pedidos": 3522,
-            "pct_volumen": 4.3,
-            "ns_empresa_pct": 97.9,
-            "ns_courier_pct": 93.3,
-            "otif_total_pct": 92.4
-          },
-          {
             "CANAL": "LATAM PASS",
-            "n_pedidos": 1696,
-            "pct_volumen": 2.1,
-            "ns_empresa_pct": 91.0,
-            "ns_courier_pct": 88.8,
-            "otif_total_pct": 87.1
+            "n_pedidos": 2048,
+            "pct_volumen": 2.3,
+            "ns_empresa_pct": 91.7,
+            "ns_courier_pct": 89.2,
+            "otif_total_pct": 87.8
           },
           {
             "CANAL": "TRAVEL DUTY",
-            "n_pedidos": 1118,
-            "pct_volumen": 1.4,
-            "ns_empresa_pct": 98.7,
-            "ns_courier_pct": 98.7,
-            "otif_total_pct": 98.7
+            "n_pedidos": 1414,
+            "pct_volumen": 1.6,
+            "ns_empresa_pct": 99.0,
+            "ns_courier_pct": 99.0,
+            "otif_total_pct": 99.0
           },
           {
             "CANAL": "KITCHEN",
-            "n_pedidos": 535,
-            "pct_volumen": 0.6,
-            "ns_empresa_pct": 97.9,
-            "ns_courier_pct": 93.1,
-            "otif_total_pct": 92.5
-          },
-          {
-            "CANAL": "GRS",
-            "n_pedidos": 387,
-            "pct_volumen": 0.5,
-            "ns_empresa_pct": 93.8,
-            "ns_courier_pct": 94.6,
-            "otif_total_pct": 92.0
+            "n_pedidos": 877,
+            "pct_volumen": 1.0,
+            "ns_empresa_pct": 98.2,
+            "ns_courier_pct": 93.5,
+            "otif_total_pct": 92.9
           },
           {
             "CANAL": "RIPLEY RT",
-            "n_pedidos": 368,
-            "pct_volumen": 0.4,
-            "ns_empresa_pct": 94.8,
-            "ns_courier_pct": 43.8,
-            "otif_total_pct": 43.8
+            "n_pedidos": 476,
+            "pct_volumen": 0.5,
+            "ns_empresa_pct": 94.7,
+            "ns_courier_pct": 38.7,
+            "otif_total_pct": 38.7
           },
           {
-            "CANAL": "BICE",
-            "n_pedidos": 237,
-            "pct_volumen": 0.3,
-            "ns_empresa_pct": 93.7,
-            "ns_courier_pct": 96.2,
-            "otif_total_pct": 90.7
+            "CANAL": "GRS",
+            "n_pedidos": 438,
+            "pct_volumen": 0.5,
+            "ns_empresa_pct": 94.5,
+            "ns_courier_pct": 94.5,
+            "otif_total_pct": 92.2
+          },
+          {
+            "CANAL": "PARIS C",
+            "n_pedidos": 323,
+            "pct_volumen": 0.4,
+            "ns_empresa_pct": 92.9,
+            "ns_courier_pct": 86.4,
+            "otif_total_pct": 85.1
           },
           {
             "CANAL": "RIPLEY FP",
-            "n_pedidos": 218,
+            "n_pedidos": 283,
             "pct_volumen": 0.3,
-            "ns_empresa_pct": 90.4,
-            "ns_courier_pct": 73.9,
-            "otif_total_pct": 71.6
+            "ns_empresa_pct": 90.8,
+            "ns_courier_pct": 77.4,
+            "otif_total_pct": 75.3
+          },
+          {
+            "CANAL": "BICE",
+            "n_pedidos": 241,
+            "pct_volumen": 0.3,
+            "ns_empresa_pct": 93.8,
+            "ns_courier_pct": 96.3,
+            "otif_total_pct": 90.9
           },
           {
             "CANAL": "FALABELLA",
@@ -3871,17 +4058,18 @@
           },
           {
             "CANAL": "RIPLEY FT",
-            "n_pedidos": 26,
+            "n_pedidos": 29,
             "pct_volumen": 0.0,
-            "ns_empresa_pct": 92.3,
-            "ns_courier_pct": 92.3,
-            "otif_total_pct": 92.3
+            "ns_empresa_pct": 93.1,
+            "ns_courier_pct": 93.1,
+            "otif_total_pct": 93.1
           }
         ],
         "opciones": {
           "couriers": [
             "Todos",
             "99MINUTOS",
+            "ACUERDO",
             "BLUEXPRESS",
             "COLECTA",
             "HOME DELIVERY CORP",
@@ -3908,6 +4096,7 @@
             "MERCADO LIBRE F",
             "PAGINAS",
             "PARIS",
+            "PARIS C",
             "RIPLEY",
             "RIPLEY FP",
             "RIPLEY FT",
@@ -4560,18 +4749,18 @@
       },
       {
         "MES": "2026-11",
-        "n_pedidos": 19,
-        "n_medidos": 16,
-        "emp_ok": 4,
-        "cou_ok": 15,
-        "tot_ok": 4,
-        "n_med_cou": 16,
-        "otif_empresa": 0.25,
-        "otif_courier": 0.9375,
-        "otif_total": 0.25,
-        "otif_empresa_pct": 25.0,
-        "otif_courier_pct": 93.8,
-        "otif_total_pct": 25.0
+        "n_pedidos": 9094,
+        "n_medidos": 8592,
+        "emp_ok": 8101,
+        "cou_ok": 6844,
+        "tot_ok": 6665,
+        "n_med_cou": 7640,
+        "otif_empresa": 0.9428538175046555,
+        "otif_courier": 0.8958115183246074,
+        "otif_total": 0.7757216014897579,
+        "otif_empresa_pct": 94.3,
+        "otif_courier_pct": 89.6,
+        "otif_total_pct": 77.6
       },
       {
         "MES": "2026-12",
@@ -4605,16 +4794,16 @@
         "error": null
       },
       "2026-11": {
-        "n_pedidos": 19,
-        "n_medidos": 16,
-        "otif_empresa_pct": 0.25,
-        "otif_courier_pct": 0.9375,
-        "otif_total_pct": 0.25,
-        "n_empresa_ok": 4,
-        "n_courier_ok": 15,
-        "n_otif_ok": 4,
-        "dias_empresa_promedio": 0.625,
-        "dias_courier_promedio": -0.6875,
+        "n_pedidos": 9094,
+        "n_medidos": 8592,
+        "otif_empresa_pct": 0.9428538175046555,
+        "otif_courier_pct": 0.8958115183246074,
+        "otif_total_pct": 0.8723821989528796,
+        "n_empresa_ok": 8101,
+        "n_courier_ok": 6844,
+        "n_otif_ok": 6665,
+        "dias_empresa_promedio": -1380.5422846145138,
+        "dias_courier_promedio": -7243.22778218046,
         "mes": "2026-11",
         "error": null
       },
@@ -4694,18 +4883,228 @@
       ],
       "2026-11": [
         {
+          "CLIENTE": "MERCADO LIBRE F",
+          "n_pedidos": 1957,
+          "n_medidos": 1895,
+          "emp_ok": 1891,
+          "cou_ok": 1654,
+          "tot_ok": 1650,
+          "otif_empresa": 0.9978891820580474,
+          "otif_courier": 0.8728232189973615,
+          "otif_total": 0.8707124010554089,
+          "otif_empresa_pct": 99.8,
+          "otif_courier_pct": 87.3,
+          "otif_total_pct": 87.1
+        },
+        {
+          "CLIENTE": "PAGINAS",
+          "n_pedidos": 1281,
+          "n_medidos": 1270,
+          "emp_ok": 972,
+          "cou_ok": 985,
+          "tot_ok": 854,
+          "otif_empresa": 0.7653543307086614,
+          "otif_courier": 0.7755905511811023,
+          "otif_total": 0.6724409448818898,
+          "otif_empresa_pct": 76.5,
+          "otif_courier_pct": 77.6,
+          "otif_total_pct": 67.2
+        },
+        {
+          "CLIENTE": "MERCADO LIBRE C",
+          "n_pedidos": 1132,
+          "n_medidos": 1093,
+          "emp_ok": 1071,
+          "cou_ok": 925,
+          "tot_ok": 912,
+          "otif_empresa": 0.979871912168344,
+          "otif_courier": 0.8462946020128088,
+          "otif_total": 0.8344007319304666,
+          "otif_empresa_pct": 98.0,
+          "otif_courier_pct": 84.6,
+          "otif_total_pct": 83.4
+        },
+        {
+          "CLIENTE": "FALABELLA HDC",
+          "n_pedidos": 1056,
+          "n_medidos": 788,
+          "emp_ok": 788,
+          "cou_ok": 467,
+          "tot_ok": 467,
+          "otif_empresa": 1.0,
+          "otif_courier": 0.5926395939086294,
+          "otif_total": 0.5926395939086294,
+          "otif_empresa_pct": 100.0,
+          "otif_courier_pct": 59.3,
+          "otif_total_pct": 59.3
+        },
+        {
+          "CLIENTE": "KITCHEN",
+          "n_pedidos": 628,
+          "n_medidos": 625,
+          "emp_ok": 579,
+          "cou_ok": 483,
+          "tot_ok": 475,
+          "otif_empresa": 0.9264,
+          "otif_courier": 0.7728,
+          "otif_total": 0.76,
+          "otif_empresa_pct": 92.6,
+          "otif_courier_pct": 77.3,
+          "otif_total_pct": 76.0
+        },
+        {
+          "CLIENTE": "PARIS C",
+          "n_pedidos": 590,
+          "n_medidos": 564,
+          "emp_ok": 558,
+          "cou_ok": 425,
+          "tot_ok": 420,
+          "otif_empresa": 0.9893617021276596,
+          "otif_courier": 0.7535460992907801,
+          "otif_total": 0.7446808510638298,
+          "otif_empresa_pct": 98.9,
+          "otif_courier_pct": 75.4,
+          "otif_total_pct": 74.5
+        },
+        {
+          "CLIENTE": "TRAVEL DUTY",
+          "n_pedidos": 518,
+          "n_medidos": 517,
+          "emp_ok": 517,
+          "cou_ok": 517,
+          "tot_ok": 517,
+          "otif_empresa": 1.0,
+          "otif_courier": 1.0,
+          "otif_total": 1.0,
+          "otif_empresa_pct": 100.0,
+          "otif_courier_pct": 100.0,
+          "otif_total_pct": 100.0
+        },
+        {
+          "CLIENTE": "LATAM PASS",
+          "n_pedidos": 515,
+          "n_medidos": 491,
+          "emp_ok": 473,
+          "cou_ok": 423,
+          "tot_ok": 423,
+          "otif_empresa": 0.9633401221995926,
+          "otif_courier": 0.8615071283095723,
+          "otif_total": 0.8615071283095723,
+          "otif_empresa_pct": 96.3,
+          "otif_courier_pct": 86.2,
+          "otif_total_pct": 86.2
+        },
+        {
+          "CLIENTE": "FALABELLA F",
+          "n_pedidos": 500,
+          "n_medidos": 476,
+          "emp_ok": 475,
+          "cou_ok": 424,
+          "tot_ok": 423,
+          "otif_empresa": 0.9978991596638656,
+          "otif_courier": 0.8907563025210085,
+          "otif_total": 0.8886554621848739,
+          "otif_empresa_pct": 99.8,
+          "otif_courier_pct": 89.1,
+          "otif_total_pct": 88.9
+        },
+        {
+          "CLIENTE": "RIPLEY RT",
+          "n_pedidos": 292,
+          "n_medidos": 283,
+          "emp_ok": 214,
+          "cou_ok": 27,
+          "tot_ok": 27,
+          "otif_empresa": 0.7561837455830389,
+          "otif_courier": 0.09540636042402827,
+          "otif_total": 0.09540636042402827,
+          "otif_empresa_pct": 75.6,
+          "otif_courier_pct": 9.5,
+          "otif_total_pct": 9.5
+        },
+        {
+          "CLIENTE": "WALMART",
+          "n_pedidos": 259,
+          "n_medidos": 236,
+          "emp_ok": 232,
+          "cou_ok": 192,
+          "tot_ok": 192,
+          "otif_empresa": 0.9830508474576272,
+          "otif_courier": 0.8135593220338984,
+          "otif_total": 0.8135593220338984,
+          "otif_empresa_pct": 98.3,
+          "otif_courier_pct": 81.4,
+          "otif_total_pct": 81.4
+        },
+        {
+          "CLIENTE": "PARIS F",
+          "n_pedidos": 149,
+          "n_medidos": 146,
+          "emp_ok": 145,
+          "cou_ok": 140,
+          "tot_ok": 139,
+          "otif_empresa": 0.9931506849315068,
+          "otif_courier": 0.958904109589041,
+          "otif_total": 0.952054794520548,
+          "otif_empresa_pct": 99.3,
+          "otif_courier_pct": 95.9,
+          "otif_total_pct": 95.2
+        },
+        {
+          "CLIENTE": "RIPLEY FP",
+          "n_pedidos": 113,
+          "n_medidos": 108,
+          "emp_ok": 99,
+          "cou_ok": 97,
+          "tot_ok": 92,
+          "otif_empresa": 0.9166666666666666,
+          "otif_courier": 0.8981481481481481,
+          "otif_total": 0.8518518518518519,
+          "otif_empresa_pct": 91.7,
+          "otif_courier_pct": 89.8,
+          "otif_total_pct": 85.2
+        },
+        {
+          "CLIENTE": "GRS",
+          "n_pedidos": 66,
+          "n_medidos": 66,
+          "emp_ok": 66,
+          "cou_ok": 57,
+          "tot_ok": 57,
+          "otif_empresa": 1.0,
+          "otif_courier": 0.8636363636363636,
+          "otif_total": 0.8636363636363636,
+          "otif_empresa_pct": 100.0,
+          "otif_courier_pct": 86.4,
+          "otif_total_pct": 86.4
+        },
+        {
           "CLIENTE": "BICE",
-          "n_pedidos": 19,
-          "n_medidos": 16,
-          "emp_ok": 4,
-          "cou_ok": 15,
-          "tot_ok": 4,
-          "otif_empresa": 0.25,
-          "otif_courier": 0.9375,
-          "otif_total": 0.25,
-          "otif_empresa_pct": 25.0,
-          "otif_courier_pct": 93.8,
-          "otif_total_pct": 25.0
+          "n_pedidos": 28,
+          "n_medidos": 25,
+          "emp_ok": 13,
+          "cou_ok": 23,
+          "tot_ok": 12,
+          "otif_empresa": 0.52,
+          "otif_courier": 0.92,
+          "otif_total": 0.48,
+          "otif_empresa_pct": 52.0,
+          "otif_courier_pct": 92.0,
+          "otif_total_pct": 48.0
+        },
+        {
+          "CLIENTE": "RIPLEY FT",
+          "n_pedidos": 10,
+          "n_medidos": 9,
+          "emp_ok": 8,
+          "cou_ok": 5,
+          "tot_ok": 5,
+          "otif_empresa": 0.8888888888888888,
+          "otif_courier": 0.5555555555555556,
+          "otif_total": 0.5555555555555556,
+          "otif_empresa_pct": 88.9,
+          "otif_courier_pct": 55.6,
+          "otif_total_pct": 55.6
         }
       ],
       "2026-10": [
@@ -5493,17 +5892,59 @@
       "2026-11": [
         {
           "CURIER": "RECIBELO",
-          "n_pedidos": 14,
-          "otif_courier": 0.7857142857142857,
-          "dias_promedio": 0.1,
-          "otif_courier_pct": 78.6
+          "n_pedidos": 3621,
+          "otif_courier": 0.8588787627727147,
+          "dias_promedio": -448.9,
+          "otif_courier_pct": 85.9
         },
         {
           "CURIER": "BLUEXPRESS",
-          "n_pedidos": 5,
-          "otif_courier": 0.8,
-          "dias_promedio": -3.0,
-          "otif_courier_pct": 80.0
+          "n_pedidos": 2286,
+          "otif_courier": 0.6386701662292213,
+          "dias_promedio": -12943.4,
+          "otif_courier_pct": 63.9
+        },
+        {
+          "CURIER": "COLECTA",
+          "n_pedidos": 1066,
+          "otif_courier": 0.8264540337711069,
+          "dias_promedio": -4332.1,
+          "otif_courier_pct": 82.6
+        },
+        {
+          "CURIER": "HDC",
+          "n_pedidos": 1056,
+          "otif_courier": 0.4422348484848485,
+          "dias_promedio": -25279.3,
+          "otif_courier_pct": 44.2
+        },
+        {
+          "CURIER": "STARKEN",
+          "n_pedidos": 544,
+          "otif_courier": 0.9797794117647058,
+          "dias_promedio": -430.9,
+          "otif_courier_pct": 98.0
+        },
+        {
+          "CURIER": "WELIVERY",
+          "n_pedidos": 472,
+          "otif_courier": 0.798728813559322,
+          "dias_promedio": -6116.1,
+          "otif_courier_pct": 79.9
+        },
+        {
+          "CURIER": "ACUERDO",
+          "n_pedidos": 26,
+          "otif_courier": 0.6153846153846154,
+          "dias_promedio": -0.8,
+          "otif_courier_pct": 61.5
+        },
+        {
+          "CURIER": "",
+          "n_pedidos": 23,
+          "otif_courier": 0.0,
+          "dias_promedio": NaN,
+          "otif_courier_pct": 0.0
         }
       ],
       "2026-10": [
@@ -5774,14 +6215,504 @@
       ],
       "2026-11": [
         {
-          "FECHA": "2026-11-25",
-          "ORDEN": "QMLFDFEDO",
-          "CLIENTE": "BICE",
-          "CURIER": "RECIBELO",
-          "Estado Empresa": "Demorado",
+          "FECHA": "2026-11-12",
+          "ORDEN": "25405045501-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
           "CUMPLIMIENTO COURIER": "Demorado",
-          "dias_empresa": 1.0,
-          "dias_courier": 1.0
+          "dias_empresa": 0.0,
+          "dias_courier": 10.0
+        },
+        {
+          "FECHA": "2026-11-09",
+          "ORDEN": "941963",
+          "CLIENTE": "KITCHEN",
+          "CURIER": "WELIVERY",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": -1.0,
+          "dias_courier": 10.0
+        },
+        {
+          "FECHA": "2026-11-06",
+          "ORDEN": "#23163",
+          "CLIENTE": "PAGINAS",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 10.0
+        },
+        {
+          "FECHA": "2026-11-01",
+          "ORDEN": "LH20712",
+          "CLIENTE": "PAGINAS",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 8.0
+        },
+        {
+          "FECHA": "2026-11-19",
+          "ORDEN": "LH20887",
+          "CLIENTE": "PAGINAS",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 7.0
+        },
+        {
+          "FECHA": "2026-11-11",
+          "ORDEN": "2000015989845741",
+          "CLIENTE": "MERCADO LIBRE F",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 7.0
+        },
+        {
+          "FECHA": "2026-11-03",
+          "ORDEN": "25384787901-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 6.0
+        },
+        {
+          "FECHA": "2026-11-06",
+          "ORDEN": "25391237101-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 6.0
+        },
+        {
+          "FECHA": "2026-11-07",
+          "ORDEN": "25393445501-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 6.0
+        },
+        {
+          "FECHA": "2026-11-10",
+          "ORDEN": "25399237401-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 6.0
+        },
+        {
+          "FECHA": "2026-11-17",
+          "ORDEN": "25415163701-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 6.0
+        },
+        {
+          "FECHA": "2026-11-08",
+          "ORDEN": "3157154391",
+          "CLIENTE": "PARIS C",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-01",
+          "ORDEN": "25380501601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-02",
+          "ORDEN": "25383936801-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-03",
+          "ORDEN": "25384597702-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-12",
+          "ORDEN": "25404447302-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-15",
+          "ORDEN": "25410894401-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-16",
+          "ORDEN": "25413333601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-17",
+          "ORDEN": "25415587301-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-19",
+          "ORDEN": "25418162501-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-03",
+          "ORDEN": "LH20730",
+          "CLIENTE": "PAGINAS",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-12",
+          "ORDEN": "2000019516076496",
+          "CLIENTE": "MERCADO LIBRE F",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 5.0
+        },
+        {
+          "FECHA": "2026-11-11",
+          "ORDEN": "3157768840",
+          "CLIENTE": "PARIS C",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-01",
+          "ORDEN": "25379572502-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-03",
+          "ORDEN": "25384899001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-04",
+          "ORDEN": "25386826601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-05",
+          "ORDEN": "25390112001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-06",
+          "ORDEN": "25392143601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-07",
+          "ORDEN": "25392716001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-08",
+          "ORDEN": "25394488501-A",
+          "CLIENTE": "RIPLEY FP",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-09",
+          "ORDEN": "25397430601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-13",
+          "ORDEN": "25406841501-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-16",
+          "ORDEN": "25413198001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-17",
+          "ORDEN": "25415265001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-20",
+          "ORDEN": "25420593001-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-05",
+          "ORDEN": "#23148",
+          "CLIENTE": "PAGINAS",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-06",
+          "ORDEN": "2000019377232796",
+          "CLIENTE": "MERCADO LIBRE F",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-18",
+          "ORDEN": "2000016136408149",
+          "CLIENTE": "MERCADO LIBRE F",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-21",
+          "ORDEN": "2000016183288033",
+          "CLIENTE": "MERCADO LIBRE F",
+          "CURIER": "RECIBELO",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-10",
+          "ORDEN": "S313920",
+          "CLIENTE": "LATAM PASS",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": -1.0,
+          "dias_courier": 4.0
+        },
+        {
+          "FECHA": "2026-11-21",
+          "ORDEN": "8902661000107",
+          "CLIENTE": "WALMART",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-04",
+          "ORDEN": "3156455751",
+          "CLIENTE": "PARIS C",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-11",
+          "ORDEN": "3157768690",
+          "CLIENTE": "PARIS C",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-20",
+          "ORDEN": "3159391240",
+          "CLIENTE": "PARIS C",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": -7.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-01",
+          "ORDEN": "25380139402-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-05",
+          "ORDEN": "25388942302-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": -1.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-05",
+          "ORDEN": "25389109601-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": -1.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-07",
+          "ORDEN": "25393919301-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-08",
+          "ORDEN": "25394707401-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
+        },
+        {
+          "FECHA": "2026-11-11",
+          "ORDEN": "25403452101-A",
+          "CLIENTE": "RIPLEY RT",
+          "CURIER": "BLUEXPRESS",
+          "Estado Empresa": "A Tiempo",
+          "CUMPLIMIENTO COURIER": "Demorado",
+          "dias_empresa": 0.0,
+          "dias_courier": 3.0
         }
       ],
       "2026-10": [
@@ -7796,42 +8727,161 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.06014439954957938,
-      "total_pickings": 15097,
-      "on_time": 909,
-      "on_time_pct": 0.06021063787507452,
-      "in_full": 15093,
-      "in_full_pct": 0.9997350466980195,
-      "both": 908,
+      "valor": 0.05902824253781288,
+      "total_pickings": 14942,
+      "on_time": 885,
+      "on_time_pct": 0.059229018872975506,
+      "in_full": 14936,
+      "in_full_pct": 0.9995984473296747,
+      "both": 882,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06542056074766354,
-      "total_pickings": 321,
+      "valor": 0.06796116504854369,
+      "total_pickings": 309,
       "on_time": 22,
-      "on_time_pct": 0.06853582554517133,
-      "in_full": 317,
-      "in_full_pct": 0.9875389408099688,
+      "on_time_pct": 0.07119741100323625,
+      "in_full": 305,
+      "in_full_pct": 0.9870550161812298,
       "both": 21,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.999793846312426,
-      "ok": 19399,
-      "total": 19403,
+      "valor": 0.99979376127868,
+      "ok": 19391,
+      "total": 19395,
       "errores": 4,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.5599150646838353,
-      "n_recepciones": 919,
+      "valor": 2.6497397317188986,
+      "n_recepciones": 936,
       "min": 0.0002777777777777778,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01790",
+          "proveedor": "Falabella Retail, Falabella Full · Cajas (A) · Lo Espejo",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 15:04",
+          "done": "2026-12-03 15:04"
+        },
+        {
+          "picking": "BFFa/RET/00172",
+          "proveedor": "Cliente Falabella Fcom, Isaías Penchulef",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 14:29",
+          "done": "2026-12-03 14:29"
+        },
+        {
+          "picking": "CA1/RET/01789",
+          "proveedor": "Cliente Paris, joaquin ulloa",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFFa/RET/00170",
+          "proveedor": "Cliente Falabella Fcom, MARCELA CASTRO",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFFa/RET/00171",
+          "proveedor": "Cliente Falabella Fcom, Hugo Montero",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "BFP/RET/00026",
+          "proveedor": "Cliente Paris, Leonardo Nolasco Provoste Alarcon",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:34",
+          "done": "2026-12-03 13:34"
+        },
+        {
+          "picking": "CA1/RET/01785",
+          "proveedor": "Cliente Shopify, Diego Maldonado",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:32",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "OOB/IN/00004",
+          "proveedor": "Cliente Shopify, cuiping zheng",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01786",
+          "proveedor": "Cliente Falabella Fcom, Andrés Escobar",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01787",
+          "proveedor": "Cliente Falabella Fcom, jessica burgos leon",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/RET/01788",
+          "proveedor": "Cliente Falabella Fcom, Vanessa Duarte Souquet",
+          "horas": 0.0,
+          "scheduled": "2026-12-03 13:33",
+          "done": "2026-12-03 13:33"
+        },
+        {
+          "picking": "CA1/IN/01125",
+          "proveedor": "Shenzhen Topwill Electronic Co. Ltd",
+          "horas": 127.6,
+          "scheduled": "2026-11-27 12:08",
+          "done": "2026-12-02 19:42"
+        },
+        {
+          "picking": "CA1/RET/01784",
+          "proveedor": "Cliente Kitchen Center",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 19:35",
+          "done": "2026-12-02 19:35"
+        },
+        {
+          "picking": "CA1/RET/01782",
+          "proveedor": "Cliente Falabella Fcom, Christian Celis Lister",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:34",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "CA1/RET/01783",
+          "proveedor": "Cliente Paris, MARCELA CONCHA",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "BFFa/RET/00168",
+          "proveedor": "Cliente Falabella Fcom, Edita Olivares Jorquera",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
+        {
+          "picking": "BFFa/RET/00169",
+          "proveedor": "Cliente Falabella Fcom, Carolina Mora Richards",
+          "horas": 0.0,
+          "scheduled": "2026-12-02 14:35",
+          "done": "2026-12-02 14:35"
+        },
         {
           "picking": "CA1/RET/01781",
           "proveedor": "Cliente Falabella Fcom, Carmen Besa Vergara",
@@ -7852,125 +8902,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-01 18:02",
           "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01779",
-          "proveedor": "Cliente Mercado Libre, Fernando Quiñones",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:02",
-          "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01780",
-          "proveedor": "Cliente Falabella Fcom, Maria Elgueta",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:02",
-          "done": "2026-12-01 18:02"
-        },
-        {
-          "picking": "CA1/RET/01777",
-          "proveedor": "Cliente Mercado Libre, José Manuel Silva Lecaros",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 18:01",
-          "done": "2026-12-01 18:01"
-        },
-        {
-          "picking": "BFML/RET/00065",
-          "proveedor": "Cliente Mercado Libre, Yolanda Elena Pino Menares",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "BFML/RET/00066",
-          "proveedor": "Cliente Mercado Libre, natalia mondaca Escobar",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:03",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "BFFa/RET/00166",
-          "proveedor": "Cliente Falabella Fcom, Coraly Camacony tapia",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:03",
-          "done": "2026-12-01 14:03"
-        },
-        {
-          "picking": "CA1/RET/01775",
-          "proveedor": "Cliente Kitchen Center",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:02"
-        },
-        {
-          "picking": "CA1/RET/01776",
-          "proveedor": "Cliente Mercado Libre, Alexis estay",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 14:02",
-          "done": "2026-12-01 14:02"
-        },
-        {
-          "picking": "CA1/RET/01772",
-          "proveedor": "Cliente Mercado Libre, Javiera Alarcon",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01773",
-          "proveedor": "Cliente Mercado Libre, Juan Manzur",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01774",
-          "proveedor": "Cliente Mercado Libre, Isidora del Pilar Guzmán Larraín",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:13",
-          "done": "2026-12-01 12:13"
-        },
-        {
-          "picking": "CA1/RET/01769",
-          "proveedor": "Cliente Mercado Libre, Constanza Paz Marini Carvajal",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01770",
-          "proveedor": "Cliente Mercado Libre, Isabel Marulanda",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01771",
-          "proveedor": "Cliente Mercado Libre, Giovanna valdivia",
-          "horas": 0.0,
-          "scheduled": "2026-12-01 12:12",
-          "done": "2026-12-01 12:12"
-        },
-        {
-          "picking": "CA1/RET/01767",
-          "proveedor": "Cliente Ripley, Pablo Bastidas Perez",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
-        },
-        {
-          "picking": "CA1/RET/01768",
-          "proveedor": "Cliente Paris, Sasha Bertolotto",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
-        },
-        {
-          "picking": "BFFa/RET/00164",
-          "proveedor": "Cliente Falabella Fcom, Jonathan Jiménez Riquelme",
-          "horas": 0.0,
-          "scheduled": "2026-11-30 16:16",
-          "done": "2026-11-30 16:16"
         }
       ],
       "error": null
