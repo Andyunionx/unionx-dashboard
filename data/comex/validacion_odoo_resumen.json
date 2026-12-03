@@ -1,9 +1,9 @@
 {
-  "generado_en": "2026-12-02T00:40:44.832160",
-  "total_pis": 3,
-  "pis_ingresados": 0,
+  "generado_en": "2026-12-03T01:16:30.430449",
+  "total_pis": 5,
+  "pis_ingresados": 1,
   "pis_parciales": 1,
-  "pis_pendientes": 2,
+  "pis_pendientes": 3,
   "sku_no_match_odoo": 1,
   "por_pi": [
     {
@@ -18,6 +18,19 @@
       "unidades_recibidas": 0.0,
       "ratio_pi": 0.0,
       "status_pi": "\ud83d\udd34 PENDIENTE"
+    },
+    {
+      "pi": "26TP0806PI",
+      "fecha_embarque": "2026-12-02",
+      "skus_total": 2,
+      "skus_ingresados": 1,
+      "skus_parciales": 0,
+      "skus_pendientes": 1,
+      "skus_sin_info": 0,
+      "unidades_esperadas": 504.0,
+      "unidades_recibidas": 513.0,
+      "ratio_pi": 1.018,
+      "status_pi": "\ud83d\udfe2 INGRESADO"
     },
     {
       "pi": "26TP0816PI",
@@ -41,9 +54,22 @@
       "skus_pendientes": 33,
       "skus_sin_info": 0,
       "unidades_esperadas": 7049.0,
-      "unidades_recibidas": 486.0,
+      "unidades_recibidas": 487.0,
       "ratio_pi": 0.069,
       "status_pi": "\ud83d\udfe1 INICIANDO"
+    },
+    {
+      "pi": "26TP1011PI",
+      "fecha_embarque": "2026-12-02",
+      "skus_total": 4,
+      "skus_ingresados": 0,
+      "skus_parciales": 0,
+      "skus_pendientes": 4,
+      "skus_sin_info": 0,
+      "unidades_esperadas": 2358.0,
+      "unidades_recibidas": 4.0,
+      "ratio_pi": 0.002,
+      "status_pi": "\ud83d\udd34 PENDIENTE"
     }
   ]
 }

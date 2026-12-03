@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-02T00:40:52.450622",
+  "generado_en": "2026-12-03T01:16:37.625388",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1377,
-    "posiciones_ocupadas_hoy": 717,
-    "posiciones_libres_hoy": 660,
-    "pct_ocupacion_hoy": 52.1,
-    "m3_stock_calculado": 733.3
+    "posiciones_ocupadas_hoy": 702,
+    "posiciones_libres_hoy": 675,
+    "pct_ocupacion_hoy": 51.0,
+    "m3_stock_calculado": 719.0
   },
   "pico_proyectado": {
-    "fecha": "2026-12-02",
-    "posiciones_ocupadas": 708.6,
-    "pct_ocupacion": 51.5
+    "fecha": "2026-12-03",
+    "posiciones_ocupadas": 696.1,
+    "pct_ocupacion": 50.6
   },
   "minimo_proyectado": {
     "fecha": "2027-01-29",
-    "posiciones_ocupadas": 575.6,
-    "pct_ocupacion": 41.8
+    "posiciones_ocupadas": 564.4,
+    "pct_ocupacion": 41.0
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -53,31 +53,47 @@
       "m3": 54.74,
       "unidades": 7049.0,
       "transporte": ""
+    },
+    {
+      "pi": "26TP0806PI",
+      "fecha_eta": "2026-12-02",
+      "pallets": 0.6,
+      "m3": 0.67,
+      "unidades": 504.0,
+      "transporte": ""
+    },
+    {
+      "pi": "26TP1011PI",
+      "fecha_eta": "2026-12-02",
+      "pallets": 13.2,
+      "m3": 15.84,
+      "unidades": 2358.0,
+      "transporte": ""
     }
   ],
-  "pallets_total_entrantes_horizonte": 45.6,
-  "pallets_total_salientes_horizonte": 141.4,
-  "m3_total_entrante_horizonte": 54.7,
-  "m3_total_saliente_horizonte": 169.6,
+  "pallets_total_entrantes_horizonte": 59.4,
+  "pallets_total_salientes_horizonte": 146.0,
+  "m3_total_entrante_horizonte": 71.3,
+  "m3_total_saliente_horizonte": 175.2,
   "salidas_debug": {
     "horizonte_dias": 90,
-    "sku_con_vol_odoo": 777,
+    "sku_con_vol_odoo": 779,
     "sku_fallback": 5,
-    "fallback_vol_m3": 0.00576,
+    "fallback_vol_m3": 0.00575,
     "demanda_total_unidades_horizonte": 66211.0,
-    "demanda_cumplida_unidades": 16727.0,
-    "demanda_no_cubierta_unidades_total": 49484.0,
-    "pct_demanda_cumplida": 25.3,
-    "sku_sin_match_stock_count": 37,
+    "demanda_cumplida_unidades": 16819.0,
+    "demanda_no_cubierta_unidades_total": 49392.0,
+    "pct_demanda_cumplida": 25.4,
+    "sku_sin_match_stock_count": 36,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 23081.0,
+        "unid_no_cubiertas": 23123.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 13276.0,
+        "unid_no_cubiertas": 13301.0,
         "sin_match_stock": true
       },
       {
@@ -97,32 +113,27 @@
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 422.0,
+        "unid_no_cubiertas": 425.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933831843970",
+        "unid_no_cubiertas": 373.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "67933857637909",
         "unid_no_cubiertas": 345.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 329.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "67933857637909",
-        "unid_no_cubiertas": 304.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "SMBATSAV9-CR",
-        "unid_no_cubiertas": 298.0,
+        "unid_no_cubiertas": 335.0,
         "sin_match_stock": true
       },
       {
         "sku": "1659991971809",
-        "unid_no_cubiertas": 265.0,
+        "unid_no_cubiertas": 267.0,
         "sin_match_stock": true
       },
       {
@@ -132,7 +143,7 @@
       },
       {
         "sku": "LHCAMACXPL",
-        "unid_no_cubiertas": 217.0,
+        "unid_no_cubiertas": 220.0,
         "sin_match_stock": true
       },
       {
@@ -142,7 +153,7 @@
       },
       {
         "sku": "1661872956577",
-        "unid_no_cubiertas": 152.0,
+        "unid_no_cubiertas": 157.0,
         "sin_match_stock": true
       },
       {
@@ -157,17 +168,22 @@
       },
       {
         "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 113.0,
+        "unid_no_cubiertas": 119.0,
         "sin_match_stock": true
       },
       {
         "sku": "1650302269777",
-        "unid_no_cubiertas": 97.0,
+        "unid_no_cubiertas": 98.0,
         "sin_match_stock": true
       },
       {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 88.0,
+        "unid_no_cubiertas": 94.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "LHSWVIBCR",
+        "unid_no_cubiertas": 82.0,
         "sin_match_stock": true
       }
     ],
