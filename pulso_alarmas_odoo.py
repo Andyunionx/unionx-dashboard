@@ -389,6 +389,16 @@ try:
 except Exception as e:
     advertencias.append(f"Chequeo Yuju falló: {str(e)[:100]}")
 
+# ---- Flujo de recepción CA1 (CA1/Input → CA1/Stock): quiebre artificial, varados, guardados revertidos, duplicados por PI ----
+# Agregado 3-dic-2026 (Hugo). Va solo en el pulso completo (ALARMAS_EMAIL_TO = Andrés); no usa NEGATIVOS_EMAIL_TO.
+try:
+    from chequeo_flujo_recepcion import chequear as _chequear_recepcion
+    _c, _a, _ = _chequear_recepcion(lambda m, mt, *a, **k: rpc(m, mt, list(a), k), personas=nombres_personas)
+    criticas.extend("RECEPCIÓN CA1 · " + x for x in _c)
+    advertencias.extend("RECEPCIÓN CA1 · " + x for x in _a)
+except Exception as e:
+    advertencias.append(f"Chequeo flujo de recepción CA1 falló: {str(e)[:100]}")
+
 # ---- armar correo ----
 estado_gral = "🔴" if criticas else ("🟡" if advertencias else "✅")
 fecha = hora_chile().strftime("%d-%m-%Y %H:%M")  # hora de Chile (zona America/Santiago)
@@ -408,7 +418,7 @@ def bloque(titulo, items, color):
 
 html = f"""<div style='font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1e293b;max-width:860px'>
 <h2 style='margin:0 0 4px'>{estado_gral} Pulso Alarmas Odoo · {fecha} (hora de Chile)</h2>
-<p style='margin:0 0 14px;color:#64748b'>Salud de crons, cola DTE y Yuju · {len(crons)} crons ({sum(1 for c in crons if c['active'])} activos) · cola SII: {n_pend:,} sin enviar · rechazados 48h: {n_rej} · reparos 48h: {n_obj}<br>{yuju_resumen}</p>
+<p style='margin:0 0 14px;color:#64748b'>Salud de crons, cola DTE, Yuju y recepción CA1 · {len(crons)} crons ({sum(1 for c in crons if c['active'])} activos) · cola SII: {n_pend:,} sin enviar · rechazados 48h: {n_rej} · reparos 48h: {n_obj}<br>{yuju_resumen}</p>
 {bloque('🔴 CRÍTICAS — requieren acción hoy', criticas, '#fee2e2')}
 {bloque('🟡 Advertencias', advertencias, '#fef9c3')}
 {"<p style='margin:0 0 14px'>✅ Sin alarmas: todos los crons vigilados corriendo y cola SII normal.</p>" if not criticas and not advertencias else ""}
