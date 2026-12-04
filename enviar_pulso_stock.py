@@ -32,7 +32,8 @@ EMAIL_TO = [e.strip() for e in os.environ.get(
 
 AZ = "#1E3A5F"; GR = "#EBF0F8"
 # Gated: si FULFILLMENT_LIVE=1, el fulfillment del pulso viene del LIVE de Martín
-# (directo de cada marketplace, no Odoo); Walmart se mantiene desde Odoo. Mientras
+# (directo de cada marketplace, no Odoo); Walmart y Paris se mantienen desde Odoo
+# (fulfillment_live.SIN_FEED_LIVE) y Ferias (BFE) es bodega propia, no fulfillment. Mientras
 # el feed de Martín siga en PRUEBA queda apagado (ver fulfillment_live.py).
 FULFILLMENT_LIVE = os.environ.get("FULFILLMENT_LIVE", "0") == "1"
 def clp(n): return "$" + "{:,.0f}".format(n).replace(",", ".")
@@ -47,7 +48,7 @@ def _cargar_detalle() -> pd.DataFrame:
         try:
             from fulfillment_live import aplicar_live
             det = aplicar_live(det)[COLS].copy()
-            print("[pulso] fulfillment LIVE de Martín aplicado (Walmart desde Odoo)", flush=True)
+            print("[pulso] fulfillment LIVE de Martín aplicado (Walmart y Paris desde Odoo)", flush=True)
         except Exception as e:
             print(f"[pulso][WARN] fulfillment live no aplicado, se usa Odoo: {type(e).__name__}: {e}", flush=True)
     # SKU vacío pero con "[CODE]" en el nombre → recuperar el SKU (dato de origen:

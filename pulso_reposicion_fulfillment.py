@@ -40,8 +40,10 @@ HIST = ROOT / "data/historico/ventas_historico.parquet"
 MES = ROOT / "data/historico/ventas_mes_actual.parquet"
 OUT_DIR = ROOT / "data/outputs"
 CANALES = ["Mercado Libre", "Falabella", "Paris", "Walmart"]
+# BFE = Bodega Ferias (stock propio, no fulfillment): fuera del mapa (4-dic, hallazgo Homero; con el
+# respaldo Odoo se sumaba al Full de Falabella).
 BOD2CANAL = {"BFML": "Mercado Libre", "BFFa": "Falabella", "BFP": "Paris",
-             "BFR": "Ripley", "BFW": "Walmart", "BFE": "Falabella"}
+             "BFR": "Ripley", "BFW": "Walmart"}
 DIGITAL = {"Marketplace", "Páginas propias", "Páginas Propias", "Fidelización"}
 # Canales cuyo stock full NO se toma del feed de Martín (cae a Odoo BF*). Paris (13-oct, Claudia): el feed
 # (/v2/stock isFulfillment=true) no refleja las reposiciones al FF — desde el 1-sep solo baja (274 → 205 uds,

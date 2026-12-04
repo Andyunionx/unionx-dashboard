@@ -28,9 +28,18 @@ CANAL_MAP = {
     "Mercado Libre (Full)": "Mercado Libre", "Falabella (FBF)": "Falabella",
     "Paris (FF)": "Paris", "Ripley (Fulfillment)": "Ripley", "Walmart": "Walmart",
 }
-# bodega Odoo (prefijo BF*) -> canal
+# bodega Odoo (prefijo BF*) -> canal. BFE = Bodega Ferias (stock propio para ferias y bazares, no es
+# fulfillment de ningún marketplace): NO va aquí. Mapeada a Falabella, el pulso la borraba cuando venía
+# el feed de Falabella (hallazgo Homero 4-dic: 2 u al 30-nov). Fuera del mapa queda como bodega Odoo.
 BOD2CANAL = {"BFML": "Mercado Libre", "BFFa": "Falabella", "BFP": "Paris",
-             "BFR": "Ripley", "BFW": "Walmart", "BFE": "Falabella"}
+             "BFR": "Ripley", "BFW": "Walmart"}
+# Canales del feed que el pulso NO usa: su stock full sale de Odoo (BF*). Paris: el feed (/v2/stock
+# isFulfillment=true) no refleja las reposiciones al FF desde septiembre (13-oct, Claudia: feed 205 u vs
+# Seller Center 449 vs Odoo BFP 494); de sep a nov solo bajó (274 -> 175 u) mientras Odoo registró
+# +1.061 u de reposición y -638 u de venta en oct-nov; desde el 26-nov viene vacío. Odoo BFP registra
+# reposiciones y ventas. Mismo criterio que pulso_reposicion_fulfillment.SIN_FEED_LIVE. Volver al feed
+# cuando Martín lo corrija y calce con el Seller Center. Walmart no viene en el feed (sale de Odoo igual).
+SIN_FEED_LIVE = {"Paris"}
 # canal -> bodega sintética para el Pulso
 CANAL2BOD = {"Mercado Libre": "Fulfillment ML", "Falabella": "Fulfillment Fala",
              "Paris": "Fulfillment Paris", "Ripley": "Fulfillment Ripley",
@@ -148,7 +157,8 @@ def aplicar_live(det: pd.DataFrame, live: pd.DataFrame | None = None) -> pd.Data
     Marca, Qty, Reservada, Disponible, Costo Unit, Valor."""
     if live is None:
         live = pd.read_parquet(LIVE_PARQUET) if LIVE_PARQUET.exists() else cargar_live()
-    canales_live = set(live["canal"].unique())  # canales con dato live (Walmart NO)
+    live = live[~live["canal"].isin(SIN_FEED_LIVE)]  # Paris: Odoo (ver SIN_FEED_LIVE)
+    canales_live = set(live["canal"].unique())  # canales con dato live (Walmart y Paris NO)
     bcode = det["Bodega"].astype(str).str.split("/").str[0]
     canal_odoo = bcode.map(BOD2CANAL)
     # quitar de Odoo las bodegas fulfillment de los canales que SÍ trae Martín
