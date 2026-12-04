@@ -1,36 +1,36 @@
 {
-  "generado_en": "2026-12-04T09:21:48.125290",
+  "generado_en": "2026-12-04T20:01:16.935150",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 14505,
-  "total_monto_pendiente_clp": 706094499.0,
+  "total_documentos_pendientes": 14534,
+  "total_monto_pendiente_clp": 713774818.0,
   "monto_por_aging": {
     "+90 días": 106833637.0,
-    "1-30 días": 338673627.0,
-    "31-60 días": 147652279.0,
+    "1-30 días": 344771498.0,
+    "31-60 días": 147624279.0,
     "61-90 días": 40456640.0,
-    "Vigente": 72478316.0
+    "Vigente": 74088764.0
   },
   "monto_por_tipo": {
-    "BOLETA": 633637170.0,
+    "BOLETA": 641317489.0,
     "FACTURA": 72457329.0
   },
   "top_20_deudores": [
+    {
+      "partner": "Cliente Mercado Libre",
+      "monto": 115994359.0
+    },
     {
       "partner": "Cliente Kitchen Center",
       "monto": 114853328.0
     },
     {
-      "partner": "Cliente Mercado Libre",
-      "monto": 113114745.0
-    },
-    {
       "partner": "Cliente Falabella Fcom",
-      "monto": 71435030.0
+      "monto": 72034764.0
     },
     {
       "partner": "Cliente Paris",
-      "monto": 44368132.0
+      "monto": 41439696.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -38,11 +38,11 @@
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 31343483.0
+      "monto": 31932955.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
-      "monto": 25764639.0
+      "monto": 25592170.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -50,31 +50,35 @@
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 19978879.0
+      "monto": 20090880.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 19241904.0
+      "monto": 19636133.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 18617981.0
+      "monto": 18646294.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 17310432.0
+      "monto": 17462158.0
     },
     {
       "partner": "Lhotse Store",
-      "monto": 15548206.0
+      "monto": 15961474.0
     },
     {
-      "partner": "Celmedia Fidelizacion SPA",
-      "monto": 9959829.0
+      "partner": "Comercializadora Rigan SpA, Comercializadora Rigan SpA",
+      "monto": 10189577.0
     },
     {
       "partner": "Global Reward Solutions",
-      "monto": 9660376.0
+      "monto": 9730369.0
+    },
+    {
+      "partner": "Celmedia Fidelizacion SPA",
+      "monto": 9130193.0
     },
     {
       "partner": "INVERSIONES BAUM LTDA.",
@@ -82,7 +86,7 @@
     },
     {
       "partner": "abc S.A.",
-      "monto": 6680267.0
+      "monto": 6394146.0
     },
     {
       "partner": "WALMART CHILE COM. LTDA",
@@ -91,12 +95,8 @@
     {
       "partner": "Walmart Serv. Generales Ltda.",
       "monto": 5540689.0
-    },
-    {
-      "partner": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
-      "monto": 5339119.0
     }
   ],
-  "notas_credito_count": 884,
+  "notas_credito_count": 887,
   "pedidos_venta_count": 10000
 }
