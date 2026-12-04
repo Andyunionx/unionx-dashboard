@@ -386,7 +386,7 @@
     "po_id": 1916,
     "po_name": "P00743",
     "ts_creado": "2026-09-02 15:29:23Z",
-    "ts_actualizado": "2026-12-03 14:14:30Z",
+    "ts_actualizado": "2026-12-04 20:09:17Z",
     "log": [
       "2026-09-02 15:29:23Z · PI detectado: 26TP0818PI (A+B) SZ 40HQ.xlsx (dry-run)",
       "2026-09-02 15:29:23Z · PI detectado: 26TP0818PI A Innocatek SZ 40HQ.xlsx (dry-run)",
@@ -668,7 +668,10 @@
       "2026-12-02 09:52:11Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana",
       "2026-12-03 14:14:30Z · costeado · 14 prod · sobrecosto 36.8% · internado 46,632,491 CLP · SKU por crear: 0 · sin SKU: 2",
       "2026-12-03 14:14:30Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:14:30Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana"
+      "2026-12-03 14:14:30Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana",
+      "2026-12-04 20:09:17Z · costeado · 14 prod · sobrecosto 36.8% · internado 46,632,491 CLP · SKU por crear: 0 · sin SKU: 2",
+      "2026-12-04 20:09:17Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-04 20:09:17Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana"
     ],
     "productos_sin_sku": [
       "TP101",
@@ -1925,7 +1928,7 @@
     "po_id": 1915,
     "po_name": "P00742",
     "ts_creado": "2026-09-12 14:43:03Z",
-    "ts_actualizado": "2026-12-03 14:14:42Z",
+    "ts_actualizado": "2026-12-04 20:09:29Z",
     "log": [
       "2026-09-12 14:43:04Z · PI detectado: 26TP0909PI-A SZ 40HQ.xlsx · descargado",
       "2026-09-12 14:43:04Z · PI detectado: 26TP0909PI-B Dinasty  SZ 40HQ.xlsx · descargado",
@@ -2153,7 +2156,10 @@
       "2026-12-02 09:52:23Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana",
       "2026-12-03 14:14:42Z · costeado · 41 prod · sobrecosto 19.5% · internado 97,849,049 CLP · SKU por crear: 0 · sin SKU: 6",
       "2026-12-03 14:14:42Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:14:42Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana"
+      "2026-12-03 14:14:42Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana",
+      "2026-12-04 20:09:29Z · costeado · 41 prod · sobrecosto 19.5% · internado 97,849,049 CLP · SKU por crear: 0 · sin SKU: 6",
+      "2026-12-04 20:09:29Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-04 20:09:29Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana"
     ],
     "productos_sin_sku": [
       "LTS27-MFZH01",
@@ -2543,7 +2549,7 @@
     "po_id": 1924,
     "po_name": "P00751",
     "ts_creado": "2026-09-30 17:20:11Z",
-    "ts_actualizado": "2026-12-03 14:14:54Z",
+    "ts_actualizado": "2026-12-04 20:09:42Z",
     "log": [
       "2026-09-30 17:20:11Z · PI detectado: 26TP0930PI SZ 40HQ .xlsx · descargado",
       "2026-09-30 17:20:12Z · PL detectado: 26TP0930PI PL.xlsx · descargado",
@@ -2742,7 +2748,10 @@
       "2026-12-02 09:52:36Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana",
       "2026-12-03 14:14:54Z · costeado · 37 prod · sobrecosto 22.1% · internado 97,634,816 CLP · SKU por crear: 2 · sin SKU: 0",
       "2026-12-03 14:14:54Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:14:54Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana"
+      "2026-12-03 14:14:54Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana",
+      "2026-12-04 20:09:42Z · costeado · 37 prod · sobrecosto 22.1% · internado 97,634,816 CLP · SKU por crear: 2 · sin SKU: 0",
+      "2026-12-04 20:09:42Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-04 20:09:42Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana"
     ],
     "productos_sin_sku": [],
     "pendientes_detalle": [
@@ -2804,7 +2813,7 @@
   },
   "26TP1009": {
     "embarque": "26TP1009",
-    "fase": 3,
+    "fase": 9,
     "pi": {
       "msg_id": "1a11fd4b220063f5",
       "filename": "26TP1009PI NB 40HQ .xlsx",
@@ -2858,9 +2867,9 @@
       "SMBATVIC-GR"
     ],
     "po_id": null,
-    "po_name": null,
+    "po_name": "P00762",
     "ts_creado": "2026-10-09 17:47:12Z",
-    "ts_actualizado": "2026-12-03 14:14:59Z",
+    "ts_actualizado": "2026-12-04 20:09:43Z",
     "log": [
       "2026-10-09 17:47:12Z · PL detectado: 26TP1009PI PL.xlsx · descargado",
       "2026-10-09 17:47:12Z · PI detectado: 26TP1009PI NB 40HQ .xlsx · descargado",
@@ -2990,7 +2999,8 @@
       "2026-12-02 09:52:40Z · pendientes (1 por crear + 0 sin código) → re-chequea Odoo mañana",
       "2026-12-03 14:14:59Z · costeado · 5 prod · sobrecosto 21.4% · internado 70,612,266 CLP · SKU por crear: 1 · sin SKU: 0",
       "2026-12-03 14:14:59Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:14:59Z · pendientes (1 por crear + 0 sin código) → re-chequea Odoo mañana"
+      "2026-12-03 14:14:59Z · pendientes (1 por crear + 0 sin código) → re-chequea Odoo mañana",
+      "2026-12-04 20:09:43Z · fase 3 (COSTEO_Y_SKUS) → 9 (COMPLETADO) PO ya existente en Odoo (P00762) → COMPLETADO"
     ],
     "productos_sin_sku": [],
     "pendientes_detalle": [
@@ -3226,7 +3236,7 @@
   },
   "26TP1110": {
     "embarque": "26TP1110",
-    "fase": 3,
+    "fase": 9,
     "pi": {
       "msg_id": "1a1c9f6e5a88a195",
       "filename": "26TP1110PI(A+B)  SZ 40HQ .xlsx",
@@ -3319,9 +3329,9 @@
       "Seba, wechat, Sep.28th"
     ],
     "po_id": null,
-    "po_name": null,
+    "po_name": "P00763",
     "ts_creado": "2026-11-10 19:07:20Z",
-    "ts_actualizado": "2026-12-03 14:15:11Z",
+    "ts_actualizado": "2026-12-04 20:09:44Z",
     "log": [
       "2026-11-10 19:07:21Z · PL detectado: 26TP1110PI PL.xlsx · descargado",
       "2026-11-11 19:03:59Z · PI detectado: 26TP1110PI-A SZ 40HQ .xlsx · descargado",
@@ -3395,7 +3405,8 @@
       "2026-12-02 09:52:52Z · pendientes (6 por crear + 10 sin código) → re-chequea Odoo mañana",
       "2026-12-03 14:15:11Z · costeado · 33 prod · sobrecosto 17.1% · internado 91,597,460 CLP · SKU por crear: 6 · sin SKU: 10",
       "2026-12-03 14:15:11Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:15:11Z · pendientes (6 por crear + 10 sin código) → re-chequea Odoo mañana"
+      "2026-12-03 14:15:11Z · pendientes (6 por crear + 10 sin código) → re-chequea Odoo mañana",
+      "2026-12-04 20:09:44Z · fase 3 (COSTEO_Y_SKUS) → 9 (COMPLETADO) PO ya existente en Odoo (P00763) → COMPLETADO"
     ],
     "productos_sin_sku": [
       "H5",
@@ -3575,7 +3586,7 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-11-17 20:16:59Z",
-    "ts_actualizado": "2026-12-03 14:15:22Z",
+    "ts_actualizado": "2026-12-04 20:09:56Z",
     "log": [
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-B Dinasty SZ 40HQ.xlsx · descargado",
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-A Innovatek SZ 40HQ .xlsx · descargado",
@@ -3603,7 +3614,10 @@
       "2026-12-02 09:53:07Z · PO NO creada: sin líneas resolubles",
       "2026-12-03 14:15:17Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
       "2026-12-03 14:15:17Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-03 14:15:22Z · PO NO creada: sin líneas resolubles"
+      "2026-12-03 14:15:22Z · PO NO creada: sin líneas resolubles",
+      "2026-12-04 20:09:51Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
+      "2026-12-04 20:09:51Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-04 20:09:56Z · PO NO creada: sin líneas resolubles"
     ],
     "productos_sin_sku": [
       "PJ-1200W",
