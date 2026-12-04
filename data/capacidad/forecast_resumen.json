@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-04T03:43:22.188093",
+  "generado_en": "2026-12-04T14:08:49.914524",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1377,
-    "posiciones_ocupadas_hoy": 706,
-    "posiciones_libres_hoy": 671,
-    "pct_ocupacion_hoy": 51.3,
-    "m3_stock_calculado": 748.6
+    "posiciones_ocupadas_hoy": 703,
+    "posiciones_libres_hoy": 674,
+    "pct_ocupacion_hoy": 51.1,
+    "m3_stock_calculado": 747.5
   },
   "pico_proyectado": {
     "fecha": "2026-12-04",
-    "posiciones_ocupadas": 696.8,
-    "pct_ocupacion": 50.6
+    "posiciones_ocupadas": 693.8,
+    "pct_ocupacion": 50.4
   },
   "minimo_proyectado": {
     "fecha": "2027-02-01",
-    "posiciones_ocupadas": 538.2,
-    "pct_ocupacion": 39.1
+    "posiciones_ocupadas": 535.2,
+    "pct_ocupacion": 38.9
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -81,8 +81,8 @@
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 73403.0,
-    "demanda_cumplida_unidades": 18471.0,
-    "demanda_no_cubierta_unidades_total": 54932.0,
+    "demanda_cumplida_unidades": 18467.0,
+    "demanda_no_cubierta_unidades_total": 54936.0,
     "pct_demanda_cumplida": 25.2,
     "sku_sin_match_stock_count": 40,
     "top_no_cubiertos": [
@@ -113,12 +113,12 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 557.0,
+        "unid_no_cubiertas": 558.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933857637909",
-        "unid_no_cubiertas": 414.0,
+        "unid_no_cubiertas": 413.0,
         "sin_match_stock": true
       },
       {
@@ -162,12 +162,12 @@
         "sin_match_stock": true
       },
       {
-        "sku": "1629726159155",
-        "unid_no_cubiertas": 141.0,
+        "sku": "LHSHNUCO-BK",
+        "unid_no_cubiertas": 142.0,
         "sin_match_stock": true
       },
       {
-        "sku": "LHSHNUCO-BK",
+        "sku": "1629726159155",
         "unid_no_cubiertas": 141.0,
         "sin_match_stock": true
       },
