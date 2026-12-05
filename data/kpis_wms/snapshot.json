@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-12-04T22:22:51.096453",
+  "generado_en": "2026-12-05T11:36:46.439115",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.05443168701779965,
-      "total_pickings": 16461,
-      "on_time": 899,
-      "on_time_pct": 0.054613935969868174,
-      "in_full": 16455,
-      "in_full_pct": 0.9996355020958629,
-      "both": 896,
+      "valor": 0.0548252445330509,
+      "total_pickings": 16051,
+      "on_time": 883,
+      "on_time_pct": 0.05501214877577721,
+      "in_full": 16045,
+      "in_full_pct": 0.9996261915145473,
+      "both": 880,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.08280254777070063,
-      "total_pickings": 314,
+      "valor": 0.08496732026143791,
+      "total_pickings": 306,
       "on_time": 27,
-      "on_time_pct": 0.08598726114649681,
-      "in_full": 310,
-      "in_full_pct": 0.9872611464968153,
+      "on_time_pct": 0.08823529411764706,
+      "in_full": 302,
+      "in_full_pct": 0.9869281045751634,
       "both": 26,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9998121889379284,
-      "ok": 21294,
-      "total": 21298,
+      "valor": 0.9998076645670049,
+      "ok": 20793,
+      "total": 20797,
       "errores": 4,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.932790343372788,
-      "total_so": 17085,
-      "total_con_pickings": 17066,
-      "cumplidos": 15919,
-      "parciales": 18,
-      "sin_iniciar": 1129,
+      "valor": 0.9253581153072097,
+      "total_so": 16914,
+      "total_con_pickings": 16894,
+      "cumplidos": 15633,
+      "parciales": 15,
+      "sin_iniciar": 1246,
       "error": null
     },
     "oct_30d": {
-      "valor": 24.31905576907679,
-      "n_orders": 16652,
+      "valor": 24.107524666269814,
+      "n_orders": 16239,
       "min_h": 0.0002777777777777778,
       "max_h": 659.6175,
-      "mediana_h": 17.066388888888888,
+      "mediana_h": 16.799722222222222,
       "detalle": [
         {
           "so": "S308091",
@@ -209,27 +209,6 @@
           "fecha_despacho": "2026-11-16 23:49"
         },
         {
-          "so": "S303072",
-          "cliente": "Cliente Mercado Libre, Daniela verdejo",
-          "horas": 638.8,
-          "fecha_orden": "2026-10-08 22:06",
-          "fecha_despacho": "2026-11-04 12:54"
-        },
-        {
-          "so": "S303343",
-          "cliente": "Cliente Mercado Libre, Damián Julio Hernán Carrasco Gajardo",
-          "horas": 629.4,
-          "fecha_orden": "2026-10-09 07:29",
-          "fecha_despacho": "2026-11-04 12:54"
-        },
-        {
-          "so": "S303632",
-          "cliente": "Cliente Mercado Libre, Estefanía Constanza Martínez Bobadilla",
-          "horas": 618.6,
-          "fecha_orden": "2026-10-09 18:21",
-          "fecha_despacho": "2026-11-04 12:54"
-        },
-        {
           "so": "S304642",
           "cliente": "Cliente Falabella Fcom, Lilia Zamora",
           "horas": 612.5,
@@ -242,13 +221,6 @@
           "horas": 599.1,
           "fecha_orden": "2026-10-29 14:09",
           "fecha_despacho": "2026-11-23 13:17"
-        },
-        {
-          "so": "S304708",
-          "cliente": "Cliente Mercado Libre, Francisca Rojas",
-          "horas": 562.5,
-          "fecha_orden": "2026-10-12 02:26",
-          "fecha_despacho": "2026-11-04 12:54"
         },
         {
           "so": "S305348",
@@ -265,13 +237,6 @@
           "fecha_despacho": "2026-11-27 13:59"
         },
         {
-          "so": "S305963",
-          "cliente": "Cliente Mercado Libre, Camila Castro",
-          "horas": 455.6,
-          "fecha_orden": "2026-10-16 13:20",
-          "fecha_despacho": "2026-11-04 12:54"
-        },
-        {
           "so": "S309844",
           "cliente": "Cliente Mercado Libre, Cami Yarrus",
           "horas": 449.6,
@@ -284,13 +249,6 @@
           "horas": 448.4,
           "fecha_orden": "2026-10-28 20:20",
           "fecha_despacho": "2026-11-16 12:42"
-        },
-        {
-          "so": "S306273",
-          "cliente": "Cliente Mercado Libre, Viviana Soriano",
-          "horas": 426.7,
-          "fecha_orden": "2026-10-17 18:13",
-          "fecha_despacho": "2026-11-04 12:54"
         },
         {
           "so": "S309204",
@@ -333,6 +291,48 @@
           "horas": 402.5,
           "fecha_orden": "2026-10-30 18:11",
           "fecha_despacho": "2026-11-16 12:42"
+        },
+        {
+          "so": "S310584",
+          "cliente": "Cliente Falabella Fcom, Fernanda Rosales",
+          "horas": 396.0,
+          "fecha_orden": "2026-10-31 00:44",
+          "fecha_despacho": "2026-11-16 12:42"
+        },
+        {
+          "so": "S313251",
+          "cliente": "Cliente Falabella Fcom, Alvaro Pinilla Pinilla Godoy",
+          "horas": 385.1,
+          "fecha_orden": "2026-11-08 12:16",
+          "fecha_despacho": "2026-11-24 13:23"
+        },
+        {
+          "so": "S314465",
+          "cliente": "Cliente Paris, Camila Bravo",
+          "horas": 373.2,
+          "fecha_orden": "2026-11-12 00:44",
+          "fecha_despacho": "2026-11-27 13:59"
+        },
+        {
+          "so": "S316304",
+          "cliente": "Cliente Falabella Fcom, gloria marquez reyes",
+          "horas": 370.9,
+          "fecha_orden": "2026-11-18 04:14",
+          "fecha_despacho": "2026-12-03 15:07"
+        },
+        {
+          "so": "S310136",
+          "cliente": "Cliente Mercado Libre, Emiliana Antonia Pereira Salazar",
+          "horas": 355.4,
+          "fecha_orden": "2026-10-29 16:45",
+          "fecha_despacho": "2026-11-13 12:07"
+        },
+        {
+          "so": "S308063",
+          "cliente": "Cliente Falabella Fcom, Kevin Escalona",
+          "horas": 350.1,
+          "fecha_orden": "2026-10-22 22:50",
+          "fecha_despacho": "2026-11-06 12:56"
         }
       ],
       "error": null
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 5557,
+      "lineas": 5612,
       "mes": "2026-12",
       "error": null
     },
@@ -379,14 +379,14 @@
         },
         {
           "cliente": "Global Reward Solutions",
-          "total": 58,
-          "tarde": 58,
+          "total": 54,
+          "tarde": 54,
           "on_time_pct": 0.0
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 22,
-          "tarde": 22,
+          "total": 21,
+          "tarde": 21,
           "on_time_pct": 0.0
         },
         {
@@ -421,15 +421,9 @@
         },
         {
           "cliente": "Cliente Mercado Libre",
-          "total": 23,
-          "tarde": 21,
-          "on_time_pct": 0.08695652173913043
-        },
-        {
-          "cliente": "Cencosud Retail S.A",
-          "total": 3,
-          "tarde": 1,
-          "on_time_pct": 0.6666666666666666
+          "total": 22,
+          "tarde": 20,
+          "on_time_pct": 0.09090909090909091
         },
         {
           "cliente": "Shenzhen Topwill Electronic Co. Ltd",
@@ -4750,17 +4744,17 @@
       {
         "MES": "2026-11",
         "n_pedidos": 9094,
-        "n_medidos": 8710,
+        "n_medidos": 8772,
         "emp_ok": 8101,
         "cou_ok": 6844,
         "tot_ok": 6665,
-        "n_med_cou": 8110,
-        "otif_empresa": 0.9300803673938002,
-        "otif_courier": 0.8438964241676942,
-        "otif_total": 0.7652123995407577,
-        "otif_empresa_pct": 93.0,
-        "otif_courier_pct": 84.4,
-        "otif_total_pct": 76.5
+        "n_med_cou": 8500,
+        "otif_empresa": 0.9235066119471044,
+        "otif_courier": 0.8051764705882353,
+        "otif_total": 0.7598039215686274,
+        "otif_empresa_pct": 92.4,
+        "otif_courier_pct": 80.5,
+        "otif_total_pct": 76.0
       },
       {
         "MES": "2026-12",
@@ -4795,10 +4789,10 @@
       },
       "2026-11": {
         "n_pedidos": 9094,
-        "n_medidos": 8710,
-        "otif_empresa_pct": 0.9300803673938002,
-        "otif_courier_pct": 0.8438964241676942,
-        "otif_total_pct": 0.8218249075215783,
+        "n_medidos": 8772,
+        "otif_empresa_pct": 0.9235066119471044,
+        "otif_courier_pct": 0.8051764705882353,
+        "otif_total_pct": 0.7841176470588235,
         "n_empresa_ok": 8101,
         "n_courier_ok": 6844,
         "n_otif_ok": 6665,
@@ -4927,16 +4921,16 @@
         {
           "CLIENTE": "FALABELLA HDC",
           "n_pedidos": 1056,
-          "n_medidos": 906,
+          "n_medidos": 968,
           "emp_ok": 788,
           "cou_ok": 467,
           "tot_ok": 467,
-          "otif_empresa": 0.869757174392936,
-          "otif_courier": 0.5154525386313465,
-          "otif_total": 0.5154525386313465,
-          "otif_empresa_pct": 87.0,
-          "otif_courier_pct": 51.5,
-          "otif_total_pct": 51.5
+          "otif_empresa": 0.8140495867768595,
+          "otif_courier": 0.4824380165289256,
+          "otif_total": 0.4824380165289256,
+          "otif_empresa_pct": 81.4,
+          "otif_courier_pct": 48.2,
+          "otif_total_pct": 48.2
         },
         {
           "CLIENTE": "KITCHEN",
@@ -8727,31 +8721,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.05443168701779965,
-      "total_pickings": 16461,
-      "on_time": 899,
-      "on_time_pct": 0.054613935969868174,
-      "in_full": 16455,
-      "in_full_pct": 0.9996355020958629,
-      "both": 896,
+      "valor": 0.0548252445330509,
+      "total_pickings": 16051,
+      "on_time": 883,
+      "on_time_pct": 0.05501214877577721,
+      "in_full": 16045,
+      "in_full_pct": 0.9996261915145473,
+      "both": 880,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.08280254777070063,
-      "total_pickings": 314,
+      "valor": 0.08496732026143791,
+      "total_pickings": 306,
       "on_time": 27,
-      "on_time_pct": 0.08598726114649681,
-      "in_full": 310,
-      "in_full_pct": 0.9872611464968153,
+      "on_time_pct": 0.08823529411764706,
+      "in_full": 302,
+      "in_full_pct": 0.9869281045751634,
       "both": 26,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9998121889379284,
-      "ok": 21294,
-      "total": 21298,
+      "valor": 0.9998076645670049,
+      "ok": 20793,
+      "total": 20797,
       "errores": 4,
       "error": null
     }
