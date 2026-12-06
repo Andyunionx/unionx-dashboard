@@ -1,15 +1,15 @@
 {
-  "generado_en": "2026-12-06T11:30:47.428382",
+  "generado_en": "2026-12-06T22:16:44.614368",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0558834610071581,
-      "total_pickings": 15926,
-      "on_time": 892,
-      "on_time_pct": 0.05600904181841015,
-      "in_full": 15921,
-      "in_full_pct": 0.9996860479718699,
-      "both": 890,
+      "valor": 0.055825545171339565,
+      "total_pickings": 16050,
+      "on_time": 898,
+      "on_time_pct": 0.055950155763239875,
+      "in_full": 16045,
+      "in_full_pct": 0.9996884735202493,
+      "both": 896,
       "error": null
     },
     "otif_b2b_30d": {
@@ -23,9 +23,9 @@
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9998546863647372,
-      "ok": 20642,
-      "total": 20645,
+      "valor": 0.999855637361051,
+      "ok": 20778,
+      "total": 20781,
       "errores": 3,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.910351310069322,
-      "total_so": 17043,
-      "total_con_pickings": 17022,
-      "cumplidos": 15496,
+      "valor": 0.9008307372793354,
+      "total_so": 17354,
+      "total_con_pickings": 17334,
+      "cumplidos": 15615,
       "parciales": 14,
-      "sin_iniciar": 1512,
+      "sin_iniciar": 1705,
       "error": null
     },
     "oct_30d": {
-      "valor": 24.191859539630297,
-      "n_orders": 16103,
+      "valor": 24.007229480358525,
+      "n_orders": 16227,
       "min_h": 0.0002777777777777778,
       "max_h": 659.6175,
-      "mediana_h": 16.753888888888888,
+      "mediana_h": 16.3525,
       "detalle": [
         {
           "so": "S308091",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 5885,
+      "lineas": 6021,
       "mes": "2026-12",
       "error": null
     },
@@ -8721,13 +8721,13 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0558834610071581,
-      "total_pickings": 15926,
-      "on_time": 892,
-      "on_time_pct": 0.05600904181841015,
-      "in_full": 15921,
-      "in_full_pct": 0.9996860479718699,
-      "both": 890,
+      "valor": 0.055825545171339565,
+      "total_pickings": 16050,
+      "on_time": 898,
+      "on_time_pct": 0.055950155763239875,
+      "in_full": 16045,
+      "in_full_pct": 0.9996884735202493,
+      "both": 896,
       "error": null
     },
     "b2b_30d": {
@@ -8743,9 +8743,9 @@
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9998546863647372,
-      "ok": 20642,
-      "total": 20645,
+      "valor": 0.999855637361051,
+      "ok": 20778,
+      "total": 20781,
       "errores": 3,
       "error": null
     }
