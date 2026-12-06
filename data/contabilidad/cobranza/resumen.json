@@ -1,24 +1,24 @@
 {
-  "generado_en": "2026-12-06T14:49:57.889653",
+  "generado_en": "2026-12-06T23:43:25.277087",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 14919,
-  "total_monto_pendiente_clp": 764199659.0,
+  "total_documentos_pendientes": 15072,
+  "total_monto_pendiente_clp": 781801908.0,
   "monto_por_aging": {
     "+90 días": 106760874.0,
-    "1-30 días": 384744793.0,
+    "1-30 días": 393570540.0,
     "31-60 días": 133493712.0,
     "61-90 días": 57663670.0,
-    "Vigente": 81536610.0
+    "Vigente": 90313112.0
   },
   "monto_por_tipo": {
-    "BOLETA": 691742330.0,
+    "BOLETA": 709344579.0,
     "FACTURA": 72457329.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 122320338.0
+      "monto": 124903982.0
     },
     {
       "partner": "Cliente Kitchen Center",
@@ -26,7 +26,7 @@
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 74415558.0
+      "monto": 75277409.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -34,7 +34,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 42346531.0
+      "monto": 42700816.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -49,24 +49,28 @@
       "monto": 22626894.0
     },
     {
-      "partner": "Cliente Ripley",
-      "monto": 21306074.0
+      "partner": "Cliente Simplit Home",
+      "monto": 21624586.0
     },
     {
-      "partner": "Cliente Simplit Home",
-      "monto": 21212669.0
+      "partner": "Cliente Ripley",
+      "monto": 21550994.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 18932717.0
+      "monto": 19089300.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 17784568.0
+      "monto": 18017549.0
     },
     {
       "partner": "Lhotse Store",
-      "monto": 16703004.0
+      "monto": 17001632.0
+    },
+    {
+      "partner": "Comercial ECCSA S A",
+      "monto": 12530709.0
     },
     {
       "partner": "Comercializadora Rigan SpA, Comercializadora Rigan SpA",
@@ -91,12 +95,8 @@
     {
       "partner": "abc S.A.",
       "monto": 6394146.0
-    },
-    {
-      "partner": "WALMART CHILE COM. LTDA",
-      "monto": 5725774.0
     }
   ],
-  "notas_credito_count": 887,
+  "notas_credito_count": 888,
   "pedidos_venta_count": 10000
 }
