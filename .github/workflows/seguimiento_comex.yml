@@ -1,0 +1,39 @@
+name: Pulso Seguimiento COMEX
+
+# Pulso corto de la orden 1202 a Topwill: lee el correo de Steven, copia sus notas nuevas al Google Sheet
+# y manda el recordatorio (qué pagar, qué responder). Estado en un JSON de la carpeta de Drive: no depende de un PC.
+# Disparo: lo llama email_diario.yml (Cloudflare Worker, L-V 07:30 CLT). El script no repite si ya salió hoy.
+
+on:
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Enviar aunque ya haya salido hoy"
+        type: boolean
+        default: false
+  workflow_call: {}
+
+jobs:
+  pulso-seguimiento-comex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: seguimiento_comex_pulso.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: pip install --quiet google-api-python-client google-auth openpyxl xlrd
+      - name: Correr pulso
+        env:
+          GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+          DRIVE_OAUTH_TOKEN_JSON: ${{ secrets.DRIVE_OAUTH_TOKEN_JSON }}
+          SEG_COMEX_SHEET_ID: ${{ vars.SEG_COMEX_SHEET_ID }}
+          SEG_COMEX_FOLDER_ID: ${{ vars.SEG_COMEX_FOLDER_ID }}
+          SEG_COMEX_TO: ${{ vars.SEG_COMEX_TO }}
+          SEG_COMEX_PROVEEDOR: ${{ vars.SEG_COMEX_PROVEEDOR }}
+          PYTHONIOENCODING: utf-8
+        run: python seguimiento_comex_pulso.py ${{ inputs.forzar == true && '--forzar' || '' }}

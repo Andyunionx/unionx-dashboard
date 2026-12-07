@@ -279,3 +279,11 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: SEND=1 python reporte_diario_operacion.py
         continue-on-error: true
+
+  # ─────────────────────────── pulso Seguimiento COMEX ───────────────────────────
+  # Job independiente: no toca el job «pulso». El script trae su propio anti-duplicado (estado en Drive).
+  seguimiento_comex:
+    needs: guard
+    if: ${{ needs.guard.outputs.duplicado != 'true' && inputs.solo_live != true }}
+    uses: ./.github/workflows/seguimiento_comex.yml
+    secrets: inherit
