@@ -1,20 +1,20 @@
 {
-  "generado_en": "2026-12-06T23:58:07.104864",
+  "generado_en": "2026-12-07T07:15:15.339571",
   "total_skus": 1787,
-  "total_quants": 4707,
+  "total_quants": 4704,
   "total_locations": 1435,
   "kpis": {
     "n_skus": 1787,
-    "valor_total": 1074286797.21,
-    "unidades_total": 166390.0,
-    "costo_promedio_sku": 601167.77,
-    "n_quiebre_critico": 129,
-    "n_bajo": 193,
-    "n_optimo": 147,
-    "n_sobrestock": 244,
-    "n_sin_venta": 1074,
-    "rot_30d_promedio": 0.99,
-    "rot_90d_promedio": 3.7
+    "valor_total": 1073408227.21,
+    "unidades_total": 166324.0,
+    "costo_promedio_sku": 600676.12,
+    "n_quiebre_critico": 127,
+    "n_bajo": 194,
+    "n_optimo": 143,
+    "n_sobrestock": 245,
+    "n_sin_venta": 1078,
+    "rot_30d_promedio": 0.96,
+    "rot_90d_promedio": 3.65
   },
   "ocupacion": {
     "positions": [
@@ -8289,37 +8289,37 @@
   "semaforo": [
     {
       "Categoria": "SIN VENTA",
-      "SKUs": 1074
+      "SKUs": 1078
     },
     {
       "Categoria": "SOBRESTOCK",
-      "SKUs": 244
+      "SKUs": 245
     },
     {
       "Categoria": "BAJO",
-      "SKUs": 193
+      "SKUs": 194
     },
     {
       "Categoria": "OPTIMO",
-      "SKUs": 147
+      "SKUs": 143
     },
     {
       "Categoria": "CRITICO",
-      "SKUs": 129
+      "SKUs": 127
     }
   ],
   "valor_bodega": [
     {
       "Bodega": "CA1/Stock",
-      "Valor": 751187512.4,
+      "Valor": 751187508.4,
       "Unidades": 132572.0,
       "SKUs": 1110
     },
     {
       "Bodega": "BFML/Stock",
-      "Valor": 76106679.69,
-      "Unidades": 6700.0,
-      "SKUs": 352
+      "Valor": 75713241.69,
+      "Unidades": 6659.0,
+      "SKUs": 351
     },
     {
       "Bodega": "CA1/Output",
@@ -8335,9 +8335,9 @@
     },
     {
       "Bodega": "BFFa/Stock",
-      "Valor": 26781669.05,
-      "Unidades": 1725.0,
-      "SKUs": 245
+      "Valor": 26412758.05,
+      "Unidades": 1706.0,
+      "SKUs": 244
     },
     {
       "Bodega": "BVO/Stock",
@@ -8347,9 +8347,9 @@
     },
     {
       "Bodega": "BFW/Stock",
-      "Valor": 15647356.0,
-      "Unidades": 1228.0,
-      "SKUs": 182
+      "Valor": 15621296.0,
+      "Unidades": 1225.0,
+      "SKUs": 181
     },
     {
       "Bodega": "OOB/Stock",
@@ -8359,8 +8359,8 @@
     },
     {
       "Bodega": "BFP/Stock",
-      "Valor": 12135346.0,
-      "Unidades": 613.0,
+      "Valor": 12045187.0,
+      "Unidades": 610.0,
       "SKUs": 96
     },
     {
@@ -8371,7 +8371,7 @@
     },
     {
       "Bodega": "Bo/Stock",
-      "Valor": 10504827.0,
+      "Valor": 10504828.0,
       "Unidades": 845.0,
       "SKUs": 282
     },
@@ -8383,7 +8383,7 @@
     },
     {
       "Bodega": "MK/Stock",
-      "Valor": 5152889.0,
+      "Valor": 5152890.0,
       "Unidades": 376.0,
       "SKUs": 210
     },
