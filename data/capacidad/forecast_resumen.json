@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-06T22:10:17.125456",
+  "generado_en": "2026-12-07T05:05:47.957672",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -14,16 +14,16 @@
     "posiciones_ocupadas_hoy": 681,
     "posiciones_libres_hoy": 696,
     "pct_ocupacion_hoy": 49.5,
-    "m3_stock_calculado": 743.0
+    "m3_stock_calculado": 742.3
   },
   "pico_proyectado": {
-    "fecha": "2026-12-06",
-    "posiciones_ocupadas": 681.0,
-    "pct_ocupacion": 49.5
+    "fecha": "2026-12-07",
+    "posiciones_ocupadas": 670.4,
+    "pct_ocupacion": 48.7
   },
   "minimo_proyectado": {
     "fecha": "2027-02-03",
-    "posiciones_ocupadas": 517.5,
+    "posiciones_ocupadas": 517.6,
     "pct_ocupacion": 37.6
   },
   "primer_critico": null,
@@ -72,17 +72,17 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 163.5,
+  "pallets_total_salientes_horizonte": 163.4,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 196.2,
+  "m3_total_saliente_horizonte": 196.0,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 780,
     "sku_fallback": 6,
     "fallback_vol_m3": 0.00576,
     "demanda_total_unidades_horizonte": 74089.0,
-    "demanda_cumplida_unidades": 18802.0,
-    "demanda_no_cubierta_unidades_total": 55287.0,
+    "demanda_cumplida_unidades": 18786.0,
+    "demanda_no_cubierta_unidades_total": 55303.0,
     "pct_demanda_cumplida": 25.4,
     "sku_sin_match_stock_count": 42,
     "top_no_cubiertos": [
@@ -113,7 +113,7 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 661.0,
+        "unid_no_cubiertas": 663.0,
         "sin_match_stock": true
       },
       {
@@ -172,12 +172,12 @@
         "sin_match_stock": true
       },
       {
-        "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 137.0,
+        "sku": "LHSHNUCO-BK",
+        "unid_no_cubiertas": 139.0,
         "sin_match_stock": true
       },
       {
-        "sku": "LHSHNUCO-BK",
+        "sku": "SIMBACOHA-55",
         "unid_no_cubiertas": 137.0,
         "sin_match_stock": true
       },
