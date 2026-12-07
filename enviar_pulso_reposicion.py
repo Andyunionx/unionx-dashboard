@@ -74,6 +74,56 @@ def _html_aviso_sin_sku(ruta=Path("data/stock/fulfillment_live_sin_sku.parquet")
             f'<ul style="margin:6px 0 0 18px;padding:0;">{filas}</ul></div>')
 
 
+def _html_estrella_meli(fn, hoy, top=15):
+    """SKU estrella de Meli Full: lo que sugiere Meli al lado de nuestra propuesta ML (opción 2 que
+    eligió Trini el 7-dic). Para el beneficio cuenta lo que Full RECIBA entre el 1-dic y el 31-ene."""
+    from pulso_reposicion_fulfillment import cargar_meli_plan, MELI_PLAN_MAX_DIAS
+    plan, ts = cargar_meli_plan()
+    if plan is None:
+        return (f'<div style="font-size:13px;margin:10px 0;padding:8px 12px;background:#FDECEA;'
+                f'border-left:4px solid {ROJO};"><b>⭐ SKU estrella Meli: no llegó el reporte de planificación '
+                f'de Meli.</b> Esta semana el pulso va sin la cantidad de Meli. Para incluirla: Seller Center › '
+                f'Planificación de envíos › descargar el reporte y reenviarlo por correo antes del lunes.</div>')
+    s = pd.read_excel(fn, sheet_name="UME v2")
+    s["K"] = s["Sku"].astype(str).str.strip().str.upper()
+    ml = s[s["Canal"] == "Mercado Libre"].groupby("K").agg(
+        nuestra=("Reposición", "sum"), ca1=("Stock CA1", "first"), prod=("Producto", "first"))
+    est = [(k, r) for k, r in plan.items() if r.estrella]
+    con = [(k, r) for k, r in est if r.sugerido_meli > 0]
+    filas, tot_meli, tot_nuestra, llegan = [], 0, 0, 0
+    for k, r in sorted(con, key=lambda x: -x[1].sugerido_meli):
+        nu = float(ml["nuestra"].get(k, 0) or 0)
+        ca1 = ml["ca1"].get(k)
+        tot_meli += r.sugerido_meli; tot_nuestra += nu
+        llegan += nu >= r.sugerido_meli
+        filas.append((r.sku, (ml["prod"].get(k) or r.producto), r.sugerido_meli, nu,
+                      "" if ca1 is None or pd.isna(ca1) else miles(max(ca1, 0))))
+    edad = (hoy - ts).days
+    viejo = (f' <span style="color:{ROJO};">(tiene {edad} días: conviene reenviar uno nuevo)</span>'
+             if edad > MELI_PLAN_MAX_DIAS else "")
+    tabla = "".join(
+        f"<tr style='background:{GR if i % 2 == 0 else '#fff'};'><td style='padding:4px 8px;'>{sku}</td>"
+        f"<td style='padding:4px 8px;'>{str(p)[:48]}</td>"
+        f"<td style='padding:4px 8px;text-align:right;'><b>{miles(m)}</b></td>"
+        f"<td style='padding:4px 8px;text-align:right;'>{miles(n)}</td>"
+        f"<td style='padding:4px 8px;text-align:right;'>{c}</td></tr>"
+        for i, (sku, p, m, n, c) in enumerate(filas[:top]))
+    resto = (f"<div style='font-size:12px;color:#475569;'>… y {len(filas) - top} SKU más en el Excel.</div>"
+             if len(filas) > top else "")
+    return f"""<div style="font-size:13px;margin:14px 0 4px;"><b>⭐ SKU estrella Mercado Libre</b>
+    · reporte de Meli del {ts:%d-%m}{viejo}<br>
+    Meli sugiere enviar <b>{miles(tot_meli)} u</b> en {len(con)} de sus {len(est)} SKU estrella.
+    Nuestra propuesta ML para esos SKU: <b>{miles(tot_nuestra)} u</b>; llega a la cantidad de Meli en
+    {llegan} de {len(con)}.</div>
+    <table style="border-collapse:collapse;font-size:12px;">
+    <tr style="background:{AZ};color:#fff;"><th style="padding:4px 8px;text-align:left;">SKU</th>
+    <th style="padding:4px 8px;text-align:left;">Producto</th><th style="padding:4px 8px;">Meli</th>
+    <th style="padding:4px 8px;">Propuesta ML</th><th style="padding:4px 8px;">CA1 disp.</th></tr>{tabla}</table>
+    {resto}
+    <div style="font-size:12px;color:#475569;margin-top:4px;">Para el beneficio cuenta lo que Full reciba entre
+    el 1-dic y el 31-ene. En la pestaña 1 del Excel, filtra «Estrella Meli» = Sí.</div>"""
+
+
 def _html_aviso_transito(avisos):
     if not avisos:
         return ""
@@ -137,6 +187,14 @@ def main():
         except Exception as e:
             print(f"[wfs][WARN] {type(e).__name__}: {e} — Walmart usa fallback", flush=True)
 
+        # 1d) reporte de planificación de Meli Full (SKU estrella) que reenvía Trini. Solo se
+        # muestra al lado de la propuesta; si no llegó, el mail lo avisa y el cálculo no cambia.
+        try:
+            import ingest_meli_planificacion
+            ingest_meli_planificacion.main()
+        except Exception as e:
+            print(f"[meli-plan][WARN] {type(e).__name__}: {e}", flush=True)
+
     avisos_fuentes = _fuentes_transito(hoy)
     for c, d in avisos_fuentes:
         print(f"[transito][AVISO] {c}: {d}", flush=True)
@@ -193,6 +251,12 @@ def main():
         f'<div style="font-size:12px;color:{ROJO};margin:6px 0;">⚠ El tránsito no se pudo refrescar en esta '
         f'corrida (se usó el último snapshot).</div>')
 
+    try:
+        estrella_html = _html_estrella_meli(fn, hoy)
+    except Exception as e:
+        estrella_html = ""
+        print(f"[meli-plan][WARN] bloque estrella omitido: {type(e).__name__}: {e}", flush=True)
+
     correccion_html = a.correccion or ""
     titulo = "📦 Pulso Reposición Fulfillment" + (" — CORRECCIÓN" if correccion_html else "")
 
@@ -216,12 +280,14 @@ def main():
   <th style="padding:6px 12px;text-align:left;">Tramo</th></tr>
 {filas_canal}
 </table>
+{estrella_html}
 {gaps_html}
 {tr_html}
 {aviso_transito}
 
 <div style="font-size:13px;margin:14px 0;">📎 <b>Excel adjunto — 5 pestañas con fórmulas:</b>
-<b>1. Propuesta Reposición</b> (por fórmula: Máximo − Stock − Tránsito, topado a CA1) ·
+<b>1. Propuesta Reposición</b> (por fórmula: Máximo − Stock − Tránsito, topado a CA1; al lado, la cantidad
+que sugiere Meli para sus SKU estrella) ·
 <b>2. Stock inicial marketplace</b> · <b>3. Tránsito marketplace</b> ·
 <b>4. CA1 disponible + Máximos</b> (la <b>UME Manual</b> es editable → el Máximo y la Propuesta se recalculan solos) ·
 <b>5. Dinámica</b> (tabla dinámica de siempre). Debajo van <b>Datos</b>, <b>Resumen canal</b> y <b>Metodología</b>.</div>

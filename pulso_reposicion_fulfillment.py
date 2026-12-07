@@ -304,6 +304,23 @@ def complementar_base_nuevos(prod, venta, full_map, ca1=None):
 FALA_FBF = ROOT / "data/stock/fala_fbf_live.parquet"
 FALA_TRANSITO = ROOT / "data/stock/fala_transito_live.parquet"
 WFS_LIVE = ROOT / "data/stock/walmart_wfs_live.parquet"
+MELI_PLAN = ROOT / "data/stock/meli_planificacion_live.parquet"
+MELI_PLAN_MAX_DIAS = 7   # reporte más viejo que esto: se muestra igual, pero el correo avisa
+
+
+def cargar_meli_plan():
+    """Reporte de planificación de Meli Full (ingest_meli_planificacion): {SKU MAYÚSC: fila} y fecha.
+    SOLO para mostrar la cantidad de Meli al lado de la nuestra (SKU estrella, pedido de Trini 7-dic);
+    no entra al cálculo. Devuelve (None, None) si no hay reporte."""
+    if not MELI_PLAN.exists():
+        return None, None
+    try:
+        f = pd.read_parquet(MELI_PLAN)
+        ts = pd.to_datetime(f["ts"].max()).date()
+        return {str(r.sku).strip().upper(): r for r in f.itertuples(index=False)}, ts
+    except Exception as e:
+        print(f"[meli-plan][WARN] reporte ilegible: {type(e).__name__}: {e}", flush=True)
+        return None, None
 
 
 def _transito_fala():
@@ -842,7 +859,9 @@ def construir_excel_5pestanas(flat_path=None) -> bytes:
       3. Tránsito marketplace (valores)
       4. CA1 disponible + Máximos — UME manual EDITABLE → Máximo = fórmula
       5. Dinámica — la tabla dinámica nativa de siempre
-    Al editar la UME manual (pestaña 4) recalcula el Máximo y la Propuesta en vivo."""
+    Al editar la UME manual (pestaña 4) recalcula el Máximo y la Propuesta en vivo.
+    La pestaña 1 lleva además Estrella Meli / Sugerido Meli (reporte de planificación de Meli Full,
+    solo informativo; Trini 7-dic) cuando hay reporte."""
     import io as _io, re as _re, zipfile as _zip
     import openpyxl
     from openpyxl.utils import get_column_letter as L
@@ -967,6 +986,35 @@ def construir_excel_5pestanas(flat_path=None) -> bytes:
             pr.cell(i, 4 + k, f"=IF($M{i}>{CMq}!$D{i},FLOOR({rc}{i}*{CMq}!$D{i}/$M{i},2),{rc}{i})")
     for col in "IJKLM":  # ocultar helpers
         pr.column_dimensions[col].hidden = True
+
+    # SKU estrella de Meli (Trini, 7-dic): la cantidad que sugiere Meli al lado de la nuestra (col. D).
+    # Solo informativo: no cambia la propuesta. Los SKU estrella que no están en la base del pulso van al
+    # final, sin fórmulas, para que no se pierdan.
+    plan, plan_ts = cargar_meli_plan()
+    if plan is not None:
+        ESTF = PatternFill("solid", fgColor="FCE4D6")
+        for j, h in enumerate([f"Estrella Meli ({plan_ts:%d-%m})", "Sugerido Meli", "Meli - propuesta ML"], 14):
+            c = pr.cell(1, j, h); c.font = BOLD; c.fill = HFILL
+        vistos = set()
+        for i, sku in enumerate(orden, 2):
+            r = plan.get(str(sku).strip().upper())
+            if r is None:
+                continue
+            vistos.add(str(sku).strip().upper())
+            if r.estrella:
+                pr.cell(i, 14, "Sí").fill = ESTF
+            if r.estrella or r.sugerido_meli > 0:
+                pr.cell(i, 15, float(r.sugerido_meli))
+                pr.cell(i, 16, f"=O{i}-D{i}")
+        fila = len(orden) + 2
+        for k, r in plan.items():
+            if r.estrella and k not in vistos:
+                pr.cell(fila, 1, r.sku); pr.cell(fila, 2, r.producto)
+                pr.cell(fila, 3, "(no está en la base del pulso)")
+                pr.cell(fila, 14, "Sí").fill = ESTF
+                pr.cell(fila, 15, float(r.sugerido_meli))
+                fila += 1
+        pr.auto_filter.ref = f"A1:P{fila - 1}"
 
     # orden de pestañas: 1..4 + Dinámica + Datos + resto
     din = next((w for w in wb.worksheets if "din" in w.title.lower()), None)
