@@ -1,24 +1,24 @@
 {
-  "generado_en": "2026-12-07T04:58:42.815995",
+  "generado_en": "2026-12-07T17:47:00.538056",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15085,
-  "total_monto_pendiente_clp": 780871768.0,
+  "total_documentos_pendientes": 14550,
+  "total_monto_pendiente_clp": 753214772.0,
   "monto_por_aging": {
     "+90 días": 108986287.0,
-    "1-30 días": 392215144.0,
-    "31-60 días": 127244456.0,
+    "1-30 días": 360930741.0,
+    "31-60 días": 127101230.0,
     "61-90 días": 62138654.0,
-    "Vigente": 90287227.0
+    "Vigente": 94057860.0
   },
   "monto_por_tipo": {
-    "BOLETA": 708414439.0,
+    "BOLETA": 680757443.0,
     "FACTURA": 72457329.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 122681919.0
+      "monto": 116831758.0
     },
     {
       "partner": "Cliente Kitchen Center",
@@ -26,7 +26,7 @@
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 75613450.0
+      "monto": 76498451.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -34,7 +34,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 42987515.0
+      "monto": 43309003.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -42,47 +42,47 @@
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 31932955.0
+      "monto": 33347524.0
     },
     {
       "partner": "FALABELLA.COM",
       "monto": 22626894.0
     },
     {
-      "partner": "Cliente Simplit Home",
-      "monto": 21870806.0
-    },
-    {
       "partner": "Cliente Ripley",
-      "monto": 21858824.0
-    },
-    {
-      "partner": "Cliente Shopify",
-      "monto": 19134027.0
+      "monto": 21994774.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18017549.0
+      "monto": 18057544.0
     },
     {
-      "partner": "Lhotse Store",
-      "monto": 17288666.0
+      "partner": "Cliente Shopify",
+      "monto": 14464957.0
     },
     {
       "partner": "Comercial ECCSA S A",
-      "monto": 12530709.0
+      "monto": 14455356.0
+    },
+    {
+      "partner": "Global Reward Solutions",
+      "monto": 10389527.0
     },
     {
       "partner": "Comercializadora Rigan SpA, Comercializadora Rigan SpA",
       "monto": 10189577.0
     },
     {
-      "partner": "Global Reward Solutions",
-      "monto": 10189534.0
+      "partner": "Lhotse Store",
+      "monto": 9948320.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
       "monto": 9130193.0
+    },
+    {
+      "partner": "Cliente Simplit Home",
+      "monto": 8839361.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -97,6 +97,6 @@
       "monto": 6394146.0
     }
   ],
-  "notas_credito_count": 889,
+  "notas_credito_count": 892,
   "pedidos_venta_count": 10000
 }
