@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-07T17:51:06.306573",
+  "generado_en": "2026-12-08T02:50:56.883830",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1377,
-    "posiciones_ocupadas_hoy": 673,
-    "posiciones_libres_hoy": 704,
-    "pct_ocupacion_hoy": 48.9,
-    "m3_stock_calculado": 740.0
+    "posiciones_ocupadas_hoy": 655,
+    "posiciones_libres_hoy": 722,
+    "pct_ocupacion_hoy": 47.6,
+    "m3_stock_calculado": 715.9
   },
   "pico_proyectado": {
-    "fecha": "2026-12-07",
-    "posiciones_ocupadas": 662.4,
-    "pct_ocupacion": 48.1
+    "fecha": "2026-12-08",
+    "posiciones_ocupadas": 655.0,
+    "pct_ocupacion": 47.6
   },
   "minimo_proyectado": {
-    "fecha": "2027-02-03",
-    "posiciones_ocupadas": 510.2,
-    "pct_ocupacion": 37.1
+    "fecha": "2027-02-05",
+    "posiciones_ocupadas": 496.2,
+    "pct_ocupacion": 36.0
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,78 +72,68 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 162.8,
+  "pallets_total_salientes_horizonte": 158.8,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 195.4,
+  "m3_total_saliente_horizonte": 190.6,
   "salidas_debug": {
     "horizonte_dias": 90,
-    "sku_con_vol_odoo": 780,
-    "sku_fallback": 6,
+    "sku_con_vol_odoo": 774,
+    "sku_fallback": 5,
     "fallback_vol_m3": 0.00576,
-    "demanda_total_unidades_horizonte": 74089.0,
-    "demanda_cumplida_unidades": 18684.0,
-    "demanda_no_cubierta_unidades_total": 55405.0,
-    "pct_demanda_cumplida": 25.2,
-    "sku_sin_match_stock_count": 42,
+    "demanda_total_unidades_horizonte": 72775.0,
+    "demanda_cumplida_unidades": 18103.0,
+    "demanda_no_cubierta_unidades_total": 54672.0,
+    "pct_demanda_cumplida": 24.9,
+    "sku_sin_match_stock_count": 40,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 25478.0,
+        "unid_no_cubiertas": 25494.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 15487.0,
+        "unid_no_cubiertas": 15556.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHBOHYCO-BK",
-        "unid_no_cubiertas": 5183.0,
+        "unid_no_cubiertas": 5173.0,
         "sin_match_stock": true
       },
       {
         "sku": "Tulogo",
-        "unid_no_cubiertas": 2728.0,
+        "unid_no_cubiertas": 2610.0,
         "sin_match_stock": true
       },
       {
         "sku": "67898087132855",
-        "unid_no_cubiertas": 1152.0,
+        "unid_no_cubiertas": 1075.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 671.0,
+        "unid_no_cubiertas": 749.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 516.0,
+        "unid_no_cubiertas": 486.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933857637909",
-        "unid_no_cubiertas": 449.0,
+        "unid_no_cubiertas": 429.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 410.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LHSHNUCO-PK",
-        "unid_no_cubiertas": 291.0,
+        "unid_no_cubiertas": 399.0,
         "sin_match_stock": true
       },
       {
         "sku": "1661872956577",
-        "unid_no_cubiertas": 264.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "1659991971809",
-        "unid_no_cubiertas": 241.0,
+        "unid_no_cubiertas": 278.0,
         "sin_match_stock": true
       },
       {
@@ -152,38 +142,48 @@
         "sin_match_stock": true
       },
       {
+        "sku": "1659991971809",
+        "unid_no_cubiertas": 210.0,
+        "sin_match_stock": true
+      },
+      {
         "sku": "DYNTALSPER",
-        "unid_no_cubiertas": 213.0,
+        "unid_no_cubiertas": 180.0,
         "sin_match_stock": true
       },
       {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 151.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "68540048936286",
-        "unid_no_cubiertas": 143.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LHSHNUCO-BK",
-        "unid_no_cubiertas": 142.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LVPROORI",
-        "unid_no_cubiertas": 141.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 137.0,
+        "unid_no_cubiertas": 160.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBCR",
-        "unid_no_cubiertas": 132.0,
+        "unid_no_cubiertas": 137.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "TCMULTSTY5N1",
+        "unid_no_cubiertas": 128.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "SIMBACOHA-55",
+        "unid_no_cubiertas": 125.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "LVPROORI",
+        "unid_no_cubiertas": 123.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "68540048936286",
+        "unid_no_cubiertas": 122.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "LVTELELE-80",
+        "unid_no_cubiertas": 101.0,
         "sin_match_stock": true
       }
     ],
