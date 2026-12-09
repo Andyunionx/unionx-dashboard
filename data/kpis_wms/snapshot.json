@@ -1,40 +1,47 @@
 {
-  "generado_en": "2026-12-09T01:11:51.456119",
+  "generado_en": "2026-12-09T16:02:31.713859",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.05399034684027388,
-      "total_pickings": 17818,
-      "on_time": 964,
-      "on_time_pct": 0.05410259288360085,
-      "in_full": 17811,
-      "in_full_pct": 0.9996071388483556,
-      "both": 962,
+      "valor": 0.054544463818657365,
+      "total_pickings": 18352,
+      "on_time": 1003,
+      "on_time_pct": 0.05465344376634699,
+      "in_full": 18345,
+      "in_full_pct": 0.9996185701830863,
+      "both": 1001,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.07961783439490445,
-      "total_pickings": 314,
+      "valor": 0.07530120481927711,
+      "total_pickings": 332,
       "on_time": 26,
-      "on_time_pct": 0.08280254777070063,
-      "in_full": 307,
-      "in_full_pct": 0.9777070063694268,
+      "on_time_pct": 0.0783132530120482,
+      "in_full": 325,
+      "in_full_pct": 0.9789156626506024,
       "both": 25,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997824573616428,
-      "ok": 22979,
-      "total": 22984,
+      "valor": 0.9997887353699244,
+      "ok": 23662,
+      "total": 23667,
       "errores": 5,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.5389063556457065,
-      "n_recepciones": 986,
+      "valor": 2.5363356973995272,
+      "n_recepciones": 987,
       "min": 0.0002777777777777778,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01842",
+          "proveedor": "Cliente Mercado Libre, Imara Gabriela Trujillo Ramos",
+          "horas": 0.0,
+          "scheduled": "2026-12-09 12:12",
+          "done": "2026-12-09 12:12"
+        },
         {
           "picking": "CA1/RET/01841",
           "proveedor": "Cliente Mercado Libre, Luciano Cisternas Cisternas",
@@ -167,32 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-07 13:41",
           "done": "2026-12-07 13:41"
-        },
-        {
-          "picking": "CA1/RET/01827",
-          "proveedor": "Falabella Retail, Falabella Full · Cajas (A) · Lo Espejo",
-          "horas": 0.0,
-          "scheduled": "2026-12-07 12:36",
-          "done": "2026-12-07 12:36"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.9535496161819914,
-      "total_so": 17867,
-      "total_con_pickings": 17847,
-      "cumplidos": 17018,
+      "valor": 0.9648968363136176,
+      "total_so": 18197,
+      "total_con_pickings": 18175,
+      "cumplidos": 17537,
       "parciales": 19,
-      "sin_iniciar": 810,
+      "sin_iniciar": 619,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.78227797230868,
-      "n_orders": 17992,
+      "valor": 29.78074089560291,
+      "n_orders": 18535,
       "min_h": 0.0005555555555555556,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.210833333333333,
+      "mediana_h": 19.20111111111111,
       "detalle": [
         {
           "so": "S314045",
@@ -216,11 +216,32 @@
           "fecha_despacho": "2026-11-16 23:49"
         },
         {
+          "so": "S314566",
+          "cliente": "Cliente Mercado Libre, Rosario Rodríguez Ibáñez",
+          "horas": 651.5,
+          "fecha_orden": "2026-11-12 12:10",
+          "fecha_despacho": "2026-12-09 15:38"
+        },
+        {
+          "so": "S314593",
+          "cliente": "Cliente Mercado Libre, Julio Labraña",
+          "horas": 646.5,
+          "fecha_orden": "2026-11-12 13:44",
+          "fecha_despacho": "2026-12-09 12:17"
+        },
+        {
           "so": "S306892",
           "cliente": "RETAIL  COMMUNICATION CHILE S.A.",
           "horas": 599.1,
           "fecha_orden": "2026-10-29 14:09",
           "fecha_despacho": "2026-11-23 13:17"
+        },
+        {
+          "so": "S315633",
+          "cliente": "Cliente Mercado Libre, Juan Provoste",
+          "horas": 556.7,
+          "fecha_orden": "2026-11-16 10:57",
+          "fecha_despacho": "2026-12-09 15:38"
         },
         {
           "so": "S312693",
@@ -235,6 +256,13 @@
           "horas": 479.6,
           "fecha_orden": "2026-11-18 12:24",
           "fecha_despacho": "2026-12-08 12:01"
+        },
+        {
+          "so": "S317063",
+          "cliente": "Cliente Mercado Libre, Rodrigo Illanes",
+          "horas": 455.8,
+          "fecha_orden": "2026-11-20 15:48",
+          "fecha_despacho": "2026-12-09 15:38"
         },
         {
           "so": "S316478",
@@ -279,6 +307,13 @@
           "fecha_despacho": "2026-12-07 19:42"
         },
         {
+          "so": "S317372",
+          "cliente": "Cliente Mercado Libre, Daniel Mendoza",
+          "horas": 429.4,
+          "fecha_orden": "2026-11-21 18:16",
+          "fecha_despacho": "2026-12-09 15:38"
+        },
+        {
           "so": "S309204",
           "cliente": "Cliente Mercado Libre, Felipe Saavedra",
           "horas": 423.5,
@@ -298,41 +333,6 @@
           "horas": 411.3,
           "fecha_orden": "2026-10-30 17:10",
           "fecha_despacho": "2026-11-16 20:27"
-        },
-        {
-          "so": "S310460",
-          "cliente": "Cliente Mercado Libre, Paola De la Vega",
-          "horas": 411.2,
-          "fecha_orden": "2026-10-30 17:16",
-          "fecha_despacho": "2026-11-16 20:27"
-        },
-        {
-          "so": "S317342",
-          "cliente": "Cliente Mercado Libre, Marjorie fuentes",
-          "horas": 404.1,
-          "fecha_orden": "2026-11-21 15:55",
-          "fecha_despacho": "2026-12-08 12:01"
-        },
-        {
-          "so": "S310474",
-          "cliente": "Cliente Falabella Fcom, Patricio Echeverria Rivas",
-          "horas": 402.5,
-          "fecha_orden": "2026-10-30 18:11",
-          "fecha_despacho": "2026-11-16 12:42"
-        },
-        {
-          "so": "S310584",
-          "cliente": "Cliente Falabella Fcom, Fernanda Rosales",
-          "horas": 396.0,
-          "fecha_orden": "2026-10-31 00:44",
-          "fecha_despacho": "2026-11-16 12:42"
-        },
-        {
-          "so": "S313251",
-          "cliente": "Cliente Falabella Fcom, Alvaro Pinilla Pinilla Godoy",
-          "horas": 385.1,
-          "fecha_orden": "2026-11-08 12:16",
-          "fecha_despacho": "2026-11-24 13:23"
         }
       ],
       "error": null
@@ -346,14 +346,14 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 8993,
+      "lineas": 9679,
       "mes": "2026-12",
       "error": null
     },
     "volumen_movs_90d": {
       "incoming": 465,
-      "outgoing": 29836,
-      "internal": 19699,
+      "outgoing": 29835,
+      "internal": 19700,
       "total": 50000,
       "error": null
     },
@@ -373,14 +373,14 @@
         },
         {
           "cliente": "abc S.A.",
-          "total": 52,
-          "tarde": 52,
+          "total": 57,
+          "tarde": 57,
           "on_time_pct": 0.0
         },
         {
           "cliente": "Sawa SPA",
-          "total": 58,
-          "tarde": 58,
+          "total": 63,
+          "tarde": 63,
           "on_time_pct": 0.0
         },
         {
@@ -391,8 +391,8 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 25,
-          "tarde": 25,
+          "total": 26,
+          "tarde": 26,
           "on_time_pct": 0.0
         },
         {
@@ -403,8 +403,8 @@
         },
         {
           "cliente": "Global Reward Solutions",
-          "total": 43,
-          "tarde": 43,
+          "total": 50,
+          "tarde": 50,
           "on_time_pct": 0.0
         },
         {
@@ -8727,42 +8727,49 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.05399034684027388,
-      "total_pickings": 17818,
-      "on_time": 964,
-      "on_time_pct": 0.05410259288360085,
-      "in_full": 17811,
-      "in_full_pct": 0.9996071388483556,
-      "both": 962,
+      "valor": 0.054544463818657365,
+      "total_pickings": 18352,
+      "on_time": 1003,
+      "on_time_pct": 0.05465344376634699,
+      "in_full": 18345,
+      "in_full_pct": 0.9996185701830863,
+      "both": 1001,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.07961783439490445,
-      "total_pickings": 314,
+      "valor": 0.07530120481927711,
+      "total_pickings": 332,
       "on_time": 26,
-      "on_time_pct": 0.08280254777070063,
-      "in_full": 307,
-      "in_full_pct": 0.9777070063694268,
+      "on_time_pct": 0.0783132530120482,
+      "in_full": 325,
+      "in_full_pct": 0.9789156626506024,
       "both": 25,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997824573616428,
-      "ok": 22979,
-      "total": 22984,
+      "valor": 0.9997887353699244,
+      "ok": 23662,
+      "total": 23667,
       "errores": 5,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.5389063556457065,
-      "n_recepciones": 986,
+      "valor": 2.5363356973995272,
+      "n_recepciones": 987,
       "min": 0.0002777777777777778,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01842",
+          "proveedor": "Cliente Mercado Libre, Imara Gabriela Trujillo Ramos",
+          "horas": 0.0,
+          "scheduled": "2026-12-09 12:12",
+          "done": "2026-12-09 12:12"
+        },
         {
           "picking": "CA1/RET/01841",
           "proveedor": "Cliente Mercado Libre, Luciano Cisternas Cisternas",
@@ -8895,13 +8902,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-07 13:41",
           "done": "2026-12-07 13:41"
-        },
-        {
-          "picking": "CA1/RET/01827",
-          "proveedor": "Falabella Retail, Falabella Full · Cajas (A) · Lo Espejo",
-          "horas": 0.0,
-          "scheduled": "2026-12-07 12:36",
-          "done": "2026-12-07 12:36"
         }
       ],
       "error": null
