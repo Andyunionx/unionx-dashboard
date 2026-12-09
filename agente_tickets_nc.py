@@ -305,12 +305,12 @@ for i in range(0, len(folios), 800):
                 fields=["origin_doc_number"], limit=4000):
         nc_ref_folios.add(str(r["origin_doc_number"]))
 print(f"folios con NC por referencia SII (standalone): {len(nc_ref_folios)}")
-# fechas de boleta para el plazo tributario (NC con rebaja IVA: 3 meses)
+# fechas de boleta para el plazo tributario (NC con rebaja IVA: R.PLAZO_NC_MESES = 6 meses, Víctor 25-nov)
 fecha_bol = {}
 for i in range(0, len(bol_ids), 800):
     for b in ex("account.move", "search_read", [("id", "in", bol_ids[i:i+800])], fields=["id", "date"], limit=1000):
         fecha_bol[b["id"]] = str(b["date"])
-LIM_PLAZO = str(HOY - datetime.timedelta(days=90))
+LIM_PLAZO = R.limite_plazo(HOY)
 print(f"pedidos: {sum(len(v) for v in ord_por_oc.values())} | boletas: {len(bol_por_id)} | con NC previa: {len(nc_por_bol)}")
 
 def monto_oc(bol, cs):
@@ -467,7 +467,7 @@ for oc, cs in por_oc.items():
         marcas["nc_previa"] += [(i, f"boleta {bol['name']} tiene NC standalone (referencia SII al folio)") for i in tids]
         continue
     if fecha_bol.get(bol["id"], "9999") < LIM_PLAZO:
-        marcas["revisar"] += [(i, f"boleta {bol['name']} de {fecha_bol.get(bol['id'])} — fuera de plazo NC 3 meses, decisión manual") for i in tids]
+        marcas["revisar"] += [(i, f"boleta {bol['name']} de {fecha_bol.get(bol['id'])} — fuera de plazo NC {R.PLAZO_NC_MESES} meses, decisión manual") for i in tids]
         continue
     por_prod = {l["product_id"][0]: l for l in lin_por_bol.get(bol["id"], []) if l["product_id"]}
     # Unidades facturadas por producto SUMANDO sus líneas: una boleta puede traer el mismo
@@ -785,7 +785,7 @@ def estado_manual(oc, cs):
     if nc_por_bol.get(bol["id"]) or str(bol.get("l10n_latam_document_number") or "") in nc_ref_folios:
         return "ya tiene NC", bol, 0
     if fecha_bol.get(bol["id"], "9999") < LIM_PLAZO:
-        return "fuera de plazo (3 meses)", bol, monto_oc(bol, cs)
+        return f"fuera de plazo ({R.PLAZO_NC_MESES} meses)", bol, monto_oc(bol, cs)
     return "PENDIENTE NC", bol, monto_oc(bol, cs)
 
 

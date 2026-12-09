@@ -57,6 +57,19 @@ _CANON = {c.lower(): c for c in (CANALES_AUTOMATICOS | CANALES_WEB_AUTOMATICOS |
 RE_PV_TITULO = re.compile(r"\bPV\s*[#\-_]?\s*\d{3,}", re.I)
 TICKETS_DESDE = "2026-01-01"                      # Max, 9-nov: los de 2025 quedan fuera
 RECEPCION_FECHA_DESDE = "2026-11-01"              # Andrés, 29-nov: desde aquí se exige F. recepción PV
+# Plazo para que la NC por devolución rebaje el débito fiscal: 6 meses (art. 21 N°2 y art. 70 LIVS,
+# Ley 21.398 de 24-dic-2021; Circular SII 19/2022). Víctor, 25-nov-2026. Se cuenta desde la fecha de la
+# boleta (anterior o igual a la entrega) hasta hoy: más estricto que la ley, que lo cuenta de la entrega
+# a la devolución.
+PLAZO_NC_MESES = 6
+
+
+def limite_plazo(hoy, meses=PLAZO_NC_MESES):
+    """Fecha mínima de boleta (AAAA-MM-DD) que sigue en plazo hoy: hoy menos `meses` meses calendario."""
+    import calendar, datetime
+    a, m = divmod(hoy.month - 1 - meses, 12)
+    a, m = hoy.year + a, m + 1
+    return str(datetime.date(a, m, min(hoy.day, calendar.monthrange(a, m)[1])))
 RE_MASIVO = re.compile(r"-\s*masivo\b", re.I)     # Max, 9-nov: devoluciones masivas Paris, sin OC
 
 # Buckets de clasificación de un ticket

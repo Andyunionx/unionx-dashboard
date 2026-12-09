@@ -26,7 +26,7 @@ QUIÉN TIENE QUE ACTUAR:
        El pulso solo informa y presiona; nadie emite NC de cancelación en
        automático. Quien valida con el marketplace es FACTURACIÓN.
 
-El reloj del plazo de 3 meses corre desde la fecha de la BOLETA, no desde la
+El reloj del plazo (6 meses desde el 25-nov-2026, antes 3) corre desde la fecha de la BOLETA, no desde la
 fecha en que se registró la cancelación en Odoo (que es lo que se usaba antes y
 hacía ver todo como reciente).
 
@@ -72,8 +72,9 @@ TO_PROD = [e.strip() for e in os.environ.get(
 CC_PROD = ["andres@unionx.cl"]
 DRAFT_TO = ["victor@grupoeter.cl"]; DRAFT_CC = ["andres@unionx.cl"]
 
-# Plazo legal para emitir una NC, contado desde la fecha de la boleta.
-PLAZO_NC_MESES = 3
+# Plazo legal para emitir una NC con rebaja de IVA, contado desde la fecha de la boleta.
+# 6 meses (art. 70 LIVS, Ley 21.398; Víctor 25-nov-2026). Debe ser igual a nc_reglas.PLAZO_NC_MESES.
+PLAZO_NC_MESES = 6
 # Boletas anteriores a 2026 son legacy (BSALE, decisión 20-jul): no entran a "fuera de plazo".
 DESDE_BOLETA = "2026-01-01"
 # Marca que el agente deja en `ref` de las NC que emite.
@@ -347,7 +348,7 @@ def recompute_cancelados() -> pd.DataFrame:
             continue
         b = bol[0]
         r = {"pedido": s["name"], "canal": canal_de(s), "mes": str(b["invoice_date"])[:7],
-             # fecha EXACTA de la boleta: es el reloj del plazo legal de 3 meses
+             # fecha EXACTA de la boleta: es el reloj del plazo legal (PLAZO_NC_MESES)
              "fecha_boleta": str(b["invoice_date"])[:10],
              "boleta": b["name"], "monto": b["amount_total"], "pago_boleta": b["payment_state"],
              "despachado": s["id"] in desp, "dia_cancel": str(s["write_date"])[:10]}
@@ -400,11 +401,11 @@ def main():
     oc_mal = rev[es_rev & mot.str.contains("pedido no encontrado|pedido ambiguo|sin Nº de orden")]
     # Max, 9-nov: los tickets de canales manuales (Kitchen, Fidelización…) cuya OC no calza con un
     # pedido desaparecían del pulso (la hoja de manuales solo muestra los que tienen NC pendiente).
-    # Van en una línea aparte, solo los de los últimos 90 días (después la NC ya no se puede emitir).
+    # Van en una línea aparte, solo los del plazo de la NC (después ya no rebaja IVA).
     man_mal = man[man["estado NC"].astype(str).str.contains("pedido no encontrado|pedido ambiguo|sin Nº de orden")
-                  & (man.get("creado", pd.Series("", index=man.index)).astype(str) >= str(hoy - datetime.timedelta(days=90)))]
+                  & (man.get("creado", pd.Series("", index=man.index)).astype(str) >= str((pd.Timestamp(hoy) - pd.DateOffset(months=PLAZO_NC_MESES)).date()))]
     plazo = pd.concat([rev[mot.str.contains("fuera de plazo")],
-                       man[man["estado NC"] == "fuera de plazo (3 meses)"]], ignore_index=True)
+                       man[man["estado NC"].astype(str).str.startswith("fuera de plazo")]], ignore_index=True)
     plazo = plazo[plazo["fecha boleta"].astype(str) >= DESDE_BOLETA]
     dif = rev[es_rev & ~mot.str.contains("Fulfillment|fuera de plazo|pedido no encontrado|pedido ambiguo|sin Nº de orden")]
     manual = man[man["estado NC"].astype(str).str.startswith("PENDIENTE NC")]
@@ -461,7 +462,7 @@ def main():
     en_dev = C["pedido"].astype(str).isin(ped_dev)
     C_dev = C[en_dev]
     C = C[~en_dev]
-    # El reloj de los 3 meses corre desde la BOLETA, no desde `dia_cancel` (que es
+    # El reloj del plazo corre desde la BOLETA, no desde `dia_cancel` (que es
     # cuándo se registró la cancelación en Odoo y hacía ver todo como reciente).
     C = C.copy()
     ref_can = pd.to_datetime(C.get("fecha_boleta"), errors="coerce")
@@ -551,7 +552,7 @@ estimados: precio de la boleta por las unidades del ticket. Desglose caso a caso
 de uno o viene vacía. <b>→ Max</b>: corregir la OC en el ticket (número de pedido real).</li>
 <li><b>POR REVISAR — {miles(len(dif))} tickets</b>: el producto o la cantidad del ticket no calza con la boleta, o la OC tiene
 más de una boleta. <b>→ Max</b>: revisar el ticket.</li>
-<li><b>MANUALES SIN PEDIDO — {miles(len(man_mal))} tickets</b> (últimos 90 días): canales manuales (Kitchen Center, Fidelización,
+<li><b>MANUALES SIN PEDIDO — {miles(len(man_mal))} tickets</b> (últimos {PLAZO_NC_MESES} meses): canales manuales (Kitchen Center, Fidelización,
 Distribución…) cuya OC no calza con un pedido de Odoo, así que Facturación no puede emitir la NC. <b>→ Max</b>: corregir la OC.</li>
 {li_sal}
 <li><b>EXCLUIDA — {miles(n_ff)} OC</b>: Fulfillment, se descuenta en la liquidación del marketplace y no lleva NC.</li>
