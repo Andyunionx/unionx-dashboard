@@ -266,6 +266,25 @@ jobs:
           fi
         continue-on-error: true
 
+      - name: Enviar Pendientes en Odoo de bodega (solo viernes)
+        # Pedido de Gerardo (8-dic-2026; Andrés 9-dic: «todos los viernes»): salidas B2B listas
+        # sin validar, traspasos a Full sin registrar y picks en borrador. Solo lee Odoo.
+        # Por consola solo conteos (log público). Se apaga con vars.PULSO_PENDIENTES_ENABLED != 'true'.
+        if: ${{ github.event.inputs.solo_live != 'true' && vars.PULSO_PENDIENTES_ENABLED == 'true' }}
+        env:
+          GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+          ANDRES_ODOO_PASSWORD: ${{ secrets.ANDRES_ODOO_PASSWORD }}
+          EMAIL_TO: ${{ vars.PULSO_PENDIENTES_EMAIL_TO || 'gerardo@unionx.cl' }}
+          EMAIL_CC: ${{ vars.PULSO_PENDIENTES_EMAIL_CC || 'andres@unionx.cl' }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          if [ "$(TZ=America/Santiago date +%u)" = "5" ]; then
+            SEND=1 python pulso_pendientes_bodega.py
+          else
+            echo "No es viernes — Pendientes de bodega omitido."
+          fi
+        continue-on-error: true
+
       - name: Enviar Reporte Diario Operación (L-V)
         # ACTIVO (OK Andrés 08-sep-2026): sensibilidad diaria de la operación del
         # día anterior desde Odoo directo. 4 bloques: entregas por canal/modalidad/
