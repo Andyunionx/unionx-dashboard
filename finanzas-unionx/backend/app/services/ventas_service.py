@@ -1585,6 +1585,36 @@ class VentasService(BaseOdooService):
             # Coherente con la exclusión de Ventas en _construir_dataset_raw línea ~990.
             CANALES_EXCLUIDOS_NC = {'el volcan', 'sodimac corp', 'el volcán'}
 
+            # NC cuya boleta/factura original es de un pedido FUERA de la ventana del extract
+            # (el pedido no viene en ordenes_dict): la fila salía sin Marketplace Reference ni
+            # Yuju Pack Id (Gabriela 9-dic-2026: ~50% de las NC de marketplaces). Se buscan en
+            # Odoo SOLO esos dos identificadores, por la factura original; no cambia canal,
+            # bodega, pedido ni montos de la fila.
+            _ids_nc_huerfana = {}
+            try:
+                _fact_con_orden = set()
+                for _o in ordenes_dict.values():
+                    _fact_con_orden.update(_o.get('invoice_ids') or [])
+                _huerf = set()
+                for _nc in ncs:
+                    _fo = _nc.get('reversed_entry_id') or _nc.get('reversal_move_id')
+                    _fo = _fo[0] if isinstance(_fo, (list, tuple)) else _fo
+                    if _fo and _fo not in _fact_con_orden:
+                        _huerf.add(_fo)
+                _huerf = sorted(_huerf)
+                for _i in range(0, len(_huerf), 200):
+                    _lote = set(_huerf[_i:_i + 200])
+                    for _so in self.odoo.search_read('sale.order', [('invoice_ids', 'in', list(_lote))],
+                                                     ['invoice_ids', 'channel_order_reference', 'yuju_pack_id']):
+                        for _fid in (_so.get('invoice_ids') or []):
+                            if _fid in _lote:   # filtro en Python: no confiar solo en el dominio
+                                _ids_nc_huerfana.setdefault(_fid, (_so.get('channel_order_reference') or '', _so.get('yuju_pack_id') or ''))
+                if _huerf:
+                    print(f"    [NC-ref] {len(_huerf):,} facturas originales sin pedido en la ventana · {len(_ids_nc_huerfana):,} con pedido encontrado en Odoo", flush=True)
+            except Exception as _e:
+                print(f"    [WARN] NC-ref: no se pudo buscar el pedido de las NC huérfanas: {str(_e)[:120]}", flush=True)
+                _ids_nc_huerfana = {}
+
             for nc in ncs:
                     nc_id = nc.get('id')
                     # Usar monto sin IVA para que matchee con price_subtotal de las líneas
@@ -1800,8 +1830,8 @@ class VentasService(BaseOdooService):
                                     'Documento': nc.get('name', ''),
                                     'Fecha Documento': fecha_nc,
                                     'Pedido': pedido_nc,
-                                    'Pedido Marketplace': orden_orig.get('channel_order_reference', '') or '',
-                                    'Yuju Pack Id': orden_orig.get('yuju_pack_id', '') or '',
+                                    'Pedido Marketplace': orden_orig.get('channel_order_reference', '') or _ids_nc_huerfana.get(factura_orig_id, ('', ''))[0],
+                                    'Yuju Pack Id': orden_orig.get('yuju_pack_id', '') or _ids_nc_huerfana.get(factura_orig_id, ('', ''))[1],
                                     'Ref Cliente': orden_orig.get('client_order_ref', '') or '',
                                     'Linea ID': f"N{nl.get('id')}",  # id de account.move.line (prefijo N: no colisiona con sale.order.line de Venta)
                                     'Estado Pedido': estado_ped_nc,
@@ -1854,8 +1884,8 @@ class VentasService(BaseOdooService):
                                 'Documento': nc.get('name', ''),
                                 'Fecha Documento': fecha_nc,
                                 'Pedido': pedido_nc,
-                                'Pedido Marketplace': orden_orig.get('channel_order_reference', '') or '',
-                                'Yuju Pack Id': orden_orig.get('yuju_pack_id', '') or '',
+                                'Pedido Marketplace': orden_orig.get('channel_order_reference', '') or _ids_nc_huerfana.get(factura_orig_id, ('', ''))[0],
+                                'Yuju Pack Id': orden_orig.get('yuju_pack_id', '') or _ids_nc_huerfana.get(factura_orig_id, ('', ''))[1],
                                 'Ref Cliente': orden_orig.get('client_order_ref', '') or '',
                                 'Estado Pedido': estado_ped_nc,
                                 'Tipo Despacho': '',
