@@ -112,6 +112,25 @@ def main():
     if nu_mes.empty:
         print(f"[ERROR] La re-extracción no trajo filas de {mes}. Abortando (no piso el histórico)."); sys.exit(1)
 
+    # Control de borde (9-dic-2026): el último día del mes tiene que traer venta DESPUÉS de la medianoche UTC
+    # (20:00 o 21:00 hora Chile). Si no trae nada, la ventana volvió a cortar en día UTC como en jun/jul-2026
+    # (123 pedidos Full + 82 de otros canales quedaron fuera del RAW). No bloquea: avisa en el log del freeze.
+    try:
+        from zoneinfo import ZoneInfo
+        _ult = (datetime.strptime(hasta, '%Y-%m-%d') - timedelta(days=1)).strftime('%Y-%m-%d')
+        _corte = (datetime.strptime(hasta, '%Y-%m-%d').replace(tzinfo=ZoneInfo('UTC'))
+                  .astimezone(ZoneInfo('America/Santiago')).strftime('%H:%M:%S'))
+        _uv = nu_mes[(nu_mes['fecha_venta'].astype(str).str[:10] == _ult)
+                     & (nu_mes['tipo_movimiento'].astype(str) == 'Venta')]
+        _noche = int((_uv['hora_venta'].astype(str) >= _corte).sum())
+        if len(_uv) and _noche == 0:
+            print(f"   [WARN borde] {_ult}: 0 filas de venta desde las {_corte} hora Chile (medianoche UTC) — "
+                  f"revisar la ventana UTC/Chile del extract antes de dar el mes por cerrado.")
+        else:
+            print(f"   [borde] {_ult}: {_noche} filas de venta desde las {_corte} hora Chile ✓")
+    except Exception as e:
+        print(f"   [WARN] control de borde no aplicado: {type(e).__name__}: {str(e)[:80]}")
+
     # CMR: reconstruir desde el Drive (fuente de verdad) para el mes ya cerrado.
     # Mueve venta/costo del pedido web al canal CMR (sin duplicar). El enriquecimiento
     # por match del extract queda aproximado; esto lo deja exacto al Drive.

@@ -13,6 +13,8 @@ Output: data/historico/ventas_mes_actual.parquet
 Uso:
     python extract_mes_actual_a_parquet.py                 # mes actual desde Odoo
     python extract_mes_actual_a_parquet.py --mes 2026-05   # mes específico
+    python extract_mes_actual_a_parquet.py --desde 2026-07-31 --hasta 2026-08-01 --out tmp.parquet --skip-gate
+                                                           # ventana local Chile (reponer_borde_mes.py)
     python extract_mes_actual_a_parquet.py --source turso  # legacy: desde Turso
 """
 import argparse
@@ -343,6 +345,10 @@ def main():
                             'Útil para re-extraer un mes histórico sin pisar el mes vivo.')
     parser.add_argument('--skip-gate', action='store_true',
                        help='Salta el GATE 1 anti-stale (para re-extracción histórica intencional).')
+    parser.add_argument('--desde', default=None,
+                       help='YYYY-MM-DD: ventana local Chile [desde, hasta) en vez de un mes (exige --hasta y --out). '
+                            'La usa reponer_borde_mes.py para bajar solo el último día de un mes congelado.')
+    parser.add_argument('--hasta', default=None, help='YYYY-MM-DD exclusivo (ver --desde).')
     args = parser.parse_args()
 
     global OUT_PATH
@@ -351,7 +357,13 @@ def main():
 
     _load_env()
 
-    if args.mes:
+    if args.desde or args.hasta:
+        if not (args.desde and args.hasta and args.out) or args.mes:
+            print('[ERROR] --desde y --hasta van juntos, con --out y sin --mes (no pisan el mes vivo).')
+            sys.exit(1)
+        desde, hasta = args.desde, args.hasta
+        mes = f"{desde}→{hasta}"
+    elif args.mes:
         mes = args.mes
         desde, hasta = _rango_mes(mes)
     else:
