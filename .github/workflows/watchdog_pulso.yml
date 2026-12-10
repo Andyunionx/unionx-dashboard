@@ -10,7 +10,8 @@ name: "Watchdog Pulso Diario"
 # Este watchdog revisa si el Pulso Diario YA corrió hoy. Si corrió, no hace nada.
 # Si no corrió, lo ejecuta él. Por eso NO reintroduce el incidente del 11-jun
 # (correo duplicado por cron atrasado): el cron de GHA puede llegar tarde, pero
-# solo dispara cuando falta.
+# solo dispara cuando falta. Desde el 10-dic-2026 además solo actúa dentro de una
+# ventana horaria (lunes a viernes, 09:00 a 14:59 de Chile): ver el paso «revisar».
 #
 # Se ejecuta con workflow_call en vez de workflow_dispatch porque el GITHUB_TOKEN
 # de Actions no puede gatillar otro workflow (GitHub lo bloquea para evitar
@@ -37,6 +38,23 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # Ventana horaria (10-dic-2026). El cron de GitHub llegó a atrasarse 12 a 15 h:
+          # el 8 y el 10-dic corrió a la 01-02 de la madrugada de Chile, ya en el día
+          # siguiente, no encontró pulso de ese día y lo envió; a las 08:30 el Worker
+          # mandó el oficial y todo el equipo recibió el pulso dos veces. Un watchdog
+          # que llega fuera de la mañana laboral no puede saber si el pulso «falta» o
+          # si todavía no toca. Por eso el cron solo actúa de lunes a viernes entre las
+          # 09:00 y las 14:59 de Chile; fuera de eso no hace nada. El disparo manual
+          # (workflow_dispatch) no tiene ventana.
+          DIA_SEM=$(TZ=America/Santiago date +%u)
+          HORA=$(TZ=America/Santiago date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "$DIA_SEM" -gt 5 ] || [ "$((10#$HORA))" -lt 9 ] || [ "$((10#$HORA))" -ge 15 ]; then
+              echo "falta=false" >> $GITHUB_OUTPUT
+              echo "::notice::Watchdog fuera de ventana (día $DIA_SEM, $HORA h de Chile): el cron llegó atrasado y no hace nada."
+              exit 0
+            fi
+          fi
           # «Hoy» es el día de Chile, no el UTC: desde las 21:00 CLT (verano) en UTC ya es
           # el día siguiente. El 9-nov-2026 un cron atrasado 9 h por un incidente de GitHub
           # corrió a las 21:18 CLT, no encontró pulso del «10-nov» UTC y lo reenvió a todos.
