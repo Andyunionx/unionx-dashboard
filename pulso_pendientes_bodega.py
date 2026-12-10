@@ -14,6 +14,11 @@ Bloques (bodega CA1):
  3. Picks en borrador. Picks de envíos a Full sin hacer cuya fecha programada pasó hace más de
     DIAS_FF_VENCIDO días (¿salió o se reemplazó?), y otros movimientos de CA1 en borrador con
     unidades y más de DIAS_BORRADOR días.
+ 4. Unidades de pedidos cancelados en despacho (pedido de Andrés, 10-dic-2026). Pick hecho a
+    CA1/Output de un pedido de venta que después se canceló, sin ninguna salida viva: la unidad
+    queda en CA1/Output en Odoo y físicamente vuelve al rack sin registro o se pierde. Se cuenta
+    solo lo que hoy está libre en CA1/Output (sin reservar), asignado a los picks más recientes.
+    Margen de DIAS_CANCELADO días para devolverla al rack antes de listarla.
 Lo de más de VENTANA_DIAS días no se lista (arrastre histórico); solo se cuenta al pie.
 
 Uso:
@@ -43,6 +48,8 @@ DIAS_OUT_LISTA = 2
 DIAS_TRASPASO = 5
 DIAS_BORRADOR = 2
 DIAS_FF_VENCIDO = 2
+DIAS_CANCELADO = 2
+HISTORIA_CANCELADOS = 400
 VENTANA_DIAS = 45
 PREFIJOS_FULL = ("FF", "FBF")
 
@@ -179,11 +186,75 @@ def recolectar(cli, ahora_utc):
     borradores = [p for p in borradores if p["uds"] > 0]
 
     arrastre = sum(1 for p in abiertos if dias(p["create_date"]) > VENTANA_DIAS)
+    try:
+        cancelados, cancelados_viejos = pedidos_cancelados(cli, ahora_utc)
+    except Exception as e:  # el bloque nuevo no debe botar la alarma completa
+        print(f"Aviso: bloque 4 (pedidos cancelados) no se pudo calcular: {type(e).__name__}", flush=True)
+        cancelados, cancelados_viejos = [], None
     return dict(out_lista=sorted(out_lista, key=lambda x: -x["dias"]),
                 traspasos=sorted(traspasos, key=lambda x: -x["dias"]),
                 borradores=sorted(borradores, key=lambda x: -x["dias"]),
                 ff_vencidos=sorted(ff_vencidos, key=lambda x: -x["dias"]),
+                cancelados=sorted(cancelados, key=lambda x: -x["dias"]),
+                cancelados_viejos=cancelados_viejos,
                 arrastre=arrastre)
+
+
+def pedidos_cancelados(cli, ahora_utc):
+    """Unidades pickeadas a CA1/Output de pedidos de venta cancelados que Odoo sigue mostrando en despacho.
+
+    Parte de lo libre hoy en CA1/Output (cantidad − reservado, por producto) y lo asigna a los picks hechos
+    más recientes de pedidos cancelados sin ninguna salida viva. Devuelve (filas en ventana, uds más antiguas)."""
+    loc = cli.search_read("stock.location", [("complete_name", "=", "CA1/Output")], ["id"])
+    if not loc:
+        return [], 0
+    out_id = loc[0]["id"]
+    libre = defaultdict(float)
+    for q in cli.search_read("stock.quant", [("location_id", "=", out_id)], ["product_id", "quantity", "reserved_quantity"]):
+        libre[q["product_id"][0]] += (q.get("quantity") or 0) - (q.get("reserved_quantity") or 0)
+    pids = [p for p, v in libre.items() if v >= 1]
+    if not pids:
+        return [], 0
+    desde = (ahora_utc - timedelta(days=HISTORIA_CANCELADOS)).strftime("%Y-%m-%d %H:%M:%S")
+    mv = []
+    for i in range(0, len(pids), 200):
+        mv += cli.search_read("stock.move", [
+            ("product_id", "in", pids[i:i + 200]), ("location_dest_id", "=", out_id), ("state", "=", "done"),
+            ("location_id.usage", "=", "internal"), ("date", ">=", desde), ("origin", "!=", False),
+        ], ["picking_id", "product_id", "quantity", "date", "origin"])
+    origenes = sorted({m["origin"] for m in mv})
+    cancel = set()
+    for i in range(0, len(origenes), 1000):
+        cancel |= {o["name"] for o in cli.search_read(
+            "sale.order", [("name", "in", origenes[i:i + 1000]), ("state", "=", "cancel")], ["name"])}
+    # fuera los pedidos con alguna salida no cancelada (se recreó o salió igual)
+    cl = sorted(cancel)
+    for i in range(0, len(cl), 300):
+        for s in cli.search_read("stock.picking", [("origin", "in", cl[i:i + 300]), ("location_id", "=", out_id),
+                                                    ("state", "!=", "cancel")], ["origin"]):
+            cancel.discard(s["origin"])
+    mv = [m for m in mv if m["origin"] in cancel and m.get("picking_id")]
+    rack = {}
+    pk = sorted({m["picking_id"][0] for m in mv})
+    for i in range(0, len(pk), 300):
+        for l in cli.search_read("stock.move.line", [("picking_id", "in", pk[i:i + 300])], ["picking_id", "product_id", "location_id"]):
+            rack[(l["picking_id"][0], l["product_id"][0])] = _m2o(l["location_id"])
+    filas, viejos = [], 0.0
+    for m in sorted(mv, key=lambda m: m["date"], reverse=True):
+        pid = m["product_id"][0]
+        n = min(m.get("quantity") or 0, max(libre.get(pid, 0), 0))
+        if n < 1:
+            continue
+        libre[pid] -= n
+        d = (ahora_utc - _dt(m["date"])).days
+        if d <= DIAS_CANCELADO:
+            continue
+        if d > VENTANA_DIAS:
+            viejos += n
+            continue
+        filas.append(dict(origin=m["origin"], producto=m["product_id"][1], uds=n, dias=d, fecha=m["date"][:10],
+                          rack=rack.get((m["picking_id"][0], pid), "")))
+    return filas, viejos
 
 
 # ------------------------------------------------------------------ HTML
@@ -214,7 +285,7 @@ def _sin(texto="Sin pendientes."):
 def render(d, hoy):
     p = []
     p.append("<p>Hola Gerardo:</p>")
-    total = sum(len(d[k]) for k in ("out_lista", "traspasos", "borradores", "ff_vencidos"))
+    total = sum(len(d[k]) for k in ("out_lista", "traspasos", "borradores", "ff_vencidos", "cancelados"))
     dia = f"{DIAS_SEMANA[hoy.weekday()]} {hoy:%d-%m}"
     if total:
         p.append(f"<p>Estos son los movimientos pendientes en Odoo al {dia}. "
@@ -262,6 +333,24 @@ def render(d, hoy):
                         derecha=(4, 5)))
     if not d["ff_vencidos"] and not d["borradores"]:
         p.append(_sin())
+
+    p.append(h("4. Unidades de pedidos cancelados que siguen en despacho"))
+    viejos = d.get("cancelados_viejos")
+    if viejos is None:
+        p.append("<p style='margin:2px 0 14px;color:#7a8590'>Este bloque no se pudo calcular esta semana.</p>")
+    elif d["cancelados"]:
+        p.append(f"<p style='margin:2px 0'>Se pickearon a CA1/Output para un pedido que después se canceló y en Odoo nunca volvieron "
+                 f"a su rack: {_u(sum(x['uds'] for x in d['cancelados']))} unidades. Busca cada una en despacho o en su rack de origen "
+                 "y registra el traslado de vuelta a stock. Si salió al cliente, avísame antes de registrarlo:</p>")
+        p.append(_tabla(["Pedido", "Producto", "Unid.", "Rack de origen", "Pickeado", "Días"],
+                        [[_e(x["origin"]), _e(x["producto"][:48]), _u(x["uds"]), _e(x["rack"]), _e(x["fecha"]), x["dias"]]
+                         for x in d["cancelados"]],
+                        derecha=(2, 5)))
+    else:
+        p.append(_sin())
+    if viejos:
+        p.append(f"<p style='margin:2px 0 14px'>Además hay {_u(viejos)} unidades de pedidos cancelados con pick de más de "
+                 f"{VENTANA_DIAS} días que en Odoo siguen en despacho. Esas las revisamos aparte.</p>")
 
     p.append("<p>Si algo de esta lista ya está resuelto o no corresponde, respóndeme y ajusto la regla.</p>")
     p.append(f'<p style="color:#7a8590;font-size:11px;margin-top:20px">Sale solo cada viernes a las 7:30 desde Odoo. '
@@ -311,9 +400,10 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / f"pendientes_bodega_{hoy:%Y-%m-%d}.html"
     out.write_text(html_body, encoding="utf-8")
-    n = {k: len(d[k]) for k in ("out_lista", "traspasos", "borradores", "ff_vencidos")}
+    n = {k: len(d[k]) for k in ("out_lista", "traspasos", "borradores", "ff_vencidos", "cancelados")}
     print(f"Pendientes bodega {hoy}: salidas B2B listas {n['out_lista']} · "
           f"traspasos Full {n['traspasos']} · picks Full vencidos {n['ff_vencidos']} · borradores {n['borradores']} · "
+          f"pedidos cancelados en despacho {n['cancelados']} · "
           f"arrastre >{VENTANA_DIAS} d {d['arrastre']}", flush=True)
     total = sum(n.values())
     asunto = (f"Pendientes en Odoo de bodega — {DIAS_SEMANA[hoy.weekday()]} {hoy:%d-%m}"
