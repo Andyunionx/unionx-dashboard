@@ -1,36 +1,36 @@
 {
-  "generado_en": "2026-12-10T11:55:28.268887",
+  "generado_en": "2026-12-11T04:57:01.409015",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15435,
-  "total_monto_pendiente_clp": 931554062.0,
+  "total_documentos_pendientes": 14927,
+  "total_monto_pendiente_clp": 904929981.0,
   "monto_por_aging": {
-    "+90 días": 108733486.0,
-    "1-30 días": 514743561.0,
-    "31-60 días": 138173687.0,
-    "61-90 días": 67672525.0,
-    "Vigente": 102230803.0
+    "+90 días": 93727351.0,
+    "1-30 días": 529617657.0,
+    "31-60 días": 131923349.0,
+    "61-90 días": 57543298.0,
+    "Vigente": 92118326.0
   },
   "monto_por_tipo": {
-    "BOLETA": 702505603.0,
-    "FACTURA": 229048459.0
+    "BOLETA": 686087213.0,
+    "FACTURA": 218842768.0
   },
   "top_20_deudores": [
+    {
+      "partner": "Cliente Mercado Libre",
+      "monto": 136505994.0
+    },
     {
       "partner": "Mercadolibre Chile Limitada",
       "monto": 132144058.0
     },
     {
-      "partner": "Cliente Mercado Libre",
-      "monto": 129788898.0
-    },
-    {
       "partner": "Cliente Kitchen Center",
-      "monto": 117646366.0
+      "monto": 92412225.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 80886541.0
+      "monto": 82741778.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -42,27 +42,27 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45616933.0
+      "monto": 38781721.0
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 34650926.0
+      "monto": 35383579.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 23819593.0
+      "monto": 24634333.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18644368.0
+      "monto": 18761208.0
+    },
+    {
+      "partner": "Cliente Shopify",
+      "monto": 16624742.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
       "monto": 16606192.0
-    },
-    {
-      "partner": "Cliente Shopify",
-      "monto": 16189303.0
     },
     {
       "partner": "Comercial ECCSA S A",
@@ -70,23 +70,19 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 11897029.0
+      "monto": 12689345.0
     },
     {
-      "partner": "Cencosud Retail S.A",
-      "monto": 10205691.0
+      "partner": "Cliente Simplit Home",
+      "monto": 10432385.0
     },
     {
       "partner": "Comercializadora Rigan SpA, Comercializadora Rigan SpA",
       "monto": 10189577.0
     },
     {
-      "partner": "Cliente Simplit Home",
-      "monto": 10088239.0
-    },
-    {
       "partner": "Celmedia Fidelizacion SPA",
-      "monto": 9778647.0
+      "monto": 9861193.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -95,8 +91,12 @@
     {
       "partner": "INVERSIONES BAUM LTDA.",
       "monto": 7335386.0
+    },
+    {
+      "partner": "abc S.A.",
+      "monto": 6676100.0
     }
   ],
-  "notas_credito_count": 1008,
+  "notas_credito_count": 1017,
   "pedidos_venta_count": 10000
 }
