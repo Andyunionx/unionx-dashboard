@@ -1,38 +1,38 @@
 {
-  "generado_en": "2026-12-11T06:24:03.761448",
+  "generado_en": "2026-12-12T06:23:14.225276",
   "fecha_actual": "2026-05-10",
   "mes": "2026-05",
   "anio": 2026,
   "venta_actual_mes": 183579219.0,
-  "venta_pendiente_estimada": 704501012.0,
-  "proyeccion_mes": 888080231.0,
+  "venta_pendiente_estimada": 700479066.0,
+  "proyeccion_mes": 884058285.0,
   "venta_ly_mes_completo": 528082752.0,
-  "pct_vs_ly": 68.17065651862077,
+  "pct_vs_ly": 67.40904368715303,
   "dias_actuales": 10,
   "dias_pendientes": 21,
   "horizontes": {
     "30d": {
-      "proyeccion": 733093795.0,
+      "proyeccion": 757270904.0,
       "venta_ly_mismo_rango": 836365824.0,
-      "pct_vs_ly": -12.347710300510796
+      "pct_vs_ly": -9.456976568186507
     },
     "60d": {
-      "proyeccion": 1034914970.0,
+      "proyeccion": 1084645367.0,
       "venta_ly_mismo_rango": 1444601600.0,
-      "pct_vs_ly": -28.3598349884148
+      "pct_vs_ly": -24.917335893854748
     },
     "90d": {
-      "proyeccion": 1336252378.0,
+      "proyeccion": 1424270727.0,
       "venta_ly_mismo_rango": 2101904128.0,
-      "pct_vs_ly": -36.42657815837355
+      "pct_vs_ly": -32.239025175937996
     }
   },
   "anio_proyeccion": {
     "venta_ytd": 2527188868.0,
-    "proyeccion_resto_anio": 704501012.0,
-    "proyeccion_anio_completo": 3231689880.0,
+    "proyeccion_resto_anio": 700479066.0,
+    "proyeccion_anio_completo": 3227667934.0,
     "venta_anio_ly": 7774849536.0,
-    "pct_anio_vs_ly": -58.434052452896246,
+    "pct_anio_vs_ly": -58.485782662997124,
     "tabla_mensual": [
       {
         "mes": 1,
@@ -69,65 +69,65 @@
       {
         "mes": 5,
         "mes_nombre": "May",
-        "proyeccion": 888080231.0,
+        "proyeccion": 884058285.0,
         "venta_ly": 528082752.0,
-        "pct_vs_ly": 68.17065651862077,
+        "pct_vs_ly": 67.40904368715303,
         "tipo": "mixto"
       },
       {
         "mes": 6,
         "mes_nombre": "Jun",
-        "proyeccion": 924572840.0,
+        "proyeccion": 925106717.0,
         "venta_ly": 846056576.0,
-        "pct_vs_ly": 9.280261654747779,
+        "pct_vs_ly": 9.34336346320178,
         "tipo": "forecast"
       },
       {
         "mes": 7,
         "mes_nombre": "Jul",
-        "proyeccion": 420978306.0,
+        "proyeccion": 422702709.0,
         "venta_ly": 661396352.0,
-        "pct_vs_ly": -36.350071371424804,
+        "pct_vs_ly": -36.08934979429702,
         "tipo": "forecast"
       },
       {
         "mes": 8,
         "mes_nombre": "Aug",
-        "proyeccion": 412953012.0,
+        "proyeccion": 416099952.0,
         "venta_ly": 584376448.0,
-        "pct_vs_ly": -29.334419035313346,
+        "pct_vs_ly": -28.795906572880913,
         "tipo": "forecast"
       },
       {
         "mes": 9,
         "mes_nombre": "Sep",
-        "proyeccion": 310173444.0,
+        "proyeccion": 320081329.0,
         "venta_ly": 622126208.0,
-        "pct_vs_ly": -50.14300313803851,
+        "pct_vs_ly": -48.55041872789902,
         "tipo": "forecast"
       },
       {
         "mes": 10,
         "mes_nombre": "Oct",
-        "proyeccion": 858887967.0,
+        "proyeccion": 862609816.0,
         "venta_ly": 1004385280.0,
-        "pct_vs_ly": -14.48620523391183,
+        "pct_vs_ly": -14.115645342791163,
         "tipo": "forecast"
       },
       {
         "mes": 11,
         "mes_nombre": "Nov",
-        "proyeccion": 635200124.0,
+        "proyeccion": 642629646.0,
         "venta_ly": 792863744.0,
-        "pct_vs_ly": -19.885336060971404,
+        "pct_vs_ly": -18.94828703379329,
         "tipo": "forecast"
       },
       {
         "mes": 12,
         "mes_nombre": "Dec",
-        "proyeccion": 1162427175.0,
+        "proyeccion": 1169969484.0,
         "venta_ly": 735203584.0,
-        "pct_vs_ly": 58.10956316012735,
+        "pct_vs_ly": 59.135443496423434,
         "tipo": "forecast"
       }
     ]
@@ -139,8 +139,8 @@
       "fecha_fin": "2026-06-04",
       "multiplicador": 1.0,
       "ancla_total_M": 511.4754098360656,
-      "prophet_ventana_M": 367.041148,
-      "factor_aplicado": 1.3935097266970884,
+      "prophet_ventana_M": 370.650906,
+      "factor_aplicado": 1.3799383774771228,
       "dias": 4
     },
     {
@@ -149,8 +149,8 @@
       "fecha_fin": "2026-10-09",
       "multiplicador": 1.0,
       "ancla_total_M": 511.4754098360656,
-      "prophet_ventana_M": 252.617442,
-      "factor_aplicado": 2.0247034638093817,
+      "prophet_ventana_M": 294.907042,
+      "factor_aplicado": 1.7343614664720879,
       "dias": 4
     },
     {
@@ -159,8 +159,8 @@
       "fecha_fin": "2026-11-30",
       "multiplicador": 0.5,
       "ancla_total_M": 255.7377049180328,
-      "prophet_ventana_M": 297.384376,
-      "factor_aplicado": 0.859956761541611,
+      "prophet_ventana_M": 301.204664,
+      "factor_aplicado": 0.849049618029928,
       "dias": 5
     },
     {
@@ -169,8 +169,8 @@
       "fecha_fin": "2026-12-25",
       "multiplicador": 2.0,
       "ancla_total_M": 1022.9508196721312,
-      "prophet_ventana_M": 377.082277,
-      "factor_aplicado": 2.7128053532787253,
+      "prophet_ventana_M": 398.453264,
+      "factor_aplicado": 2.567304404543995,
       "dias": 21
     }
   ]
