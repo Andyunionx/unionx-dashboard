@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-12-12T17:50:10.831587",
+  "generado_en": "2026-12-13T17:08:40.288012",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.05506103086189436,
-      "total_pickings": 18761,
-      "on_time": 1035,
-      "on_time_pct": 0.05516763498747401,
-      "in_full": 18753,
-      "in_full_pct": 0.9995735834976813,
-      "both": 1033,
+      "valor": 0.054180637607110546,
+      "total_pickings": 18789,
+      "on_time": 1020,
+      "on_time_pct": 0.05428708286763532,
+      "in_full": 18782,
+      "in_full_pct": 0.9996274415881633,
+      "both": 1018,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.08333333333333333,
-      "total_pickings": 276,
+      "valor": 0.08455882352941177,
+      "total_pickings": 272,
       "on_time": 25,
-      "on_time_pct": 0.09057971014492754,
-      "in_full": 268,
-      "in_full_pct": 0.9710144927536232,
+      "on_time_pct": 0.09191176470588236,
+      "in_full": 264,
+      "in_full_pct": 0.9705882352941176,
       "both": 23,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997106122617718,
-      "ok": 24182,
-      "total": 24189,
+      "valor": 0.9997104446742503,
+      "ok": 24168,
+      "total": 24175,
       "errores": 7,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.945619335347432,
-      "total_so": 19227,
-      "total_con_pickings": 19198,
-      "cumplidos": 18154,
-      "parciales": 21,
-      "sin_iniciar": 1023,
+      "valor": 0.9262433916747934,
+      "total_so": 19514,
+      "total_con_pickings": 19483,
+      "cumplidos": 18046,
+      "parciales": 20,
+      "sin_iniciar": 1417,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.08995002029185,
-      "n_orders": 18891,
+      "valor": 28.996448626677005,
+      "n_orders": 18916,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 18.041666666666668,
+      "mediana_h": 17.86722222222222,
       "detalle": [
         {
           "so": "S314045",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 12103,
+      "lineas": 12334,
       "mes": "2026-12",
       "error": null
     },
@@ -379,8 +379,8 @@
         },
         {
           "cliente": "Sawa SPA",
-          "total": 51,
-          "tarde": 51,
+          "total": 50,
+          "tarde": 50,
           "on_time_pct": 0.0
         },
         {
@@ -415,9 +415,9 @@
         },
         {
           "cliente": "Cliente Mercado Libre",
-          "total": 14,
-          "tarde": 12,
-          "on_time_pct": 0.14285714285714285
+          "total": 12,
+          "tarde": 10,
+          "on_time_pct": 0.16666666666666666
         },
         {
           "cliente": "Comercial ECCSA S A",
@@ -8727,31 +8727,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.05506103086189436,
-      "total_pickings": 18761,
-      "on_time": 1035,
-      "on_time_pct": 0.05516763498747401,
-      "in_full": 18753,
-      "in_full_pct": 0.9995735834976813,
-      "both": 1033,
+      "valor": 0.054180637607110546,
+      "total_pickings": 18789,
+      "on_time": 1020,
+      "on_time_pct": 0.05428708286763532,
+      "in_full": 18782,
+      "in_full_pct": 0.9996274415881633,
+      "both": 1018,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.08333333333333333,
-      "total_pickings": 276,
+      "valor": 0.08455882352941177,
+      "total_pickings": 272,
       "on_time": 25,
-      "on_time_pct": 0.09057971014492754,
-      "in_full": 268,
-      "in_full_pct": 0.9710144927536232,
+      "on_time_pct": 0.09191176470588236,
+      "in_full": 264,
+      "in_full_pct": 0.9705882352941176,
       "both": 23,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997106122617718,
-      "ok": 24182,
-      "total": 24189,
+      "valor": 0.9997104446742503,
+      "ok": 24168,
+      "total": 24175,
       "errores": 7,
       "error": null
     }
