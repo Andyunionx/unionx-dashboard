@@ -1,24 +1,24 @@
 {
-  "generado_en": "2026-12-12T12:47:59.936680",
+  "generado_en": "2026-12-13T07:10:25.545066",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15233,
-  "total_monto_pendiente_clp": 876476323.0,
+  "total_documentos_pendientes": 15554,
+  "total_monto_pendiente_clp": 888743099.0,
   "monto_por_aging": {
-    "+90 días": 93344530.0,
-    "1-30 días": 506285330.0,
-    "31-60 días": 133618307.0,
-    "61-90 días": 57527308.0,
-    "Vigente": 85700848.0
+    "+90 días": 92987591.0,
+    "1-30 días": 514870794.0,
+    "31-60 días": 131871935.0,
+    "61-90 días": 60646268.0,
+    "Vigente": 88366511.0
   },
   "monto_por_tipo": {
-    "BOLETA": 657633555.0,
+    "BOLETA": 669900331.0,
     "FACTURA": 218842768.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 142020860.0
+      "monto": 145713550.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -26,11 +26,11 @@
     },
     {
       "partner": "Cliente Kitchen Center",
-      "monto": 92920883.0
+      "monto": 93362363.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 85784624.0
+      "monto": 86882944.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -38,15 +38,15 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 39553499.0
+      "monto": 40702809.0
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 36189758.0
+      "monto": 38966837.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 25564843.0
+      "monto": 26678543.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -54,11 +54,11 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18799158.0
+      "monto": 19357748.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 16653745.0
+      "monto": 17575735.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -70,11 +70,11 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 11653757.0
+      "monto": 12117366.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 10669734.0
+      "monto": 11154669.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -97,6 +97,6 @@
       "monto": 5725774.0
     }
   ],
-  "notas_credito_count": 1018,
+  "notas_credito_count": 1016,
   "pedidos_venta_count": 10000
 }
