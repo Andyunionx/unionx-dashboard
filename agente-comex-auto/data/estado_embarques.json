@@ -324,7 +324,7 @@
   },
   "26TP0818": {
     "embarque": "26TP0818",
-    "fase": 3,
+    "fase": 9,
     "pi": {
       "msg_id": "1a023a3a71c8654a",
       "filename": "26TP0818PI (A+B) SZ 40HQ.xlsx",
@@ -384,9 +384,9 @@
     ],
     "skus_faltantes": [],
     "po_id": 1916,
-    "po_name": "P00743",
+    "po_name": "P00743,P00745",
     "ts_creado": "2026-09-02 15:29:23Z",
-    "ts_actualizado": "2026-12-14 03:00:12Z",
+    "ts_actualizado": "2026-12-14 23:50:43Z",
     "log": [
       "2026-09-02 15:29:23Z · PI detectado: 26TP0818PI (A+B) SZ 40HQ.xlsx (dry-run)",
       "2026-09-02 15:29:23Z · PI detectado: 26TP0818PI A Innocatek SZ 40HQ.xlsx (dry-run)",
@@ -698,40 +698,13 @@
       "2026-12-13 03:37:53Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana",
       "2026-12-14 03:00:12Z · costeado · 14 prod · sobrecosto 36.8% · internado 46,632,491 CLP · SKU por crear: 0 · sin SKU: 2",
       "2026-12-14 03:00:12Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-14 03:00:12Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana"
+      "2026-12-14 03:00:12Z · pendientes (0 por crear + 2 sin código) → re-chequea Odoo mañana",
+      "2026-12-14 23:50:43Z · fase 3 (COSTEO_Y_SKUS) → 9 (COMPLETADO) cierre manual 14-dic (Vicente, OK Andrés): lo pendiente (TP140 17.107 u y TP101 16.905 u, bolsas Bonapet de Dinasty) está en la OC P00745 (ref 26TP0818: DINBOLBON40G 17.107 u + DINBOLBON10G 16.905 u, recibida completa); el resto en P00743 → COMPLETADO"
     ],
-    "productos_sin_sku": [
-      "TP101",
-      "TP140"
-    ],
+    "productos_sin_sku": [],
     "correo_firma": "[]|['TP101', 'TP140']",
     "escalado_ts": "2026-09-24 12:22:21",
-    "pendientes_detalle": [
-      {
-        "model": "TP140",
-        "sku": "(sin código)",
-        "qty": 17100,
-        "desc": "40g"
-      },
-      {
-        "model": "TP140",
-        "sku": "(sin código)",
-        "qty": 7,
-        "desc": "print version cost"
-      },
-      {
-        "model": "TP101",
-        "sku": "(sin código)",
-        "qty": 16900,
-        "desc": "10 g"
-      },
-      {
-        "model": "TP101",
-        "sku": "(sin código)",
-        "qty": 5,
-        "desc": "print version cost"
-      }
-    ],
+    "pendientes_detalle": [],
     "po_parcial": true
   },
   "26TP0819": {
@@ -1861,7 +1834,7 @@
   },
   "26TP0909": {
     "embarque": "26TP0909",
-    "fase": 3,
+    "fase": 9,
     "pi": {
       "msg_id": "1a093944a82229d6",
       "filename": "26TP0909PI-A SZ 40HQ.xlsx",
@@ -1955,7 +1928,7 @@
     "po_id": 1915,
     "po_name": "P00742",
     "ts_creado": "2026-09-12 14:43:03Z",
-    "ts_actualizado": "2026-12-14 03:00:24Z",
+    "ts_actualizado": "2026-12-14 23:50:43Z",
     "log": [
       "2026-09-12 14:43:04Z · PI detectado: 26TP0909PI-A SZ 40HQ.xlsx · descargado",
       "2026-09-12 14:43:04Z · PI detectado: 26TP0909PI-B Dinasty  SZ 40HQ.xlsx · descargado",
@@ -2213,91 +2186,12 @@
       "2026-12-13 03:38:04Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana",
       "2026-12-14 03:00:24Z · costeado · 41 prod · sobrecosto 19.5% · internado 97,849,049 CLP · SKU por crear: 0 · sin SKU: 6",
       "2026-12-14 03:00:24Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-14 03:00:24Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana"
+      "2026-12-14 03:00:24Z · pendientes (0 por crear + 6 sin código) → re-chequea Odoo mañana",
+      "2026-12-14 23:50:43Z · fase 3 (COSTEO_Y_SKUS) → 9 (COMPLETADO) cierre manual 14-dic (Vicente, OK Andrés): las 12 líneas LTS27-* sin código (1.446 u) se agregaron a P00742 el 17-nov como 57 variantes LTS27-* por talla y color; P00742 recibida completa → COMPLETADO"
     ],
-    "productos_sin_sku": [
-      "LTS27-MFZH01",
-      "LTS27-MPT02",
-      "LTS27-MTS02",
-      "LTS27-WBS02",
-      "LTS27-WFL02",
-      "LTS27-WSB02"
-    ],
+    "productos_sin_sku": [],
     "correo_firma": "[]|['LTS27-MFZH01', 'LTS27-MPT02', 'LTS27-MTS02', 'LTS27-WBS02', 'LTS27-WFL02', 'LTS27-WSB02']",
-    "pendientes_detalle": [
-      {
-        "model": "LTS27-MFZH01",
-        "sku": "(sin código)",
-        "qty": 110,
-        "desc": "MEN'S SWEATSHIRT HOOD"
-      },
-      {
-        "model": "LTS27-MFZH01",
-        "sku": "(sin código)",
-        "qty": 101,
-        "desc": "MEN'S SWEATSHIRT HOOD"
-      },
-      {
-        "model": "LTS27-MTS02",
-        "sku": "(sin código)",
-        "qty": 147,
-        "desc": "MEN'S T-SHIRT"
-      },
-      {
-        "model": "LTS27-MTS02",
-        "sku": "(sin código)",
-        "qty": 137,
-        "desc": "MEN'S T-SHIRT"
-      },
-      {
-        "model": "LTS27-MTS02",
-        "sku": "(sin código)",
-        "qty": 142,
-        "desc": "MEN'S T-SHIRT"
-      },
-      {
-        "model": "LTS27-MTS02",
-        "sku": "(sin código)",
-        "qty": 148,
-        "desc": "MEN'S T-SHIRT"
-      },
-      {
-        "model": "LTS27-MTS02",
-        "sku": "(sin código)",
-        "qty": 151,
-        "desc": "MEN'S T-SHIRT"
-      },
-      {
-        "model": "LTS27-WSB02",
-        "sku": "(sin código)",
-        "qty": 102,
-        "desc": "WOMEN'S SPORT BRA"
-      },
-      {
-        "model": "LTS27-MPT02",
-        "sku": "(sin código)",
-        "qty": 153,
-        "desc": "MEN'S TECHNICAL TREKKING PANTS"
-      },
-      {
-        "model": "LTS27-MPT02",
-        "sku": "(sin código)",
-        "qty": 53,
-        "desc": "MEN'S TECHNICAL TREKKING PANTS"
-      },
-      {
-        "model": "LTS27-WFL02",
-        "sku": "(sin código)",
-        "qty": 101,
-        "desc": "WOMEN'S HIGH RISE LEGGING"
-      },
-      {
-        "model": "LTS27-WBS02",
-        "sku": "(sin código)",
-        "qty": 101,
-        "desc": "WOMEN'S BIKER SHORT"
-      }
-    ],
+    "pendientes_detalle": [],
     "po_parcial": true
   },
   "26TP0927": {
@@ -2514,7 +2408,7 @@
   },
   "26TP0930": {
     "embarque": "26TP0930",
-    "fase": 3,
+    "fase": 9,
     "pi": {
       "msg_id": "1a0f2ff6533762d1",
       "filename": "26TP0930PI SZ 40HQ .xlsx",
@@ -2596,14 +2490,11 @@
       "XRCOOLPORTF40-GR",
       "XRCOOLPOR45-GR"
     ],
-    "skus_faltantes": [
-      "XRBOLBL-430",
-      "XRCOOLPOR45-GR"
-    ],
+    "skus_faltantes": [],
     "po_id": 1924,
     "po_name": "P00751",
     "ts_creado": "2026-09-30 17:20:11Z",
-    "ts_actualizado": "2026-12-14 03:00:37Z",
+    "ts_actualizado": "2026-12-14 23:50:43Z",
     "log": [
       "2026-09-30 17:20:11Z · PI detectado: 26TP0930PI SZ 40HQ .xlsx · descargado",
       "2026-09-30 17:20:12Z · PL detectado: 26TP0930PI PL.xlsx · descargado",
@@ -2832,23 +2723,11 @@
       "2026-12-13 03:38:17Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana",
       "2026-12-14 03:00:37Z · costeado · 37 prod · sobrecosto 22.1% · internado 97,634,816 CLP · SKU por crear: 2 · sin SKU: 0",
       "2026-12-14 03:00:37Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-14 03:00:37Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana"
+      "2026-12-14 03:00:37Z · pendientes (2 por crear + 0 sin código) → re-chequea Odoo mañana",
+      "2026-12-14 23:50:43Z · fase 3 (COSTEO_Y_SKUS) → 9 (COMPLETADO) cierre manual 14-dic (Vicente, OK Andrés): XRBOLBL-430 y XRCOOLPOR45-GR no existen; el 3-dic se cargaron en P00751 los SKU reales XRBOLTECBLD-YL 99 u y XRCOOLPOR50-BK 1 u. Recepción de P00751 pendiente (no es tema de SKU) → COMPLETADO"
     ],
     "productos_sin_sku": [],
-    "pendientes_detalle": [
-      {
-        "model": "A01CRBP-BK15",
-        "sku": "XRBOLBL-430",
-        "qty": 99,
-        "desc": "Bolso para Techo Porta Equipajes Blando Color Xroad"
-      },
-      {
-        "model": "TP770-50L",
-        "sku": "XRCOOLPOR45-GR",
-        "qty": 1,
-        "desc": "Portable Cooler 45L Gray Xroad"
-      }
-    ],
+    "pendientes_detalle": [],
     "correo_firma": "['XRBOLBL-430', 'XRCOOLPOR45-GR']|[]",
     "po_parcial": true
   },
