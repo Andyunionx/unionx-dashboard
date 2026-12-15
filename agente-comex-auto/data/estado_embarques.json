@@ -3546,7 +3546,7 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-11-17 20:16:59Z",
-    "ts_actualizado": "2026-12-14 03:00:49Z",
+    "ts_actualizado": "2026-12-15 09:13:58Z",
     "log": [
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-B Dinasty SZ 40HQ.xlsx · descargado",
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-A Innovatek SZ 40HQ .xlsx · descargado",
@@ -3604,7 +3604,10 @@
       "2026-12-13 03:38:28Z · PO NO creada: sin líneas resolubles",
       "2026-12-14 03:00:44Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
       "2026-12-14 03:00:44Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-14 03:00:49Z · PO NO creada: sin líneas resolubles"
+      "2026-12-14 03:00:49Z · PO NO creada: sin líneas resolubles",
+      "2026-12-15 09:13:52Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
+      "2026-12-15 09:13:53Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-15 09:13:58Z · PO NO creada: sin líneas resolubles"
     ],
     "productos_sin_sku": [
       "PJ-1200W",
@@ -3666,7 +3669,58 @@
         "desc": "外套尺寸Size: 10.2*7.6cm"
       }
     ],
-    "correo_firma": "[]|['PJ-1200W', 'TP991', 'TP992', 'TP993', 'TP994', 'TP995', 'TP997', 'TP998']"
+    "correo_firma": "[]|['PJ-1200W', 'TP991', 'TP992', 'TP993', 'TP994', 'TP995', 'TP997', 'TP998']",
+    "pendientes_pi": [
+      {
+        "model": "PJ-1200W",
+        "sku": "(sin código)",
+        "qty": 500,
+        "desc": "Interface：PWM 4pin +SYNC 3pin"
+      },
+      {
+        "model": "TP991",
+        "sku": "(sin código)",
+        "qty": 100,
+        "desc": "Size: 307*245mm"
+      },
+      {
+        "model": "TP992",
+        "sku": "(sin código)",
+        "qty": 100,
+        "desc": "Size: 30.5*32cm"
+      },
+      {
+        "model": "TP993",
+        "sku": "(sin código)",
+        "qty": 100,
+        "desc": "Size: 307*245mm"
+      },
+      {
+        "model": "TP994",
+        "sku": "(sin código)",
+        "qty": 400,
+        "desc": "Size: 30.5*32cm"
+      },
+      {
+        "model": "TP997",
+        "sku": "(sin código)",
+        "qty": 100,
+        "desc": "1. 16 pockets"
+      },
+      {
+        "model": "TP998",
+        "sku": "(sin código)",
+        "qty": 100,
+        "desc": "1. Material: premium eco-leather"
+      },
+      {
+        "model": "TP995",
+        "sku": "(sin código)",
+        "qty": 10000,
+        "desc": "外套尺寸Size: 10.2*7.6cm"
+      }
+    ],
+    "pi_qty_sku": {}
   },
   "26TP1031": {
     "embarque": "26TP1031",
