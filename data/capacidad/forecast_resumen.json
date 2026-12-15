@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-14T09:15:24.758583",
+  "generado_en": "2026-12-15T09:06:40.798401",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1377,
-    "posiciones_ocupadas_hoy": 601,
-    "posiciones_libres_hoy": 776,
-    "pct_ocupacion_hoy": 43.6,
-    "m3_stock_calculado": 755.6
+    "posiciones_ocupadas_hoy": 593,
+    "posiciones_libres_hoy": 784,
+    "pct_ocupacion_hoy": 43.1,
+    "m3_stock_calculado": 737.9
   },
   "pico_proyectado": {
-    "fecha": "2026-12-14",
-    "posiciones_ocupadas": 601.0,
-    "pct_ocupacion": 43.6
+    "fecha": "2026-12-15",
+    "posiciones_ocupadas": 582.3,
+    "pct_ocupacion": 42.3
   },
   "minimo_proyectado": {
     "fecha": "2027-02-11",
-    "posiciones_ocupadas": 442.7,
-    "pct_ocupacion": 32.2
+    "posiciones_ocupadas": 436.8,
+    "pct_ocupacion": 31.7
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,28 +72,28 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 158.3,
+  "pallets_total_salientes_horizonte": 156.2,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 189.9,
+  "m3_total_saliente_horizonte": 187.5,
   "salidas_debug": {
     "horizonte_dias": 90,
-    "sku_con_vol_odoo": 789,
+    "sku_con_vol_odoo": 786,
     "sku_fallback": 5,
-    "fallback_vol_m3": 0.00586,
+    "fallback_vol_m3": 0.00588,
     "demanda_total_unidades_horizonte": 69064.0,
-    "demanda_cumplida_unidades": 17546.0,
-    "demanda_no_cubierta_unidades_total": 51518.0,
-    "pct_demanda_cumplida": 25.4,
+    "demanda_cumplida_unidades": 17201.0,
+    "demanda_no_cubierta_unidades_total": 51863.0,
+    "pct_demanda_cumplida": 24.9,
     "sku_sin_match_stock_count": 46,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 22592.0,
+        "unid_no_cubiertas": 22701.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 15060.0,
+        "unid_no_cubiertas": 15118.0,
         "sin_match_stock": true
       },
       {
@@ -108,27 +108,27 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 893.0,
+        "unid_no_cubiertas": 894.0,
         "sin_match_stock": true
       },
       {
         "sku": "67898087132855",
-        "unid_no_cubiertas": 882.0,
+        "unid_no_cubiertas": 884.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933857637909",
-        "unid_no_cubiertas": 509.0,
+        "unid_no_cubiertas": 519.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 408.0,
+        "unid_no_cubiertas": 415.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 385.0,
+        "unid_no_cubiertas": 386.0,
         "sin_match_stock": true
       },
       {
@@ -153,7 +153,7 @@
       },
       {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 179.0,
+        "unid_no_cubiertas": 178.0,
         "sin_match_stock": true
       },
       {
@@ -163,27 +163,27 @@
       },
       {
         "sku": "68540048936286",
-        "unid_no_cubiertas": 150.0,
+        "unid_no_cubiertas": 157.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBCR",
-        "unid_no_cubiertas": 147.0,
+        "unid_no_cubiertas": 155.0,
         "sin_match_stock": true
       },
       {
         "sku": "1660857800718",
-        "unid_no_cubiertas": 141.0,
+        "unid_no_cubiertas": 144.0,
         "sin_match_stock": true
       },
       {
         "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 123.0,
+        "unid_no_cubiertas": 124.0,
         "sin_match_stock": true
       },
       {
         "sku": "SIMCUPGL-30",
-        "unid_no_cubiertas": 115.0,
+        "unid_no_cubiertas": 116.0,
         "sin_match_stock": true
       }
     ],
@@ -191,7 +191,7 @@
       "Delivery_007"
     ]
   },
-  "stock_anomalies_count": 47,
+  "stock_anomalies_count": 46,
   "top_stock_anomalies": [
     {
       "sku": "6902221386601",
@@ -216,7 +216,7 @@
     {
       "sku": "6902221385154",
       "vol_unit_m3": 1.83,
-      "qty": 3.0
+      "qty": 2.0
     },
     {
       "sku": "HK-129B PRO-L",
