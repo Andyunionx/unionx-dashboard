@@ -24,6 +24,9 @@ Chequeos:
      CRÍTICO solo si hay negativos NUEVOS o que EMPEORARON en Entrada/Salida desde la corrida anterior, con el
      picking y el usuario que los generó. El acumulado pasa a ADVERTENCIA con su tendencia.
      El módulo madkting avisa solo si CAMBIA de versión (antes avisaba por cualquier reinstalación).
+     Desde el 15-dic-2026 Entrada/Salida se mide NETO por producto y ubicación (un quant +1 y otro -1 no es negativo).
+  9. ADVERTENCIA — PICK de CA1 abiertos cuyo despacho (OUT) del mismo pedido ya se validó (15-dic-2026): la orden
+     parcial que queda al validar un PICK corto. Deja negativo en CA1/Output o reservas que bloquean stock vendible.
 
 Estado entre corridas: VIGIA_ESTADO (por defecto .estado_vigia/estado.json; en CI lo conserva actions/cache).
 Guarda las cantidades negativas y la versión de madkting de la corrida anterior. Sin estado previo, "nuevo" =
@@ -233,7 +236,7 @@ def _origen_negativo(pid, loc_id, desde):
 try:
     negs = rpc("stock.quant", "search_read",
                [[("location_id.usage", "=", "internal"), ("quantity", "<", 0)]],
-               {"fields": ["product_id", "location_id", "quantity", "write_date"], "limit": 1000})
+               {"fields": ["product_id", "location_id", "quantity", "write_date", "owner_id"], "limit": 1000})
     prev_q = estado_prev.get("negativos") if ref_prev else {}
     estado_nuevo["negativos"] = {}
     std = {}
@@ -256,13 +259,31 @@ try:
             otros_n += 1
             otros_val += val
             continue
-        io_n += 1
-        io_val += val
         c = io_claves.setdefault(clave, {"pid": pid, "loc_id": loc_id, "ubicacion": loc, "cantidad": 0.0, "valor": 0.0,
-                                         "producto": q["product_id"][1] if q["product_id"] else "?", "write": None})
+                                         "producto": q["product_id"][1] if q["product_id"] else "?", "write": None,
+                                         "duenos": set()})
         c["cantidad"] += q["quantity"]
-        c["valor"] += val
+        c["duenos"].add(q["owner_id"][0] if q.get("owner_id") else False)
         c["write"] = max(filter(None, (c["write"], q["write_date"])), default=None)
+    # Entrada/Salida se mide NETO por producto|ubicación (revisión 15-dic-2026): Odoo puede dejar un quant +1 y otro -1
+    # del mismo producto, ubicación y dueño sin fusionarlos; suman 0 y no son negativo (caso Polar Shar, 9-dic).
+    # Un positivo de OTRO dueño (consignación) no compensa: eso es un cruce de dueño y sigue contando.
+    if io_claves:
+        for qp in rpc("stock.quant", "search_read",
+                      [[("product_id", "in", sorted({c["pid"] for c in io_claves.values()})),
+                        ("location_id", "in", sorted({c["loc_id"] for c in io_claves.values()})), ("quantity", ">", 0)]],
+                      {"fields": ["product_id", "location_id", "quantity", "owner_id"]}):
+            k = f"{qp['product_id'][0]}|{qp['location_id'][0]}"
+            if k in io_claves and (qp["owner_id"][0] if qp.get("owner_id") else False) in io_claves[k]["duenos"]:
+                io_claves[k]["cantidad"] += qp["quantity"]
+        for k in [k for k, c in io_claves.items() if c["cantidad"] >= -1e-9]:
+            del io_claves[k]
+            estado_nuevo["negativos"].pop(k, None)
+        for k, c in io_claves.items():
+            estado_nuevo["negativos"][k] = c["cantidad"]
+            c["valor"] = abs(c["cantidad"]) * std.get(c["pid"], 0)
+    io_n = len(io_claves)
+    io_val = sum(c["valor"] for c in io_claves.values())
     for clave, c in io_claves.items():
         antes = prev_q.get(clave)
         if ref_prev:                                   # con estado: nuevo o más negativo que la corrida anterior
@@ -306,6 +327,45 @@ try:
                             f"({_tendencia(otros_n, rprev.get('otros_n') if rprev else None)}; revisar ajustes pendientes).")
 except Exception as e:
     advertencias.append(f"Chequeo de negativos falló: {str(e)[:80]}")
+
+# 6b) PICK de CA1 abierto con el despacho (OUT) del mismo pedido ya validado (agregado 15-dic-2026, Hugo).
+#     Casi siempre es la orden parcial que nace al validar un PICK corto; después el OUT se valida por el total con una
+#     línea desde CA1/Output. Deja negativo en CA1/Output, o una reserva que bloquea stock vendible; si hoy no reserva,
+#     tomará el próximo stock que llegue. Advertencia con la lista; se corrige validando el PICK (si el producto salió
+#     del casillero) o cancelándolo (si no salió). En el log solo van códigos de PICK/OUT y SKU, sin nombres.
+PICK_CA1, OUT_CA1 = 3, 2
+try:
+    _pk = rpc("stock.picking", "search_read",
+              [[("picking_type_id", "=", PICK_CA1), ("state", "in", ["waiting", "confirmed", "assigned"]), ("group_id", "!=", False)]],
+              {"fields": ["name", "group_id", "move_ids"]})
+    _og = {}
+    for i in range(0, len(_pk), 300):
+        for o in rpc("stock.picking", "search_read",
+                     [[("picking_type_id", "=", OUT_CA1), ("state", "=", "done"),
+                       ("group_id", "in", sorted({p["group_id"][0] for p in _pk[i:i+300]}))]],
+                     {"fields": ["name", "group_id", "date_done"]}):
+            if o["group_id"][0] not in _og or o["date_done"] > _og[o["group_id"][0]]["date_done"]:
+                _og[o["group_id"][0]] = o
+    _hu = [(p, _og[p["group_id"][0]]) for p in _pk if p["group_id"][0] in _og]
+    if _hu:
+        _mv = {m["id"]: m for m in rpc("stock.move", "read", [[i for p, _ in _hu for i in p["move_ids"]]],
+                                       {"fields": ["product_id", "quantity", "state"]})}
+        _det, _n_res, _u_res = [], 0, 0.0
+        for p, o in sorted(_hu, key=lambda x: x[1]["date_done"], reverse=True):
+            ms = [_mv[i] for i in p["move_ids"] if _mv[i]["state"] not in ("done", "cancel")]
+            res = sum(m["quantity"] for m in ms)
+            if res > 0:
+                _n_res += 1
+                _u_res += res
+            skus = ",".join(sorted({(m["product_id"][1].split("]")[0].lstrip("[") if m["product_id"] else "?") for m in ms}))
+            _det.append(f"{p['name']} ({skus}; OUT {o['name']} {hora_chile(datetime.datetime.fromisoformat(o['date_done'])):%d-%m}"
+                        + (f"; reserva {res:g} u" if res > 0 else "") + ")")
+        advertencias.append(
+            f"PICK abiertos en CA1 con el despacho del pedido ya validado: {len(_hu)} ({_n_res} tienen {_u_res:g} u reservadas "
+            f"que nadie va a recoger; los demás tomarán el próximo stock que llegue). Validar el PICK si el producto salió "
+            f"del casillero o cancelarlo si no salió. Más recientes: " + "; ".join(_det[:10]) + (" …" if len(_det) > 10 else ""))
+except Exception as e:
+    advertencias.append(f"Chequeo de PICK abiertos con despacho hecho falló: {str(e)[:80]}")
 
 # 7) YUJU — el stock que ven los marketplaces sale de Odoo por webhook (módulo madkting).
 #    Se vigila la config, los endpoints, el flujo real de las últimas 24 h y cambios del módulo.
