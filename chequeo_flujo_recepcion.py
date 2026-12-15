@@ -8,7 +8,8 @@ Reglas (umbral en horas corridas; SLA del manual: recepción + posicionamiento e
   C1 CRÍTICA  Quiebre artificial: CA1/Stock libre <= 0, unidades en CA1/Input y venta 30 d > 0.
   C2 CRÍTICA  Varado nuevo: saldo en CA1/Input de una recepción validada hace más de SLA_H (48 h) y menos de 7 días.
   C3 CRÍTICA  Guardado revertido en las últimas 24 h (STOR con return_id: CA1/Stock -> CA1/Input).
-  C4 CRÍTICA  Posible recepción duplicada: mismo SKU recibido por dos OC de la misma PI (token NNNNPI en Ref. proveedor).
+  C4 CRÍTICA  Posible recepción duplicada: mismo SKU con recibido NETO > 0 (qty_received, descuenta devoluciones) en dos
+              o más OC de la misma PI (token NNNNPI en Ref. proveedor).
   A1 ADVERT.  Acumulado varado en CA1/Input (uds, $ a costo, SKU, el más antiguo) con tendencia.
   A2 ADVERT.  Guardados (STOR) abiertos de más de 7 días y recepciones (IN) en borrador sin origen de más de 7 días.
 Responsable sugerido de C1-C3: jefe de bodega (Gerardo); C4: COMEX (Vicente) + bodega.
@@ -82,24 +83,34 @@ def chequear(X, ahora=None, personas=None):
         if personas is not None: personas.add(p['write_uid'][1])
         crit.append(f"GUARDADO REVERTIDO {p['name']} ({p['origin']}) por {p['write_uid'][1]}: stock devuelto a CA1/Input.")
 
-    # C4 recepciones duplicadas por PI (últimos 60 días)
+    # C4 recepciones duplicadas por PI: líneas de compra con una recepción (IN) hecha en los últimos 60 días, agrupadas
+    # por token NNNNPI de la Ref. proveedor y producto. Alerta solo si dos o más OC de la misma PI tienen RECIBIDO NETO
+    # > 0 del mismo SKU. Neto = qty_received de la línea de compra: Odoo ya descuenta las devoluciones al proveedor.
+    # Corrección 15-dic-2026: antes sumaba los IN hechos sin restar las devoluciones y la PI 0927 (P00746, devuelta
+    # entera el 3-dic con CA1/OUT/313072 y 313078) siguió en rojo todos los días.
     d60 = (ahora - dt.timedelta(days=60)).strftime('%Y-%m-%d %H:%M:%S')
     rec = X('stock.move', 'search_read', [('picking_type_id', '=', IN_TYPE), ('state', '=', 'done'), ('date', '>=', d60),
                                           ('purchase_line_id', '!=', False)],
-            fields=['product_id', 'quantity', 'purchase_line_id', 'reference'])
+            fields=['purchase_line_id'])
     pol_ids = sorted({m['purchase_line_id'][0] for m in rec})
-    pol = {l['id']: l for l in X('purchase.order.line', 'read', pol_ids, fields=['order_id'])} if pol_ids else {}
-    po_ids = sorted({l['order_id'][0] for l in pol.values()})
+    pol = X('purchase.order.line', 'read', pol_ids, fields=['order_id', 'product_id', 'qty_received']) if pol_ids else []
+    po_ids = sorted({l['order_id'][0] for l in pol})
     po = {o['id']: o for o in X('purchase.order', 'read', po_ids, fields=['name', 'partner_ref'])} if po_ids else {}
     grupos = collections.defaultdict(lambda: collections.defaultdict(float))
-    for m in rec:
-        o = po[pol[m['purchase_line_id'][0]]['order_id'][0]]
+    nombre = {}
+    for l in pol:
+        if not l['product_id'] or (l['qty_received'] or 0) <= 0:
+            continue                              # devuelta entera o sin recibir: no cuenta como recepción
+        o = po[l['order_id'][0]]
         tok = re.search(r'(\d{4})\s*PI', o['partner_ref'] or '')
         if tok:
-            grupos[(tok.group(1), m['product_id'][1][:45])][o['name']] += m['quantity']
-    for (tok, prod), d in grupos.items():
+            k = (tok.group(1), l['product_id'][0])
+            grupos[k][o['name']] += l['qty_received']
+            nombre[k] = l['product_id'][1][:45]
+    for k, d in grupos.items():
         if len(d) > 1:
-            crit.append(f"POSIBLE RECEPCIÓN DUPLICADA PI {tok} · {prod}: " + ', '.join(f"{k} {v:,.0f} u" for k, v in d.items())
+            crit.append(f"POSIBLE RECEPCIÓN DUPLICADA PI {k[0]} · {nombre[k]}: recibido neto "
+                        + ', '.join(f"{oc} {v:,.0f} u" for oc, v in sorted(d.items()))
                         + ". Confirmar contra PL antes de guardar o vender.")
 
     # A1 acumulado y A2 higiene
