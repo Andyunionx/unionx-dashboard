@@ -1,24 +1,24 @@
 {
-  "generado_en": "2026-12-14T23:46:22.266661",
+  "generado_en": "2026-12-15T17:25:16.406396",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 16253,
-  "total_monto_pendiente_clp": 910517639.0,
+  "total_documentos_pendientes": 16529,
+  "total_monto_pendiente_clp": 927677751.0,
   "monto_por_aging": {
-    "+90 días": 92919561.0,
-    "1-30 días": 527825220.0,
-    "31-60 días": 130291683.0,
-    "61-90 días": 63514488.0,
-    "Vigente": 95966687.0
+    "+90 días": 92422204.0,
+    "1-30 días": 532468870.0,
+    "31-60 días": 132494184.0,
+    "61-90 días": 64345584.0,
+    "Vigente": 105946909.0
   },
   "monto_por_tipo": {
-    "BOLETA": 691674871.0,
+    "BOLETA": 708834983.0,
     "FACTURA": 218842768.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 153206325.0
+      "monto": 156140305.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -30,7 +30,7 @@
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 89047831.0
+      "monto": 90537179.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -42,11 +42,11 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 41041375.0
+      "monto": 41496865.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 27566933.0
+      "monto": 28219563.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -54,11 +54,11 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 19786107.0
+      "monto": 20110136.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 17951011.0
+      "monto": 18176957.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -70,11 +70,11 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 13339128.0
+      "monto": 13677471.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 12477774.0
+      "monto": 12854532.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -85,18 +85,18 @@
       "monto": 8314198.0
     },
     {
+      "partner": "Showtime SpA",
+      "monto": 8093626.0
+    },
+    {
       "partner": "INVERSIONES BAUM LTDA.",
       "monto": 7205264.0
     },
     {
       "partner": "abc S.A.",
-      "monto": 6605135.0
-    },
-    {
-      "partner": "WALMART CHILE COM. LTDA",
-      "monto": 5725774.0
+      "monto": 6645119.0
     }
   ],
-  "notas_credito_count": 1018,
+  "notas_credito_count": 1020,
   "pedidos_venta_count": 10000
 }
