@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-15T09:06:40.798401",
+  "generado_en": "2026-12-15T10:34:17.041316",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1377,
   "capacidad_bodega_m3": 2478.6,
@@ -18,12 +18,12 @@
   },
   "pico_proyectado": {
     "fecha": "2026-12-15",
-    "posiciones_ocupadas": 582.3,
-    "pct_ocupacion": 42.3
+    "posiciones_ocupadas": 593.0,
+    "pct_ocupacion": 43.1
   },
   "minimo_proyectado": {
-    "fecha": "2027-02-11",
-    "posiciones_ocupadas": 436.8,
+    "fecha": "2027-02-12",
+    "posiciones_ocupadas": 436.0,
     "pct_ocupacion": 31.7
   },
   "primer_critico": null,
@@ -72,73 +72,78 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 156.2,
+  "pallets_total_salientes_horizonte": 157.0,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 187.5,
+  "m3_total_saliente_horizonte": 188.4,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 786,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00588,
-    "demanda_total_unidades_horizonte": 69064.0,
-    "demanda_cumplida_unidades": 17201.0,
-    "demanda_no_cubierta_unidades_total": 51863.0,
-    "pct_demanda_cumplida": 24.9,
+    "demanda_total_unidades_horizonte": 66677.0,
+    "demanda_cumplida_unidades": 17308.0,
+    "demanda_no_cubierta_unidades_total": 49369.0,
+    "pct_demanda_cumplida": 26.0,
     "sku_sin_match_stock_count": 46,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 22701.0,
+        "unid_no_cubiertas": 21567.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 15118.0,
+        "unid_no_cubiertas": 14064.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHBOHYCO-BK",
-        "unid_no_cubiertas": 5097.0,
+        "unid_no_cubiertas": 5088.0,
         "sin_match_stock": true
       },
       {
         "sku": "Tulogo",
-        "unid_no_cubiertas": 2675.0,
+        "unid_no_cubiertas": 2519.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 894.0,
+        "unid_no_cubiertas": 863.0,
         "sin_match_stock": true
       },
       {
         "sku": "67898087132855",
-        "unid_no_cubiertas": 884.0,
+        "unid_no_cubiertas": 840.0,
         "sin_match_stock": true
       },
       {
         "sku": "67933857637909",
-        "unid_no_cubiertas": 519.0,
+        "unid_no_cubiertas": 516.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 415.0,
+        "unid_no_cubiertas": 429.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 386.0,
+        "unid_no_cubiertas": 372.0,
         "sin_match_stock": true
       },
       {
         "sku": "1661872956577",
-        "unid_no_cubiertas": 240.0,
+        "unid_no_cubiertas": 232.0,
         "sin_match_stock": true
       },
       {
         "sku": "SIMCUVER-CR",
-        "unid_no_cubiertas": 228.0,
+        "unid_no_cubiertas": 219.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "1659991971809",
+        "unid_no_cubiertas": 188.0,
         "sin_match_stock": true
       },
       {
@@ -147,43 +152,38 @@
         "sin_match_stock": true
       },
       {
-        "sku": "DYNTALSPER",
-        "unid_no_cubiertas": 181.0,
-        "sin_match_stock": true
-      },
-      {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 178.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "1659991971809",
-        "unid_no_cubiertas": 166.0,
+        "unid_no_cubiertas": 180.0,
         "sin_match_stock": true
       },
       {
         "sku": "68540048936286",
-        "unid_no_cubiertas": 157.0,
+        "unid_no_cubiertas": 174.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "DYNTALSPER",
+        "unid_no_cubiertas": 169.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHSWVIBCR",
-        "unid_no_cubiertas": 155.0,
+        "unid_no_cubiertas": 150.0,
         "sin_match_stock": true
       },
       {
         "sku": "1660857800718",
-        "unid_no_cubiertas": 144.0,
+        "unid_no_cubiertas": 148.0,
         "sin_match_stock": true
       },
       {
         "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 124.0,
+        "unid_no_cubiertas": 118.0,
         "sin_match_stock": true
       },
       {
-        "sku": "SIMCUPGL-30",
-        "unid_no_cubiertas": 116.0,
+        "sku": "1650302269777",
+        "unid_no_cubiertas": 111.0,
         "sin_match_stock": true
       }
     ],
