@@ -8,8 +8,14 @@ Reglas: ver nc_reglas.py (Max, correo 17-sep-2026; complemento Andrés 05-oct). 
   - Se emiten a mano (el agente no los toca): Fidelización, Distribución y UnionX B2B
     (las 3 webs entran al automático desde el 19-oct; las devoluciones de Kitchen Center
     desde el 25-nov, Andrés). Fuera también los tickets con "PV" + OC en el título.
-  - Kitchen Center: el ticket trae la OC («927599») y Odoo nombra el pedido con sufijo
-    («927599-1», «927599-2»…): si la OC no calza directo, se busca por ese prefijo.
+  - Kitchen Center: el ticket trae la OC con o sin sufijo («927599», «915739-1») y Odoo nombra
+    el pedido de varias formas según la época («927599-1», «KITCHEN CENTER 915739-1»,
+    «KITCHEN CENTER 699346», o la OC solo en la referencia del cliente): si la OC no calza
+    directo, se busca por el número base con o sin prefijo y sufijo (14-dic).
+  - Producto del ticket que no es la ficha de la boleta (Max, 24-nov): se compara por SKU
+    (default_code) y, si la boleta trae un pack, como componente del pack. Se juntan los
+    tickets de la OC: si volvieron todos los componentes, la NC es por la línea del pack; si
+    volvió una parte, queda en revisión con lo que falta.
   - OC del canal en propiedad "Nº Orden de compra" (normalizar prefijo PV/espacios).
     Se busca como referencia del canal, nombre del pedido o pack de Yuju (las OC de
     Mercado Libre «2000013…» son el pack, no la orden: 19-oct).
@@ -62,7 +68,7 @@ Modos:
   --excel RUTA       con --dry-run: deja el resultado ticket a ticket en un Excel (para validar)
 Seguridad: máx MAX_NC_POR_CORRIDA NC por corrida (el resto queda para la siguiente hora).
 """
-import sys, os, json, re, datetime, collections
+import sys, os, json, re, math, datetime, collections
 from pathlib import Path
 import requests
 
@@ -240,7 +246,7 @@ for i in range(0, len(ocs), B):
     for o in ex("sale.order", "search_read",
                 ["|", "|", ("channel_order_reference", "in", variantes), ("name", "in", ch),
                  ("yuju_pack_id", "in", ch)],
-                fields=["id", "name", "state", "channel_order_reference", "yuju_pack_id", "invoice_ids"], limit=5000):
+                fields=["id", "name", "state", "channel_order_reference", "yuju_pack_id", "invoice_ids", "date_order"], limit=5000):
         key = norm_oc(o.get("channel_order_reference") or "") or o["name"]
         pack = norm_oc(o.get("yuju_pack_id") or "")
         if key in ocs_set:
@@ -249,20 +255,39 @@ for i in range(0, len(ocs), B):
             ord_por_oc[o["name"]].append(o)
         elif pack in ocs_set:
             ord_por_oc[pack].append(o)
-# Kitchen Center (Andrés, 25-nov): Odoo nombra el pedido con la OC + sufijo («927599-1»,
-# «927599-2»…, uno por despacho). Las OC de KC que no calzaron arriba se buscan por prefijo.
+# Kitchen Center (Andrés, 25-nov; ampliado 14-dic): Odoo nombra el pedido con la OC, con o sin el
+# sufijo del despacho («-1», «-2»…) y, según la época, con el prefijo «KITCHEN CENTER »: «927599-1»
+# (ago-dic 2026), «KITCHEN CENTER 915739-1» (ago 2026), «KITCHEN CENTER 699346» (ene-ago 2026); a veces
+# la OC está solo en la referencia del cliente (pedidos «S…» de ventas@). El ticket trae la OC con o sin
+# sufijo. Las OC de KC que no calzaron arriba se buscan por el número base en el nombre y en la
+# referencia del cliente; si el ticket trae sufijo y existe ese pedido, se usa solo ese.
+RE_KC_OC = re.compile(r"(\d{5,8})(?:-(\d{1,2}))?")
+RE_KC_PED = re.compile(r"(?:K\w*CHEN\s*CENTER\s*)?(\d{5,8})(?:-(\d{1,2}))?", re.I)
 kc_ocs = sorted({c["oc"] for c in cand if c["canal"] == R.CANAL_KITCHEN and c["oc"]
-                 and c["oc"] not in ord_por_oc and re.fullmatch(r"\d{5,8}", c["oc"])})
-for i in range(0, len(kc_ocs), 50):
-    ch = kc_ocs[i:i+50]
-    dom = ["|"] * (len(ch) - 1) + [("name", "=like", f"{o}-%") for o in ch]
+                 and c["oc"] not in ord_por_oc and RE_KC_OC.fullmatch(c["oc"])})
+kc_base = collections.defaultdict(list)   # número base -> OC de los tickets («915739», «915739-1»)
+for o in kc_ocs:
+    kc_base[RE_KC_OC.fullmatch(o).group(1)].append(o)
+bases = sorted(kc_base)
+for i in range(0, len(bases), 40):
+    ch = bases[i:i+40]
+    dom = ["|"] * (2 * len(ch) - 1) + [t for b in ch for t in (("name", "ilike", b), ("client_order_ref", "ilike", b))]
+    encontrados = collections.defaultdict(list)   # base -> [(sufijo, pedido)]
     for o in ex("sale.order", "search_read", dom,
-                fields=["id", "name", "state", "channel_order_reference", "yuju_pack_id", "invoice_ids"], limit=5000):
-        base_oc, _, suf = o["name"].rpartition("-")
-        if base_oc in ocs_set and suf.isdigit():
-            ord_por_oc[base_oc].append(o)
+                fields=["id", "name", "state", "channel_order_reference", "yuju_pack_id", "invoice_ids", "date_order",
+                        "client_order_ref"], limit=5000):
+        for campo in (o["name"], o.get("client_order_ref") or ""):
+            m = RE_KC_PED.fullmatch(str(campo).strip())
+            if m and m.group(1) in kc_base:
+                encontrados[m.group(1)].append((m.group(2), o))
+                break
+    for b, lst in encontrados.items():
+        for oc in kc_base[b]:
+            suf = RE_KC_OC.fullmatch(oc).group(2)
+            exactos = [o for s, o in lst if suf and s == suf]
+            ord_por_oc[oc] += [o for o in (exactos or [o for _, o in lst]) if o["id"] not in {x["id"] for x in ord_por_oc[oc]}]
 if kc_ocs:
-    print(f"Kitchen Center: {len(kc_ocs)} OC buscadas con sufijo, {sum(1 for o in kc_ocs if o in ord_por_oc)} encontradas")
+    print(f"Kitchen Center: {len(kc_ocs)} OC buscadas por número base, {sum(1 for o in kc_ocs if o in ord_por_oc)} encontradas")
 # Pedidos despachados desde una bodega Full (BF*): no llevan NC. Casi nunca tienen
 # boleta (13.384 de 13.386 entre ago y oct-2026), pero los que sí la tienen no deben
 # salir por el agente.
@@ -293,7 +318,7 @@ lin_por_bol = collections.defaultdict(list)
 for i in range(0, len(bol_ids), 400):
     for l in ex("account.move.line", "search_read",
                 [("move_id", "in", bol_ids[i:i+400]), ("display_type", "=", "product")],
-                fields=["id", "move_id", "product_id", "quantity", "price_unit"], limit=8000):
+                fields=["id", "move_id", "product_id", "quantity", "price_unit", "sale_line_ids"], limit=8000):
         lin_por_bol[l["move_id"][0]].append(l)
 # NC standalone (sin reversed_entry) detectadas por referencia SII al folio
 folios = sorted({str(b.get("l10n_latam_document_number") or "") for b in bol_por_id.values() if b.get("l10n_latam_document_number")})
@@ -313,8 +338,216 @@ for i in range(0, len(bol_ids), 800):
 LIM_PLAZO = R.limite_plazo(HOY)
 print(f"pedidos: {sum(len(v) for v in ord_por_oc.values())} | boletas: {len(bol_por_id)} | con NC previa: {len(nc_por_bol)}")
 
+# ---- Producto del ticket distinto de la ficha de la boleta (Max, 24-nov, respuesta al pulso 48) ----
+# 1) Se compara por SKU (default_code) y no por ficha: hay SKU con dos fichas (LTW25-MKF07L-GR).
+# 2) Si no calza, se mira si alguna línea de la boleta es un pack (kit) y el producto del ticket es uno
+#    de sus componentes (por ficha o por SKU). La lista de componentes es la que usó el despacho de esa
+#    venta; si no hay despacho con lista, la vigente en Odoo (el Pack83 tiene tres: se prueban en el
+#    orden en que Odoo las usa).
+# 3)-5) Se juntan los tickets de la OC y se comparan con los componentes y sus cantidades: si volvieron
+#    todos, la NC es por la línea del pack (las unidades de pack completas); si volvió una parte, no se
+#    emite y queda en revisión con lo que falta.
+# Solo se consulta para los documentos donde algún producto de los tickets no está tal cual.
+def _sku(s):
+    return str(s or "").strip().upper()
+
+
+prod_info = {}                               # product_id -> {"sku", "kit", "tmpl", "nombre"}
+comp_desp = collections.defaultdict(list)    # sale_line_id del pack -> [{componente: unidades por pack}] del despacho
+comp_vig = collections.defaultdict(list)     # product_id del pack -> [{componente: unidades por pack}] vigentes, en orden de Odoo
+_tk_oc = collections.defaultdict(set)
+for _oc, _cs in list(por_oc.items()) + list(man_por_oc.items()) + list(cam_por_oc.items()):
+    _tk_oc[_oc] |= {pid_de(c["prod"]) for c in _cs if c["prod"]}
+_bol_rev, _oc_rev = set(), set()
+for _oc, _tp in _tk_oc.items():
+    for o in ord_por_oc.get(_oc, []):
+        for i in o["invoice_ids"]:
+            if i in bol_por_id and _tp - {l["product_id"][0] for l in lin_por_bol.get(i, []) if l["product_id"]}:
+                _bol_rev.add(i)
+                _oc_rev.add(_oc)
+
+
+def _leer_prod(ids):
+    ids = sorted(set(ids) - set(prod_info))
+    for i in range(0, len(ids), 800):
+        for p in ex("product.product", "read", ids[i:i+800], fields=["default_code", "is_kits", "product_tmpl_id", "display_name"]):
+            prod_info[p["id"]] = {"sku": _sku(p["default_code"]), "kit": p["is_kits"], "tmpl": p["product_tmpl_id"][0],
+                                  "nombre": p["display_name"]}
+
+
+def _composicion(lineas_bom):
+    comp = collections.Counter()
+    for l in lineas_bom:
+        comp[l["product_id"][0]] += l["product_qty"]
+    return dict(comp)
+
+
+_leer_prod({p for oc in _oc_rev for p in _tk_oc[oc]} | {l["product_id"][0] for i in _bol_rev for l in lin_por_bol.get(i, []) if l["product_id"]})
+_kits = sorted({l["product_id"][0] for i in _bol_rev for l in lin_por_bol.get(i, []) if l["product_id"] and prod_info[l["product_id"][0]]["kit"]})
+if _kits:
+    _tmpls = sorted({prod_info[p]["tmpl"] for p in _kits})
+    _boms = ex("mrp.bom", "search_read", [("type", "=", "phantom"), "|", ("product_id", "in", _kits),
+                                          "&", ("product_id", "=", False), ("product_tmpl_id", "in", _tmpls)],
+               fields=["id", "product_id", "product_tmpl_id", "sequence", "bom_line_ids"], limit=10000)
+    # Orden en que Odoo elige la lista (mrp.bom._bom_find): secuencia, primero las de la variante, id.
+    _boms.sort(key=lambda b: (b["sequence"], 0 if b["product_id"] else 1, b["id"]))
+    _bl_ids = sorted({i for b in _boms for i in b["bom_line_ids"]})
+    _bl = {}
+    for i in range(0, len(_bl_ids), 800):
+        _bl.update({l["id"]: l for l in ex("mrp.bom.line", "read", _bl_ids[i:i+800], fields=["product_id", "product_qty", "bom_id"])})
+    for p in _kits:
+        for b in _boms:
+            if (b["product_id"] and b["product_id"][0] == p) or (not b["product_id"] and b["product_tmpl_id"][0] == prod_info[p]["tmpl"]):
+                comp = _composicion([_bl[i] for i in b["bom_line_ids"] if i in _bl])
+                if comp and comp not in comp_vig[p]:
+                    comp_vig[p].append(comp)
+    # Lista que usó el despacho de cada venta (puede estar archivada: Yuju archiva y recrea las listas).
+    _sl = sorted({s for i in _bol_rev for l in lin_por_bol.get(i, []) if l["product_id"] and l["product_id"][0] in _kits
+                  for s in (l.get("sale_line_ids") or [])})
+    _mv = []
+    for i in range(0, len(_sl), 400):
+        _mv += ex("stock.move", "search_read", [("sale_line_id", "in", _sl[i:i+400]), ("state", "=", "done"),
+                                                ("bom_line_id", "!=", False)], fields=["sale_line_id", "bom_line_id"], limit=20000)
+    _bom_de_bl = {l["id"]: l["bom_id"][0] for l in ex("mrp.bom.line", "read", sorted({m["bom_line_id"][0] for m in _mv}), fields=["bom_id"])} if _mv else {}
+    _bom_ids = sorted(set(_bom_de_bl.values()))
+    _lin_bom = collections.defaultdict(list)
+    if _bom_ids:
+        for l in ex("mrp.bom.line", "search_read", [("bom_id", "in", _bom_ids)], fields=["product_id", "product_qty", "bom_id"], limit=20000):
+            _lin_bom[l["bom_id"][0]].append(l)
+    for m in _mv:
+        comp = _composicion(_lin_bom.get(_bom_de_bl.get(m["bom_line_id"][0]), []))
+        if comp and comp not in comp_desp[m["sale_line_id"][0]]:
+            comp_desp[m["sale_line_id"][0]].append(comp)
+    _leer_prod({k for v in list(comp_vig.values()) + list(comp_desp.values()) for comp in v for k in comp})
+print(f"productos distintos de la boleta: {len(_oc_rev)} OC, {len(_bol_rev)} documentos, {len(_kits)} packs consultados")
+
+
+def _match(p, comp):
+    """Componente de `comp` que corresponde al producto p del ticket: la misma ficha o el mismo SKU."""
+    if p in comp:
+        return p
+    s = prod_info.get(p, {}).get("sku")
+    if s:
+        for k in comp:
+            if prod_info.get(k, {}).get("sku") == s:
+                return k
+    return None
+
+
+def _composiciones(l):
+    """Listas de componentes candidatas de una línea de pack: primero la del despacho, después las vigentes."""
+    out = []
+    for s in l.get("sale_line_ids") or []:
+        for comp in comp_desp.get(s, []):
+            if comp not in out:
+                out.append(comp)
+    for comp in comp_vig.get(l["product_id"][0], []):
+        if comp not in out:
+            out.append(comp)
+    return out
+
+
+def _cod(p):
+    i = prod_info.get(p, {})
+    return i.get("sku") or str(i.get("nombre") or p)[:40]
+
+
+def trae(bid, prods):
+    """¿El documento trae alguno de los productos de los tickets? Misma ficha, mismo SKU o componente de un pack."""
+    ls = [l for l in lin_por_bol.get(bid, []) if l["product_id"]]
+    lp = {l["product_id"][0] for l in ls}
+    if prods & lp:
+        return True
+    skus = {prod_info.get(p, {}).get("sku") for p in lp} - {None, ""}
+    if any(prod_info.get(p, {}).get("sku") in skus for p in prods):
+        return True
+    return any(_match(p, comp) for l in ls if prod_info.get(l["product_id"][0], {}).get("kit")
+               for comp in _composiciones(l) for p in prods)
+
+
+def mapear(bol, cs):
+    """Líneas del documento que acredita la NC → ({product_id de la línea: unidades}, None) o (None, problema).
+    Primero la misma ficha; si no, el mismo SKU; lo que quede se busca como componente de un pack del
+    documento y se acredita solo el pack completo (Max, 24-nov)."""
+    ls = [l for l in lin_por_bol.get(bol["id"], []) if l["product_id"]]
+    cant_bol = collections.Counter()
+    for l in ls:
+        cant_bol[l["product_id"][0]] += l["quantity"]
+    sku_lin = {}
+    for p in cant_bol:
+        if prod_info.get(p, {}).get("sku"):
+            sku_lin.setdefault(prod_info[p]["sku"], p)
+    lineas, sueltos, primero = {}, collections.Counter(), None
+    for c in cs:
+        pid = pid_de(c["prod"])
+        dest = pid if pid in cant_bol else sku_lin.get(prod_info.get(pid, {}).get("sku") or "\0")
+        if dest is None:
+            sueltos[pid] += c["qty"]
+            primero = primero or c
+            continue
+        if lineas.get(dest, 0) + c["qty"] > cant_bol[dest]:
+            return None, f"cantidad ticket ({lineas.get(dest, 0) + c['qty']}) > facturada ({cant_bol[dest]:g})"
+        lineas[dest] = lineas.get(dest, 0) + c["qty"]
+    if not sueltos:
+        return lineas, None
+    no_esta = (f"producto {primero['prod'][1] if isinstance(primero['prod'], (list, tuple)) else pid_de(primero['prod'])} "
+               f"no está en boleta {bol['name']}")
+    opciones = []   # (product_id del pack, lista de componentes, unidades devueltas por componente)
+    for l in ls:
+        if not prod_info.get(l["product_id"][0], {}).get("kit"):
+            continue
+        for comp in _composiciones(l):
+            got = collections.Counter()
+            for p, q in sueltos.items():
+                k = _match(p, comp)
+                if k is None:
+                    break
+                got[k] += q
+            else:
+                opciones.append((l["product_id"][0], comp, got))
+                break
+    packs = {p for p, _, _ in opciones}
+    if not packs:
+        # Si un pack de la boleta calza con parte de los productos, se dice cuál no es componente: suele ser
+        # otra ficha del mismo artículo cargada en el ticket (telón 1659991999728 en vez de LVTELBK-60).
+        for l in ls:
+            if not prod_info.get(l["product_id"][0], {}).get("kit"):
+                continue
+            for comp in _composiciones(l):
+                si = {p: _match(p, comp) for p in sueltos if _match(p, comp) is not None}
+                if si:
+                    no = [p for p in sueltos if p not in si]
+                    resto = [k for k in comp if k not in si.values()]
+                    return None, (", ".join(_cod(p) for p in no) + f" del ticket no es componente del pack {_cod(l['product_id'][0])} "
+                                  f"de la boleta {bol['name']}" + (f" (lleva {', '.join(_cod(k) for k in resto)})" if resto else "")
+                                  + ": corregir el producto del ticket")
+        return None, no_esta
+    if len(packs) > 1:
+        return None, (f"los productos del ticket son componentes de más de un pack de la boleta {bol['name']} ("
+                      + ", ".join(_cod(p) for p in sorted(packs)) + "): revisar cuál volvió")
+    kp, comp, got = opciones[0]
+    n = max(math.ceil(got[k] / comp[k] - 1e-6) for k in got)
+    volvio = ", ".join(f"{_cod(k)} ×{q:g}" for k, q in got.items())
+    # Más componentes que los que trae el pack de la boleta (p. ej. tickets duplicados): no se emite.
+    disp = cant_bol[kp] - lineas.get(kp, 0)
+    if n > disp + 1e-6:
+        return None, (f"cantidad ticket > facturada: volvió {volvio} y la boleta {bol['name']} trae {disp:g} pack {_cod(kp)} ("
+                      + ", ".join(f"{_cod(k)} ×{q * disp:g}" for k, q in comp.items()) + "): revisar tickets duplicados")
+    faltan = {k: n * comp[k] - got.get(k, 0) for k in comp if n * comp[k] - got.get(k, 0) > 1e-6}
+    if faltan:
+        return None, (f"pack {_cod(kp)} de la boleta {bol['name']}: volvió {volvio}; faltan "
+                      + ", ".join(f"{_cod(k)} ×{q:g}" for k, q in faltan.items())
+                      + f" para la NC por {n:g} pack completo" + ("s" if n > 1 else ""))
+    lineas[kp] = lineas.get(kp, 0) + n
+    return lineas, None
+
+
 def monto_oc(bol, cs):
     """Monto estimado de la NC de una OC: precio de la boleta × unidades del ticket."""
+    lineas, _ = mapear(bol, cs)
+    if lineas:
+        precio = {l["product_id"][0]: l["price_unit"] for l in lin_por_bol.get(bol["id"], []) if l["product_id"]}
+        return sum(precio[p] * q for p, q in lineas.items())
     por_prod = {l["product_id"][0]: l for l in lin_por_bol.get(bol["id"], []) if l["product_id"]}
     m = 0
     for c in cs:
@@ -357,7 +590,7 @@ def elegir_documento(oc, ords, cs):
     con_prod, abiertas_vig = [], []   # (pedido, doc, nc) con el producto / (pedido, doc) vigentes sin NC
     for o, b in docs:
         nc = nc_de(b["id"], b)
-        if prods & {l["product_id"][0] for l in lin_por_bol.get(b["id"], []) if l["product_id"]}:
+        if trae(b["id"], prods):   # misma ficha, mismo SKU o componente de un pack (Max, 24-nov)
             con_prod.append((o, b, nc))
         # Con un solo pedido no se mira su estado: Yuju lo deja «cancel» aunque la factura siga vigente.
         if not nc and (not varios or o.get("state") != "cancel"):
@@ -478,16 +711,9 @@ for oc, cs in por_oc.items():
     for l in lin_por_bol.get(bol["id"], []):
         if l["product_id"]:
             cant_bol[l["product_id"][0]] += l["quantity"]
-    lineas, problema = {}, None
-    for c in cs:
-        pid = c["prod"][0] if isinstance(c["prod"], (list, tuple)) else c["prod"]
-        if pid not in por_prod:
-            problema = f"producto {c['prod'][1] if isinstance(c['prod'],(list,tuple)) else pid} no está en boleta {bol['name']}"
-            break
-        if lineas.get(pid, 0) + c["qty"] > cant_bol[pid]:
-            problema = f"cantidad ticket ({lineas.get(pid, 0) + c['qty']}) > facturada ({cant_bol[pid]:g})"
-            break
-        lineas[pid] = lineas.get(pid, 0) + c["qty"]
+    # Misma ficha; si no, mismo SKU o componente de un pack de la boleta (Max, 24-nov): `lineas` queda
+    # con los productos de la boleta (la otra ficha o el pack) para la NC y la devolución de inventario.
+    lineas, problema = mapear(bol, cs)
     if problema:
         marcas["revisar"] += [(i, problema) for i in tids]
         continue
@@ -502,7 +728,8 @@ for oc, cs in por_oc.items():
                      "trefs": [c["t"]["ticket_ref"] for c in cs], "lineas": lineas, "total": total_flag,
                      "fecha": fecha_nc, "oc": oc, "frecep": frecep, "rec": rec, "mixto": mixto,
                      "estados": ", ".join(sorted({str(c["estado"]) for c in cs if c["estado"]})),
-                     "monto_est": sum(por_prod[p]["price_unit"] * q for p, q in lineas.items())})
+                     "monto_est": sum(por_prod[p]["price_unit"] * q for p, q in lineas.items()),
+                     "tprods": {pid_de(c["prod"]) for c in cs}})
 
 
 def planificar_inventario(lst):
@@ -712,7 +939,8 @@ def salidas_sin_pedido_posteriores(items):
     return out
 
 
-reenv = salidas_sin_pedido_posteriores([(id(a), a["so_id"], a["pedido"], a["oc"], set(a["lineas"])) for a in acciones])
+# Con los productos de la boleta y los del ticket: en un pack, el reenvío sale por componentes.
+reenv = salidas_sin_pedido_posteriores([(id(a), a["so_id"], a["pedido"], a["oc"], set(a["lineas"]) | a["tprods"]) for a in acciones])
 if reenv:
     for a in acciones:
         if id(a) in reenv:
@@ -844,6 +1072,10 @@ if EXCEL and not LIVE:
 
     oc_de_tid = {c["t"]["id"]: c["oc"] for c in cand}
 
+    def lineas_txt(a):
+        nom = {l["product_id"][0]: l["product_id"][1] for l in lin_por_bol.get(a["bol"]["id"], []) if l["product_id"]}
+        return ", ".join(f"{str(nom.get(p, p))[:50]} ×{q:g}" for p, q in a["lineas"].items())
+
     def filas_nc(lst):
         return pd.DataFrame([{
             "boleta": a["bol"]["name"], "pedido": a["pedido"], "oc": a["oc"], "tickets": ", ".join("#" + str(r) for r in a["trefs"]),
@@ -851,17 +1083,21 @@ if EXCEL and not LIVE:
             "tipo": "total" if a["total"] else "parcial", "fecha NC": a["fecha"],
             "monto estimado": round(a["monto_est"]), "recepción PV": str(a["frecep"] or "")[:10],
             "estado producto": a["estados"], "inventario": a["inv_motivo"],
-            "costo unidades": round(a["costo_dev"])} for a in lst],
+            "costo unidades": round(a["costo_dev"]), "líneas NC": lineas_txt(a)} for a in lst],
             columns=["boleta", "pedido", "oc", "tickets", "canal", "tipo", "fecha NC", "monto estimado",
-                     "recepción PV", "estado producto", "inventario", "costo unidades"])
+                     "recepción PV", "estado producto", "inventario", "costo unidades", "líneas NC"])
 
     def fila_marca(est, tid, m):
         oc = oc_de_tid.get(tid, "")
         bol, monto, pedido = ctx_oc.get(oc, (None, 0, ""))
+        # «creado» y «fecha pedido» los usa el pulso para sacar de «OC por corregir» las compras con más
+        # de 6 meses (Andrés, 14-dic): la compra es anterior a la creación del ticket.
+        fped = max((str(o.get("date_order") or "")[:10] for o in ord_por_oc.get(oc, [])), default="")
         return {"estado": est, "ticket": nombre_t[tid]["ticket_ref"], "titulo": nombre_t[tid]["name"],
                 "canal": R.canal_canonico(R.texto(nombre_t[tid], "Canal")), "motivo": m, "oc": oc, "pedido": pedido,
                 "boleta": bol["name"] if bol else "", "fecha boleta": fecha_bol.get(bol["id"], "") if bol else "",
-                "monto estimado OC": round(monto)}
+                "monto estimado OC": round(monto), "creado": str(nombre_t[tid].get("create_date") or "")[:10],
+                "fecha pedido": fped}
 
     hojas = {}
     hojas["1 Emitiría el agente"] = filas_nc(acciones)

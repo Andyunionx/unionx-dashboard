@@ -15,7 +15,10 @@ QUIÉN TIENE QUE ACTUAR:
        EN COLA          -> nadie: sale sola en la próxima corrida horaria
        RETENIDAS        -> Max: cumplen las reglas pero no están en la lista autorizada
        MANUAL           -> Facturación: canales que se emiten a mano (nc_reglas.py)
-       OC POR CORREGIR  -> Max: la OC del ticket no calza con un pedido de Odoo
+       OC POR CORREGIR  -> Max: la OC del ticket no calza con un pedido de Odoo (sin las compras de
+                           más de 6 meses, que pasan a fuera de plazo: Andrés 14-dic)
+       TIENDA O SIN PEDIDO -> Facturación: devoluciones de tienda con número de guía y OC incompletas
+                           o inexistentes en Odoo; se cruzan con la liquidación del canal (14-dic)
        POR REVISAR      -> Max: producto/cantidad del ticket no calza con la boleta
        FUERA DE PLAZO   -> solo en el Excel, no en el correo (Andrés 20-10: 708 de las
                            915 OC tenían la boleta pagada)
@@ -153,6 +156,87 @@ def devoluciones_agente(hoy):
     if r.returncode != 0 or not xls.exists():
         raise RuntimeError(f"el agente en dry-run falló (exit {r.returncode}): {r.stderr[-600:]}")
     return pd.read_excel(xls, sheet_name=None)
+
+
+# Devolución de tienda: el ticket trae el número de guía de Paris o Falabella tienda, que no está en ningún
+# campo de Odoo («PARIS TIENDA-18630361491», «Falabella-Guia-171520084»).
+RE_TIENDA = r"(?i)tienda|gu[ií]a"
+
+
+def buscar_pedidos(d):
+    """Búsqueda amplia de los tickets «pedido no encontrado»: cada número de 6 o más dígitos de la OC y del
+    título (y la OC si es alfanumérica) se busca como PARTE del nombre, la referencia del canal, la del
+    cliente o el pack de Yuju. Se acepta un pedido si el número es el del pedido o le faltan a lo más 2
+    dígitos (OC incompleta); un número corto dentro de una referencia larga no cuenta (falso cruce).
+    → {índice de la fila: [(pedido, fecha AAAA-MM-DD)]}"""
+    nums = {}
+    for idx, r in d.iterrows():
+        oc, tit = str(r.get("oc") or ""), str(r.get("titulo") or "")
+        ns = set(re.findall(r"\d{6,}", oc + " " + tit))
+        if oc and not oc.isdigit() and len(oc) >= 5 and re.search(r"\d", oc):
+            ns.add(re.sub(r"[-_]?A$", "", oc.strip("#")))
+        nums[idx] = ns
+    todos = sorted({n for ns in nums.values() for n in ns})
+    hits = {}
+    campos = ["name", "channel_order_reference", "client_order_ref", "yuju_pack_id"]
+    for i in range(0, len(todos), 20):
+        ch = todos[i:i+20]
+        dom = ["|"] * (len(ch) * len(campos) - 1) + [(f, "ilike", n) for n in ch for f in campos]
+        for o in _jrpc("sale.order", "search_read", dom, fields=campos + ["date_order"], limit=5000):
+            for n in ch:
+                for f in campos:
+                    v = str(o.get(f) or "")
+                    ok = (n.lower() in v.lower() if not n.isdigit() else
+                          any(n in run and len(run) <= len(n) + 2 for run in re.findall(r"\d+", v)))
+                    if ok:
+                        hits.setdefault(n, {})[o["name"]] = str(o.get("date_order") or "")[:10]
+                        break
+    return {idx: sorted({(p, f) for n in ns for p, f in hits.get(n, {}).items()}) for idx, ns in nums.items()}
+
+
+def separar_oc_por_corregir(d, hoy):
+    """Andrés, 14-dic (Max revisó las 40 «OC por corregir» del pulso 50):
+    (a) Si la compra tiene más de PLAZO_NC_MESES meses ya no puede llevar NC: el ticket pasa a «fuera de
+        plazo». La compra es anterior a la creación del ticket, así que basta con que el ticket, o el pedido
+        que se encontró (el más reciente), sea anterior al límite.
+    (b) Las devoluciones de tienda que traen el número de guía y las OC incompletas o que no existen en
+        Odoo, ni buscando por parte del número, van a un grupo aparte: Facturación las cruza con la
+        liquidación del canal.
+    Sigue con Max lo demás: OC vacía, con más de un pedido, o encontrada buscando por parte del número
+    (el pedido probable queda en la columna «búsqueda en Odoo»).
+    → (por corregir, fuera de plazo, tienda o sin pedido)"""
+    d = d.copy()
+    d["búsqueda en Odoo"] = ""
+    if not len(d):
+        return d, d, d
+    lim = str((pd.Timestamp(hoy) - pd.DateOffset(months=PLAZO_NC_MESES)).date())
+    no_enc = d["motivo"].astype(str).str.contains("pedido no encontrado")
+    tienda = d["titulo"].astype(str).str.contains(RE_TIENDA, regex=True)
+    try:
+        hall = buscar_pedidos(d[no_enc & ~tienda])
+    except Exception as e:
+        print(f"[oc-por-corregir][WARN] búsqueda amplia falló ({type(e).__name__}: {e}); quedan con Max")
+        hall = None
+    grupo = {}
+    for idx, r in d.iterrows():
+        creado = str(r.get("creado") or "")[:10]
+        encontrados = (hall or {}).get(idx, [])
+        fechas = [f for f in [str(r.get("fecha pedido") or "")[:10]] if f and f != "nan"] or [f for _, f in encontrados if f]
+        if creado and creado != "nan" and creado < lim:
+            grupo[idx], nota = "plazo", f"compra con más de {PLAZO_NC_MESES} meses: ticket creado el {creado}"
+        elif fechas and max(fechas) < lim:
+            grupo[idx], nota = "plazo", f"compra con más de {PLAZO_NC_MESES} meses: pedido del {max(fechas)}"
+        elif tienda[idx]:
+            grupo[idx], nota = "tienda", "devolución de tienda con número de guía (la guía no está en Odoo)"
+        elif no_enc[idx] and hall is not None and not encontrados:
+            grupo[idx], nota = "tienda", "OC incompleta o inexistente en Odoo (buscada también por parte del número)"
+        else:
+            grupo[idx], nota = "max", ""
+        if encontrados:
+            nota = "; ".join(x for x in [nota, "posible pedido: " + ", ".join(f"{p} ({f})" for p, f in encontrados[:3])] if x)
+        d.loc[idx, "búsqueda en Odoo"] = nota
+    g = pd.Series(grupo)
+    return d[g == "max"], d[g == "plazo"], d[g == "tienda"]
 
 
 def oc_y_monto(d, col):
@@ -393,12 +477,16 @@ def main():
         return d.reindex(columns=list(dict.fromkeys(list(d.columns) + cols)))
     em = hoja("1 Emitiría el agente", ["oc", "pedido", "monto estimado"])
     ret = hoja("1b Retenidas", ["oc", "pedido", "monto estimado"])
-    rev = hoja("2 Agente - revisar", ["estado", "motivo", "oc", "pedido", "fecha boleta", "monto estimado OC"])
+    rev = hoja("2 Agente - revisar", ["estado", "titulo", "motivo", "oc", "pedido", "fecha boleta", "monto estimado OC",
+                                      "creado", "fecha pedido"])
     man = hoja("3 Manuales", ["grupo", "estado NC", "oc", "pedido", "fecha boleta", "monto estimado OC", "creado"])
     mot = rev["motivo"].astype(str)
     es_rev = rev["estado"] == "revisar"
     ff = rev[mot.str.contains("Fulfillment")]
     oc_mal = rev[es_rev & mot.str.contains("pedido no encontrado|pedido ambiguo|sin Nº de orden")]
+    # Andrés, 14-dic: las compras de más de 6 meses salen de la lista de Max (van a fuera de plazo) y las de
+    # tienda con guía u OC inexistente pasan a un grupo de Facturación.
+    oc_mal, oc_vieja, sin_ped = separar_oc_por_corregir(oc_mal, hoy)
     # Max, 9-nov: los tickets de canales manuales (Kitchen, Fidelización…) cuya OC no calza con un
     # pedido desaparecían del pulso (la hoja de manuales solo muestra los que tienen NC pendiente).
     # Van en una línea aparte, solo los del plazo de la NC (después ya no rebaja IVA).
@@ -407,6 +495,8 @@ def main():
     plazo = pd.concat([rev[mot.str.contains("fuera de plazo")],
                        man[man["estado NC"].astype(str).str.startswith("fuera de plazo")]], ignore_index=True)
     plazo = plazo[plazo["fecha boleta"].astype(str) >= DESDE_BOLETA]
+    # Las de «OC por corregir» con compra de más de 6 meses no tienen boleta: entran sin el filtro de fecha.
+    plazo = pd.concat([plazo, oc_vieja], ignore_index=True)
     dif = rev[es_rev & ~mot.str.contains("Fulfillment|fuera de plazo|pedido no encontrado|pedido ambiguo|sin Nº de orden")]
     manual = man[man["estado NC"].astype(str).str.startswith("PENDIENTE NC")]
     n_reenv_man = manual[manual["estado NC"].astype(str).str.contains("posible reenvío")]["oc"].nunique()
@@ -509,6 +599,7 @@ def main():
         dif.to_excel(w, sheet_name=f"3b Por revisar ({len(dif)})", index=False)
         man_mal.to_excel(w, sheet_name=f"3c Manuales sin pedido ({len(man_mal)})", index=False)
         sal_sp.to_excel(w, sheet_name=f"3d Salidas sin pedido ({len(sal_sp)})", index=False)
+        sin_ped.to_excel(w, sheet_name=f"3e Tienda o sin pedido ({len(sin_ped)})", index=False)
         plazo.to_excel(w, sheet_name=f"4 Fuera de plazo ({n_plazo})", index=False)
         ff.to_excel(w, sheet_name=f"5 Fulfillment excluidas ({n_ff})", index=False)
         nucleo.to_excel(w, sheet_name=f"6 Cancel emitibles ({len(nucleo)})", index=False)
@@ -542,6 +633,11 @@ def main():
                 f"Los {miles(len(C_dev))} pedidos cancelados que tienen ticket de devolución "
                 f"({fmt(C_dev['monto'].sum())}) se cuentan arriba, en devolución. ")
     txt_ret = f"retenidas {fmt(m_ret)} · " if len(ret) else ""
+    li_sin_ped = ("" if not len(sin_ped) else
+                  f"<li><b>TIENDA O SIN PEDIDO IDENTIFICABLE — {miles(len(sin_ped))} tickets</b>: devoluciones de tienda que traen el "
+                  f"número de guía (Paris y Falabella tienda: la guía no está en ningún campo de Odoo) y OC incompletas o que no "
+                  f"existen en Odoo, ni buscando por parte del número. <b>→ Facturación</b>: cruzarlas con la liquidación del "
+                  f"canal.</li>")
 
     sec0 = "" if not len(emitidas) else f"""
 <h3 style="color:{AZ};margin:16px 0 2px;">0. YA EMITIDAS por el agente — {miles(len(emitidas))} NC · {fmt(m_emit)}</h3>
@@ -565,7 +661,9 @@ estimados: precio de la boleta por las unidades del ticket. Desglose caso a caso
 {li_ret}
 <li><b>MANUAL — {miles(n_man)} OC · {fmt(m_man)}</b>{man_txt}: canales que se emiten a mano. <b>→ Facturación</b>: emitir.</li>
 <li><b>OC POR CORREGIR — {miles(len(oc_mal))} tickets</b>: la OC del ticket no calza con ningún pedido de Odoo, calza con más
-de uno o viene vacía. <b>→ Max</b>: corregir la OC en el ticket (número de pedido real).</li>
+de uno o viene vacía (si buscando por parte del número apareció un pedido probable, va en el Excel). Las compras de más de
+{PLAZO_NC_MESES} meses ya no están acá: no pueden llevar NC. <b>→ Max</b>: corregir la OC en el ticket (número de pedido real).</li>
+{li_sin_ped}
 <li><b>POR REVISAR — {miles(len(dif))} tickets</b>: el producto o la cantidad del ticket no calza con la boleta, o la OC tiene
 más de una boleta. <b>→ Max</b>: revisar el ticket.</li>
 <li><b>MANUALES SIN PEDIDO — {miles(len(man_mal))} tickets</b> (últimos {PLAZO_NC_MESES} meses): canales manuales (Kitchen Center, Fidelización,
@@ -624,6 +722,8 @@ automática.</div>
         print(f"  3b POR REVISAR         : {len(dif):>4} tickets")
         print(f"  3c MANUALES SIN PEDIDO : {len(man_mal):>4} tickets")
         print(f"  3d SALIDAS SIN PEDIDO  : {len(sal_sp):>4} despachos ({n_sal_np} sin pick PV)")
+        print(f"  3e TIENDA O SIN PEDIDO : {len(sin_ped):>4} tickets")
+        print(f"     (de OC por corregir a fuera de plazo: {len(oc_vieja)} tickets)")
         print(f"  4 FUERA DE PLAZO       : {n_plazo:>4} OC · {fmt(m_plazo)}")
         print(f"  5 FULFILLMENT          : {n_ff:>4} OC")
         for nom, d_ in [("6 CANCEL por emitir", nucleo), ("7 CANCEL valida seller", pagados),
