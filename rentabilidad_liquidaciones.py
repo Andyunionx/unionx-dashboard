@@ -176,12 +176,21 @@ def ripley(path: Path, cuenta='Ripley') -> pd.DataFrame:
 
 
 # ─────────────────────────── Walmart ───────────────────────────
+# Glosa de la factura de Walmart por concepto × modalidad, para las líneas de envío que vienen SIN glosa (columna vacía o
+# ausente). Es la misma glosa que traen esas líneas cuando sí vienen con glosa (8 liquidaciones ago–dic 2026) y la de las
+# facturas de Walmart en Odoo (verificado 16-dic, mismo criterio que el control de envíos). Las demás líneas sin glosa
+# (Merma, compensaciones de Walmart) no son cobros y siguen sin centro de costo, como antes.
+GLOSA_WALMART = {('Despacho cliente', 'Seller'): 'Servicio logistico', ('Despacho cliente', 'WFS'): 'Servicio Logistico WFS',
+                 ('Despacho seller', 'Seller'): 'Servicio logistico', ('Logistica inversa', 'Seller'): 'Servicio logistico',
+                 ('Storage', 'WFS'): 'Servicio de Almacenamiento'}
+
+
 def walmart(path: Path, cuenta='Walmart') -> pd.DataFrame:
     with pd.ExcelFile(path) as x:
         w = pd.read_excel(x, sheet_name=x.sheet_names[0])
     col = {c.split(' /')[0].strip(): c for c in w.columns}
     concepto = w[col['Concept']].astype(str).str.strip()
-    glosa = w[col['GLOSA']].astype(str).str.strip() if 'GLOSA' in col else concepto
+    fb = w[col['Fulfilled By']].astype(str).str.upper() if 'Fulfilled By' in col else pd.Series('', index=w.index)
     com = pd.to_numeric(w[col['Cargo por comision']], errors='coerce').fillna(0)
     afecto = pd.to_numeric(w[col['Afecto a Pago']], errors='coerce').fillna(0)
     noaf = pd.to_numeric(w[col['No Afecto a Pago']], errors='coerce').fillna(0)
@@ -197,7 +206,15 @@ def walmart(path: Path, cuenta='Walmart') -> pd.DataFrame:
              else pd.Series(False, index=w.index))
     desp = (afecto + noaf).abs().where(~devol, -(afecto + noaf).abs())
     val = (-com).where(es_sku, (-(afecto + noaf)).where(~desp_cli, desp))
-    fb = w[col['Fulfilled By']].astype(str).str.upper() if 'Fulfilled By' in col else pd.Series('', index=w.index)
+    # La columna de glosa viene como «GLOSA» o como «Glosa» (liq. 15-10-2026): se busca sin distinguir mayúsculas. Antes se
+    # buscaba «GLOSA» exacto y ese archivo entero quedaba sin centro de costo (comisión, descuentos y envío del 1 al 15-oct).
+    # Las líneas de envío con monto y glosa vacía (15-09: 1; 01-12: 29) toman la glosa de GLOSA_WALMART. Andrés 16-dic-2026.
+    cg = next((c for c in w.columns if str(c).split(' /')[0].strip().upper() == 'GLOSA'), None)
+    glosa = w[cg].astype(str).str.strip() if cg is not None else concepto
+    vacia = glosa.isin(['', 'nan', 'None']) if cg is not None else pd.Series(True, index=w.index)
+    modalidad = pd.Series('Seller', index=w.index).where(~fb.str.contains('WFS|WALMART'), 'WFS')
+    mapa = pd.Series([GLOSA_WALMART.get((c, m), '') for c, m in zip(concepto, modalidad)], index=w.index)
+    glosa = glosa.where(~(vacia & mapa.ne('') & (val != 0)), mapa)
     d = pd.DataFrame({'canal': 'Walmart', 'cuenta': cuenta, 'archivo': path.name,
                       'pedido': w[col['Orden']].astype(str).str.replace(r'\.0$', '', regex=True),
                       'sku': (w[col['SKU']].astype(str).str.strip().replace({'nan': ''}) if 'SKU' in col else ''),
