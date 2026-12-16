@@ -188,8 +188,15 @@ def walmart(path: Path, cuenta='Walmart') -> pd.DataFrame:
     es_sku = concepto.eq('SKU')
     # 'Despacho cliente' (Servicio logístico / WFS) viene con signo mixto en "No afecto a
     # pago" y Gabriela lo carga siempre como costo → valor absoluto. El resto: negativo = cobro.
+    # EXCEPTO en una devolución (Estado «Returns»): ahí la línea es el REVERSO del despacho que se cobró en la entrega
+    # (mismo monto, signo contrario) → abono, −|x|. Antes se sumaba como un segundo cobro: ago–nov 2026, 14 líneas,
+    # costo de envío Walmart inflado al doble de esos reversos. Mismo criterio que el control de envíos (14-dic);
+    # Andrés 16-dic-2026.
     desp_cli = concepto.eq('Despacho cliente')
-    val = (-com).where(es_sku, (-(afecto + noaf)).where(~desp_cli, (afecto + noaf).abs()))
+    devol = (w[col['Estado']].astype(str).str.strip().eq('Returns') if 'Estado' in col
+             else pd.Series(False, index=w.index))
+    desp = (afecto + noaf).abs().where(~devol, -(afecto + noaf).abs())
+    val = (-com).where(es_sku, (-(afecto + noaf)).where(~desp_cli, desp))
     fb = w[col['Fulfilled By']].astype(str).str.upper() if 'Fulfilled By' in col else pd.Series('', index=w.index)
     d = pd.DataFrame({'canal': 'Walmart', 'cuenta': cuenta, 'archivo': path.name,
                       'pedido': w[col['Orden']].astype(str).str.replace(r'\.0$', '', regex=True),

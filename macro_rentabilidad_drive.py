@@ -97,6 +97,10 @@ CANAL_APORTES = {'duty travel': 'Travel Duty', 'abc': 'Abc', 'falabella': 'Falab
                  'ripley': 'Ripley tienda', 'walmart': 'Walmart tienda'}
 # Reglas de comisión de venta de Gabriela (correo 6-oct "Macro Rentabilidad - Reglas"): % sobre la venta de productos.
 REGLAS_COMISION = {'LATAM Pass': 0.15, 'CMR': 0.15, 'El Volcan': 0.30}
+# CMR (Andrés 16-dic-2026): la comisión es la REAL de la Base CMR 2026, no el 15 % fijo (nov-2026 fue 25 %, dic 27,5 %).
+# El RAW la trae por línea en `comision` (extract_cmr_ventas: la del Sheet en el mes vivo y en el freeze). El 15 % queda
+# solo de respaldo para un mes en que el RAW no traiga comisión de CMR (se avisa en el log).
+COMISION_DEL_RAW = {'CMR'}
 
 
 def _fila_com(mes, canal, glosa, valor, cc='Comisión venta'):
@@ -171,16 +175,29 @@ def leer_aportes(drv, meses) -> pd.DataFrame:
 
 
 def reglas_comision(meses) -> pd.DataFrame:
-    """Comisión de venta por regla de Gabriela sobre la venta neta de PRODUCTOS (sin las líneas de envío)."""
+    """Comisión de venta por regla de Gabriela sobre la venta neta de PRODUCTOS (sin las líneas de envío). CMR: la
+    comisión real que trae el RAW (Base CMR 2026), no el %."""
     import macro_rentabilidad_canal as MC
     v = MC.cargar_raw(min(meses), max(meses))
     v = v[(v['tipo_movimiento'] == 'Venta') & v['canal'].isin(REGLAS_COMISION)]
     if 'es_despacho' in v.columns:
         v = v[~v['es_despacho'].fillna(False).astype(bool)]
     v = v[~v['sku'].astype(str).str.startswith('Delivery')]
-    g = v.groupby(['mes', 'canal'], as_index=False)['venta_neta'].sum()
-    return pd.DataFrame([_fila_com(r.mes, r.canal, f'Comisión {REGLAS_COMISION[r.canal] * 100:.0f}% (regla)', r.venta_neta * REGLAS_COMISION[r.canal])
-                         for r in g.itertuples() if r.venta_neta], columns=COLS)
+    v = v.assign(comision=pd.to_numeric(v['comision'], errors='coerce').fillna(0) if 'comision' in v.columns else 0.0)
+    g = v.groupby(['mes', 'canal'], as_index=False)[['venta_neta', 'comision']].sum()
+    filas = []
+    for r in g.itertuples():
+        if not r.venta_neta:
+            continue
+        if r.canal in COMISION_DEL_RAW and r.comision:
+            # glosa con «(regla)»: combinar() la suma aparte, igual que las otras reglas
+            filas.append(_fila_com(r.mes, r.canal, 'Comisión real Base CMR (regla)', r.comision))
+            continue
+        if r.canal in COMISION_DEL_RAW:
+            print(f'   [WARN] {r.canal} {r.mes}: el RAW no trae comisión → {REGLAS_COMISION[r.canal] * 100:.0f}% de respaldo')
+        filas.append(_fila_com(r.mes, r.canal, f'Comisión {REGLAS_COMISION[r.canal] * 100:.0f}% (regla)',
+                               r.venta_neta * REGLAS_COMISION[r.canal]))
+    return pd.DataFrame(filas, columns=COLS)
 
 
 # Glosas donde manda la carga de Gabriela aunque la lectura dé más (Andrés 9-oct): FBR de agosto, Ripley no facturó

@@ -115,6 +115,64 @@ def _n(x) -> float:
     return 0.0 if pd.isna(v) else v
 
 
+WEB_CANALES = ['UnionX web', 'Shopify', 'Lhotse web', 'Simplit web']
+
+
+def _es_envio(df: pd.DataFrame) -> pd.Series:
+    e = df['sku'].astype(str).str.contains('elivery|nvio', case=False, na=False)
+    if 'es_despacho' in df.columns:
+        e = e | df['es_despacho'].map(lambda v: str(v).strip().lower() in ('true', '1', 'si', 'sí'))
+    return e
+
+
+def _reparto_copago(costo_web: float, vn_web: float, costo_cmr: float, neta_canje: float):
+    """Copago (16-dic-2026). El canje del Sheet y el copago en plata de la web son dos pagos de la MISMA unidad: el costo
+    de esa unidad (lo que hoy está en la fila web + lo que ya tenga la fila CMR) se reparte en proporción a la venta neta
+    de cada pago, así las dos filas quedan con el mismo margen %. Antes el canje entraba con costo $0 y la web cargaba
+    el costo entero contra el copago (nov-2026: 45 líneas, $525.524 de costo en la web). Idempotente: el pozo de costo
+    es la suma de las dos filas. Devuelve (costo_cmr, costo_web)."""
+    pool = float(costo_web) + float(costo_cmr)
+    tot = float(neta_canje) + float(vn_web)
+    share = float(neta_canje) / tot if tot > 0 else 1.0
+    return pool * share, pool * (1 - share)
+
+
+MARCA_COPAGO = 'copago CMR'
+
+
+def _copago_marcado(df: pd.DataFrame, j) -> bool:
+    return 'fuente_comision' in df.columns and MARCA_COPAGO in str(df.at[j, 'fuente_comision'] or '')
+
+
+def _copago_web(df: pd.DataFrame, j, neta_canje: float, costo_par: float, log_par: float):
+    """Reparte costo y logística de la fila web de copago j con el canje (16-dic-2026). Modifica la fila web en el lugar
+    y devuelve (costo_cmr, logistica_cmr, costo_movido).
+    · Costo: pozo = costo de la fila web + costo que ya tenga la fila CMR pareada; se reparte por venta neta.
+    · Logística: el pedido tiene UN despacho y su tarifario quedó entero en la fila web (la única con venta). Antes la
+      fila CMR además recibía el 13,7 % de la regla → doble logística (nov-2026: 45 pedidos). Ahora el tarifario se
+      reparte igual que el costo; la fila CMR recibe 0 solo si la web no trae logística (y la regla pone el 13,7 %).
+    Idempotente: la fila web queda marcada; en una segunda pasada el pozo vuelve a ser la suma de las dos filas."""
+    marcado = _copago_marcado(df, j)
+    g = lambda c: _n(pd.to_numeric(df.at[j, c], errors='coerce')) if c in df.columns else 0.0
+    c_w, vn_w, l_w, q_w = g('costo_total'), g('venta_neta'), g('logistica'), (g('cantidad') or 1.0)
+    costo_cmr, c_web = _reparto_copago(c_w, vn_w, costo_par, neta_canje)
+    if l_w > 0:
+        log_cmr, l_web = _reparto_copago(l_w, vn_w, (log_par if marcado else 0.0), neta_canje)
+    else:
+        log_cmr, l_web = 0.0, l_w
+    df.at[j, 'costo_total'] = c_web
+    if 'costo_unitario' in df.columns:
+        df.at[j, 'costo_unitario'] = c_web / q_w
+    if 'logistica' in df.columns:
+        df.at[j, 'logistica'] = l_web
+    df.at[j, 'margen_front'] = vn_w - c_web
+    df.at[j, 'margen_final'] = vn_w - c_web - g('comision') - l_web - g('marketing')
+    if 'fuente_comision' in df.columns and not marcado:
+        f0 = str(df.at[j, 'fuente_comision'] or '')
+        df.at[j, 'fuente_comision'] = (f0 + f'·{MARCA_COPAGO} (costo y logística repartidos con el canje)').lstrip('·')
+    return costo_cmr, log_cmr, c_w - c_web
+
+
 def _parse_fecha_dmy(s):
     if not s or pd.isna(s):
         return None
@@ -195,8 +253,10 @@ def enriquecer_cmr_df(df: pd.DataFrame) -> pd.DataFrame:
     Reemplaza el viejo UPDATE a Turso. Idempotente: re-aplica a TODOS los candidatos
     web-bruta=0 del DataFrame en cada corrida (el parquet se regenera de Odoo cada vez).
 
-    Candidatos: canal IN web AND venta_bruta=0 AND tipo_movimiento='Venta'.
-    Match greedy por (fecha_venta, sku) contra el Google Sheet CMR.
+    Candidatos: (canal web con venta_bruta=0, o ya CMR) AND tipo_movimiento='Venta', sin líneas de envío.
+    Match greedy por (pedido_marketplace, sku) contra el Google Sheet CMR; respaldo (fecha_venta, sku) solo si el pedido
+    del Sheet no está en el RAW. Comisión = la real del Sheet. Tercera pasada (16-dic-2026): canje con copago en la web
+    (fila web con venta del mismo pedido y SKU) → fila CMR con la venta del Sheet; costo y logística repartidos.
     """
     if df is None or df.empty:
         return df
@@ -215,44 +275,59 @@ def enriquecer_cmr_df(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     fv = pd.to_datetime(df['fecha_venta'], errors='coerce').dt.strftime('%Y-%m-%d')
     vb = pd.to_numeric(df['venta_bruta'], errors='coerce').fillna(0)
-    web = df['canal'].isin(['UnionX web', 'Shopify', 'Lhotse web', 'Simplit web'])
+    web = df['canal'].isin(WEB_CANALES)
     tv = (df.get('tipo_movimiento') == 'Venta')
-    cand_mask = web & (vb == 0) & tv
+    envio_m = _es_envio(df)
+    # Candidatas: web a $0 y (16-dic-2026) filas que ya son CMR → la función queda idempotente (re-aplicarla sobre un
+    # parquet ya enriquecido da lo mismo). Sin líneas de envío.
+    cand_mask = tv & ~envio_m & ((web & (vb == 0)) | (df['canal'] == 'CMR'))
 
     # Índices de candidatos. Llave PRIMARIA robusta: (pedido_marketplace, sku) — el
     # 'Name' (#20xxx) del Sheet CMR == pedido_marketplace del pedido web espejo, y NO
     # depende de la fecha (que en el Sheet suele venir corrida 1-2 días). Fallback:
-    # (fecha, sku) para filas sin pedido_marketplace.
+    # (fecha, sku) SOLO para filas cuyo pedido_marketplace no está en el Sheet (16-dic-2026: antes el respaldo podía
+    # tomar la línea a $0 de OTRO pedido canjeado con el mismo SKU y fecha).
     tiene_pm = 'pedido_marketplace' in df.columns
+    nombres_sheet = {str(x).strip() for x in df_cmr['cmr_name'] if str(x).strip()}
     cand_ref = defaultdict(list)
     cand_idx = defaultdict(list)
     for i in df.index[cand_mask]:
         sku_i = str(df.at[i, 'sku']).strip()
-        cand_idx[(fv[i], sku_i)].append(i)
-        if tiene_pm:
-            ref = str(df.at[i, 'pedido_marketplace']).strip()
-            if ref:
-                cand_ref[(ref, sku_i)].append(i)
+        ref = str(df.at[i, 'pedido_marketplace']).strip() if tiene_pm else ''
+        if ref and ref in nombres_sheet:
+            cand_ref[(ref, sku_i)].append(i)
+        else:
+            cand_idx[(fv[i], sku_i)].append(i)
+
+    log_antes = {}   # logística que traía la fila antes de pasar a CMR (la usa el reparto de copago en una 2.ª pasada)
 
     def _aplicar(i, cmr):
         costo = _n(pd.to_numeric(df.at[i, 'costo_total'], errors='coerce'))
+        log_antes[i] = _n(pd.to_numeric(df.at[i, 'logistica'], errors='coerce')) if 'logistica' in df.columns else 0.0
         neta = _n(cmr['venta_neta']); bruta = _n(cmr['venta_bruta'])
+        # Comisión real del Sheet (16-dic-2026): antes 0 y la regla ponía 15 %; en nov–dic el Sheet trae 20–30 %.
+        com = _n(cmr.get('comision'))
         df.at[i, 'canal'] = 'CMR'; df.at[i, 'tipo_negocio'] = 'Fidelización'
         df.at[i, 'venta_bruta'] = bruta; df.at[i, 'venta_neta'] = neta
-        df.at[i, 'margen_front'] = neta - costo; df.at[i, 'margen_final'] = neta - costo
-        df.at[i, 'comision'] = 0; df.at[i, 'comision_pct'] = 0; df.at[i, 'logistica'] = 0
+        df.at[i, 'margen_front'] = neta - costo; df.at[i, 'margen_final'] = neta - costo - com
+        df.at[i, 'comision'] = com; df.at[i, 'comision_pct'] = (com / neta * 100) if neta else 0
+        df.at[i, 'logistica'] = 0
         return bruta
 
     asignados, n, total, n_ref, n_fs = set(), 0, 0.0, 0, 0
-    for _, cmr in df_cmr.iterrows():
+    asignado_de = {}   # línea del Sheet → fila del df
+    pms_df = set(df['pedido_marketplace'].astype(str).str.strip()) if tiene_pm else set()
+    for k, cmr in df_cmr.iterrows():
         sku = str(cmr['sku']).strip()
         nombre = str(cmr.get('cmr_name', '')).strip()
         cands = [(i, 'ref') for i in cand_ref.get((nombre, sku), []) if i not in asignados]
-        if not cands:  # fallback fecha+sku
+        # fallback fecha+sku SOLO si el pedido del Sheet no está en el RAW (si está, su par es por pedido o por copago)
+        if not cands and nombre not in pms_df:
             cands = [(i, 'fs') for i in cand_idx.get((cmr['fecha'].isoformat(), sku), []) if i not in asignados]
         for i, origen in cands:
             total += _aplicar(i, cmr); asignados.add(i); n += 1
             n_ref += origen == 'ref'; n_fs += origen == 'fs'
+            asignado_de[k] = i
             break
     print(f"   [CMR] {n} filas enriquecidas (por ref #: {n_ref}, por fecha+sku: {n_fs}), venta bruta +${total:,.0f}", flush=True)
 
@@ -273,6 +348,77 @@ def enriquecer_cmr_df(df: pd.DataFrame) -> pd.DataFrame:
         if resto:
             costo_r = float(pd.to_numeric(df.loc[resto, 'costo_total'], errors='coerce').fillna(0).sum())
             print(f"   [CMR] {len(resto)} líneas a $0 del mismo pedido CMR con otro SKU pasan a CMR (costo ${costo_r:,.0f})", flush=True)
+
+    # Tercera pasada · COPAGO (16-dic-2026): canje cuyo producto la web cobró en parte (fila web con venta > 0 del mismo
+    # pedido y SKU; ej. Savannah $84.990 de canje + $8.000 en plata). Antes NO entraba en vivo (solo se buscaban filas a $0):
+    # dic-2026 al 16: 35 canjes, $1,73 MM bruto fuera del RAW hasta el freeze. Ahora el canje entra como fila CMR con la venta
+    # y la comisión del Sheet, y costo y logística de la unidad se reparten entre canje y copago (_copago_web). La fila web
+    # conserva su copago. No se toca: fila web con otra cantidad que el canje, ni una fila web con venta cuando el canje ya
+    # tiene su propia unidad con costo (es otra unidad comprada aparte).
+    if tiene_pm:
+        pm_s = df['pedido_marketplace'].astype(str).str.strip()
+        sku_s = df['sku'].astype(str).str.strip()
+        vb_now = pd.to_numeric(df['venta_bruta'], errors='coerce').fillna(0)
+        cop_mask = (df['canal'].isin(WEB_CANALES) & (df['tipo_movimiento'] == 'Venta') & ~_es_envio(df)
+                    & (vb_now != 0) & pm_s.isin(nombres_sheet))
+        cop_idx = defaultdict(list)
+        for j in df.index[cop_mask]:
+            cop_idx[(pm_s[j], sku_s[j])].append(j)
+        nuevas, usados_cop, n_cop, n_qty, n_aparte, c_mov = [], set(), 0, 0, 0, 0.0
+        for k, cmr in df_cmr.iterrows():
+            neta = _n(cmr['venta_neta'])
+            if neta <= 0:
+                continue
+            key = (str(cmr.get('cmr_name', '')).strip(), str(cmr['sku']).strip())
+            j = next((x for x in cop_idx.get(key, []) if x not in usados_cop), None)
+            if j is None:
+                continue
+            q_c = _n(cmr.get('cantidad')) or 1.0
+            q_w = _n(pd.to_numeric(df.at[j, 'cantidad'], errors='coerce')) or 1.0
+            if abs(q_w - q_c) > 1e-9:
+                n_qty += 1
+                continue
+            i = asignado_de.get(k)
+            c_i = _n(pd.to_numeric(df.at[i, 'costo_total'], errors='coerce')) if i is not None else 0.0
+            if i is not None and c_i > 0 and not _copago_marcado(df, j):
+                n_aparte += 1          # el canje ya tiene su unidad con costo: la fila web es otra unidad
+                continue
+            usados_cop.add(j)
+            c_cmr, l_cmr, mov = _copago_web(df, j, neta, c_i, log_antes.get(i, 0.0) if i is not None else 0.0)
+            c_mov += mov
+            bruta = _n(cmr['venta_bruta']); com = _n(cmr.get('comision'))
+            if i is not None:          # la fila CMR ya existe (canje a costo 0 o 2.ª pasada): solo se rehace el reparto
+                df.at[i, 'costo_total'] = c_cmr
+                if 'costo_unitario' in df.columns:
+                    df.at[i, 'costo_unitario'] = c_cmr / q_c
+                df.at[i, 'logistica'] = l_cmr
+                df.at[i, 'margen_front'] = neta - c_cmr
+                df.at[i, 'margen_final'] = neta - c_cmr - com - l_cmr
+            else:
+                row = df.loc[j].to_dict()
+                row.update({'canal': 'CMR', 'tipo_negocio': 'Fidelización', 'venta_bruta': bruta, 'venta_neta': neta,
+                            'cantidad': q_c, 'costo_total': c_cmr, 'costo_unitario': c_cmr / q_c,
+                            'margen_front': neta - c_cmr, 'margen_final': neta - c_cmr - com - l_cmr,
+                            'comision': com, 'comision_pct': (com / neta * 100) if neta else 0,
+                            'logistica': l_cmr, 'marketing': 0, 'fuente_comision': 'canje CMR con copago (costo repartido)'})
+                if '_line_id' in df.columns:   # id propio: el dedup por _line_id no debe juntarla con la fila web
+                    row['_line_id'] = f"CMR-COP-{key[0]}-{k}"
+                nuevas.append(row)
+            n_cop += 1
+        if nuevas:
+            nd = pd.DataFrame(nuevas).reindex(columns=df.columns)
+            for c in df.columns:
+                try:
+                    nd[c] = nd[c].astype(df[c].dtype)
+                except (ValueError, TypeError):
+                    pass
+            df = pd.concat([df, nd], ignore_index=True)
+        if n_cop or n_qty or n_aparte:
+            print(f"   [CMR] copago: {n_cop} canjes con copago en la web ({len(nuevas)} filas CMR nuevas, venta bruta "
+                  f"+${sum(r['venta_bruta'] for r in nuevas):,.0f}); costo movido de la web al canje ${c_mov:,.0f}"
+                  + (f"; [WARN] {n_qty} con distinta cantidad en la web, sin tocar" if n_qty else '')
+                  + (f"; {n_aparte} filas web con venta son otra unidad (el canje ya tiene costo), sin tocar" if n_aparte else ''),
+                  flush=True)
     sin_monto = df_cmr['venta_bruta'].apply(_n).eq(0)
     if sin_monto.any():
         _m = df_cmr.loc[sin_monto, 'fecha'].apply(lambda d: d.strftime('%Y-%m') if hasattr(d, 'strftime') else '?').value_counts().to_dict()
@@ -346,7 +492,8 @@ def reconstruir_cmr_desde_drive(df_mes):
          si no hay, por (fecha, SKU) entre las filas que ya son canal CMR o web a $0 (mismo respaldo que el enriquecimiento).
          Solo son candidatas filas ya en CMR o web a $0 (una fila web con venta nunca se reemplaza).
          Esa fila se reemplaza por la línea del Drive (canal CMR, venta del Drive, costo y atributos de la fila del RAW).
-         Una línea del Drive sin fila en el RAW entra con costo 0 (como antes).
+         Una línea del Drive sin fila en el RAW entra con costo 0, salvo COPAGO (16-dic-2026): si una fila web con venta
+         del mismo pedido y SKU trae la unidad, costo y logística se reparten entre canje y copago por venta neta.
       2. Filas de pedidos CMR SIN par en el Drive:
          · venta > 0 en un canal web (lo que el cliente pagó aparte) y envíos web → se quedan tal cual;
          · web a $0 con costo (regalo o variante del canje) → pasan a CMR con venta $0 y su costo;
@@ -395,14 +542,22 @@ def reconstruir_cmr_desde_drive(df_mes):
         for i in df.index[prod & web & (vb != 0)]:
             por_ref.setdefault((pm[i], sku_s[i]), []).append(i)
 
+    # COPAGO (16-dic-2026): fila web con venta > 0 del mismo pedido y SKU que una línea del Drive. El costo de la unidad
+    # está entero en esa fila web (la línea del Drive entraba con costo 0: nov-2026, 45 líneas, $525.524 de costo en las
+    # webs). Ahora el costo se reparte entre canje y copago en proporción a la venta neta de cada pago.
+    cop_idx = {}
+    for i in df.index[prod & web & (vb != 0)]:
+        cop_idx.setdefault((pm[i], sku_s[i]), []).append(i)
+    pms_df = set(pm)
     NUM = set(c for c in cols if pd.api.types.is_numeric_dtype(df_mes[c]))
     usados, filas, n_ref, n_fs, n_sin = set(), [], 0, 0, 0
+    usados_cop, n_cop, n_qty, n_aparte, c_mov = set(), 0, 0, 0, 0.0
     for _, c in cmr.iterrows():
         f = c['fecha']; name = str(c['cmr_name']).strip(); sku = str(c['sku']).strip()
         i = next((k for k in por_ref.get((name, sku), []) if k not in usados), None)
         if i is not None:
             n_ref += 1
-        else:
+        elif name not in pms_df:   # respaldo fecha+SKU solo si el pedido del Drive no está en el RAW
             i = next((k for k in por_fs.get((f.isoformat(), sku), []) if k not in usados), None)
             n_fs += i is not None
         a = df.loc[i] if i is not None else None
@@ -412,6 +567,22 @@ def reconstruir_cmr_desde_drive(df_mes):
             n_sin += 1
         neta = _n(c['venta_neta']); bruta = _n(c['venta_bruta'])
         costo = _n(pd.to_numeric(a['costo_total'], errors='coerce')) if a is not None else 0.0
+        j = next((x for x in cop_idx.get((name, sku), []) if x not in usados_cop), None) if neta > 0 else None
+        log_cmr = 0.0      # 0 → la regla pone el 13,7 % (margen_final_reglas, modo si_vacio)
+        if j is not None:
+            q_c = float(c.get('cantidad') or 1)
+            q_w = _n(pd.to_numeric(df.at[j, 'cantidad'], errors='coerce')) or 1.0
+            if abs(q_w - q_c) > 1e-9:
+                n_qty += 1
+            elif a is not None and costo > 0 and not _copago_marcado(df, j):
+                n_aparte += 1      # el canje ya tiene su unidad con costo: la fila web es otra unidad comprada aparte
+            else:
+                usados_cop.add(j)
+                l_a = _n(pd.to_numeric(a['logistica'], errors='coerce')) if (a is not None and 'logistica' in cols) else 0.0
+                costo, log_cmr, mov = _copago_web(df, j, neta, costo, l_a)
+                c_mov += mov; n_cop += 1
+                if a is None:
+                    a = df.loc[j]      # atributos (bodega, categoría, marca…) del producto pagado en la web
         row = {col: (0 if col in NUM else '') for col in cols}
         row.update({
             'tipo_movimiento': 'Venta', 'canal': 'CMR', 'tipo_negocio': 'Fidelización',
@@ -420,10 +591,10 @@ def reconstruir_cmr_desde_drive(df_mes):
             'anio_venta': f.year, 'mes_venta': f.month, 'semana_venta': f.isocalendar()[1],
             'dia_semana': f.weekday(), 'estado_pedido': 'sale',
             'cantidad': float(c.get('cantidad') or 1), 'venta_bruta': bruta, 'venta_neta': neta,
-            'costo_unitario': (float(pd.to_numeric(a['costo_unitario'], errors='coerce') or 0) if a is not None else 0),
+            'costo_unitario': costo / float(c.get('cantidad') or 1),
             'costo_total': costo, 'margen_front': neta - costo, 'margen_final': neta - costo,
             'comision': _n(c.get('comision')), 'comision_pct': _n(c.get('comision_pct')),
-            'logistica': 0, 'marketing': 0,  # el Envío CMR va como INGRESO aparte (abajo), no como logística
+            'logistica': log_cmr, 'marketing': 0,  # el Envío CMR va como INGRESO aparte (abajo), no como logística
         })
         if a is not None:
             for col in _CMR_ATTR:
@@ -472,6 +643,11 @@ def reconstruir_cmr_desde_drive(df_mes):
     print(f"   [CMR-rebuild] {len(usados)} filas con par en el Drive (por pedido+SKU {n_ref}, por fecha+SKU {n_fs}; "
           f"{n_sin} líneas del Drive sin fila en el RAW) → {len(cmr_new)} filas CMR (venta bruta ${vbn:,.0f}); "
           f"{len(a_cmr)} filas sin par a CMR con venta $0; {len(sin_par) - len(a_cmr)} con venta quedan en la web", flush=True)
+    if n_cop or n_qty or n_aparte:
+        print(f"   [CMR-rebuild] copago: {n_cop} canjes con copago en la web; costo movido de la web al canje ${c_mov:,.0f}"
+              + (f"; [WARN] {n_qty} con distinta cantidad en la web, sin tocar" if n_qty else '')
+              + (f"; {n_aparte} filas web con venta son otra unidad (el canje ya tiene costo), sin tocar" if n_aparte else ''),
+              flush=True)
     return out
 
 
