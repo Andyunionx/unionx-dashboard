@@ -477,6 +477,20 @@ def main():
     piv_can = None   # idem: el detalle por canal y mes va en el Excel
     cff = globals().get("_CANCEL_FF", pd.DataFrame())
 
+    # --- sección 3: costo devuelto sin producto (fase 1 de la mejora del agente NC, OK Andrés 16-12).
+    # Solo lee Odoo. Si falla, el pulso sale igual, sin el bloque. Se apaga con DISABLE_COSTO_SIN_PRODUCTO=1.
+    csp, sec3 = None, ""
+    if os.environ.get("DISABLE_COSTO_SIN_PRODUCTO", "") != "1":
+        try:
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            import nc_costo_sin_producto as CSP
+            csp = CSP.bloque_pulso(CSP.analizar(CSP.conectar(ROOT), hoy))
+            sec3 = CSP.html_pulso(csp, fmt, miles, AZ)
+        except Exception as e:
+            print(f"[costo-sin-producto][WARN] {type(e).__name__}: {e} -> el pulso sale sin el bloque 3")
+            csp, sec3 = None, ""
+
     def semaforo(df):
         b = pd.cut(df["dias_para_vencer"], [-10**6, 0, 15, 30, 10**6],
                    labels=["ya vencido", "vence en menos de 15 días", "vence en 15 a 30 días", "más de 30 días"])
@@ -504,6 +518,8 @@ def main():
             cff.to_excel(w, sheet_name=f"9 Cancel fulfillment ({len(cff)})", index=False)
         if len(C_dev):
             C_dev.to_excel(w, sheet_name=f"10 Cancel con devolucion ({len(C_dev)})", index=False)
+        if csp is not None:
+            csp.to_excel(w, sheet_name=f"11 Costo sin producto ({len(csp)})", index=False)
 
     aviso_borrador = ("" if not a.draft else
         f'<div style="padding:8px 12px;background:{AMB};border-left:4px solid #B8860B;font-size:13px;margin:8px 0;">'
@@ -581,7 +597,7 @@ de definir si corresponde NC.</li>
 cancelados en barridas del conector (16-jun y fines de julio) por {fmt(barridas['monto'].sum())}: Yohana ya los clasificó;
 falta la definición de Víctor sobre las mediaciones de Mercado Libre y las canceladas por el marketplace. No corresponden a NC
 automática.</div>
-
+{sec3}
 <div style="font-size:13px;margin:12px 0;">📎 <b>Excel adjunto:</b> una hoja por bloque, con el detalle caso a caso.</div>
 </div>"""
 
@@ -613,6 +629,8 @@ automática.</div>
         for nom, d_ in [("6 CANCEL por emitir", nucleo), ("7 CANCEL valida seller", pagados),
                         ("8 CANCEL vencidas", vencidas), ("10 CANCEL con devolución", C_dev)]:
             print(f"  {nom:23}: {len(d_):>4} · {fmt(d_['monto'].sum())}")
+        if csp is not None:
+            print(f"  11 COSTO SIN PRODUCTO  : {len(csp):>4} NC · {fmt(csp['Pendiente'].sum() if len(csp) else 0)} a costo")
         return 0
     to = DRAFT_TO if a.draft else TO_PROD
     cc = DRAFT_CC if a.draft else CC_PROD
