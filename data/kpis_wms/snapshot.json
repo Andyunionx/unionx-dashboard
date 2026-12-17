@@ -1,40 +1,47 @@
 {
-  "generado_en": "2026-12-16T22:31:04.546285",
+  "generado_en": "2026-12-17T09:22:27.915033",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.04465,
+      "valor": 0.045,
       "total_pickings": 20000,
-      "on_time": 895,
-      "on_time_pct": 0.04475,
+      "on_time": 902,
+      "on_time_pct": 0.0451,
       "in_full": 19990,
       "in_full_pct": 0.9995,
-      "both": 893,
+      "both": 900,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06609195402298851,
-      "total_pickings": 348,
-      "on_time": 25,
-      "on_time_pct": 0.07183908045977011,
-      "in_full": 340,
-      "in_full_pct": 0.9770114942528736,
-      "both": 23,
+      "valor": 0.06918238993710692,
+      "total_pickings": 318,
+      "on_time": 24,
+      "on_time_pct": 0.07547169811320754,
+      "in_full": 310,
+      "in_full_pct": 0.9748427672955975,
+      "both": 22,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997090168406504,
-      "ok": 27485,
-      "total": 27493,
+      "valor": 0.999698534122169,
+      "ok": 26529,
+      "total": 26537,
       "errores": 8,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.383343306090679,
+      "valor": 2.3833440358046314,
       "n_recepciones": 1142,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01989",
+          "proveedor": "Cliente Mercado Libre, pamela saavedra mejias",
+          "horas": 0.0,
+          "scheduled": "2026-12-17 01:30",
+          "done": "2026-12-17 01:30"
+        },
         {
           "picking": "CA1/RET/01988",
           "proveedor": "Lhotse Store, María Kaulen",
@@ -167,32 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-16 16:12",
           "done": "2026-12-16 16:12"
-        },
-        {
-          "picking": "CA1/IN/01131",
-          "proveedor": "Celiv Spa",
-          "horas": -44.2,
-          "scheduled": "2026-12-18 12:19",
-          "done": "2026-12-16 16:09"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.9257051249937378,
+      "valor": 0.9140695460466981,
       "total_so": 20000,
-      "total_con_pickings": 19961,
-      "cumplidos": 18478,
+      "total_con_pickings": 19958,
+      "cumplidos": 18243,
       "parciales": 23,
-      "sin_iniciar": 1460,
+      "sin_iniciar": 1692,
       "error": null
     },
     "oct_30d": {
-      "valor": 30.291068944683882,
-      "n_orders": 19954,
+      "valor": 28.72970665253011,
+      "n_orders": 19964,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.615833333333335,
+      "mediana_h": 18.896944444444443,
       "detalle": [
         {
           "so": "S314045",
@@ -207,13 +207,6 @@
           "horas": 659.6,
           "fecha_orden": "2026-10-23 00:41",
           "fecha_despacho": "2026-11-19 12:18"
-        },
-        {
-          "so": "S307227",
-          "cliente": "Cliente Mercado Libre, HERNAN RODRIGUEZ",
-          "horas": 655.5,
-          "fecha_orden": "2026-10-20 16:18",
-          "fecha_despacho": "2026-11-16 23:49"
         },
         {
           "so": "S314566",
@@ -272,20 +265,6 @@
           "fecha_despacho": "2026-12-07 12:38"
         },
         {
-          "so": "S309844",
-          "cliente": "Cliente Mercado Libre, Cami Yarrus",
-          "horas": 449.6,
-          "fecha_orden": "2026-10-28 18:35",
-          "fecha_despacho": "2026-11-16 12:13"
-        },
-        {
-          "so": "S309881",
-          "cliente": "Cliente Falabella Fcom, Nairin Palavicini",
-          "horas": 448.4,
-          "fecha_orden": "2026-10-28 20:20",
-          "fecha_despacho": "2026-11-16 12:42"
-        },
-        {
           "so": "S316909",
           "cliente": "Cliente Mercado Libre, Juan aguilar",
           "horas": 443.3,
@@ -333,6 +312,27 @@
           "horas": 431.1,
           "fecha_orden": "2026-11-19 20:33",
           "fecha_despacho": "2026-12-07 19:42"
+        },
+        {
+          "so": "S317372",
+          "cliente": "Cliente Mercado Libre, Daniel Mendoza",
+          "horas": 429.4,
+          "fecha_orden": "2026-11-21 18:16",
+          "fecha_despacho": "2026-12-09 15:38"
+        },
+        {
+          "so": "S317175",
+          "cliente": "Cliente Mercado Libre, Ana Karen Sandoval Montecinos",
+          "horas": 422.3,
+          "fecha_orden": "2026-11-20 21:44",
+          "fecha_despacho": "2026-12-08 12:01"
+        },
+        {
+          "so": "S317342",
+          "cliente": "Cliente Mercado Libre, Marjorie fuentes",
+          "horas": 404.1,
+          "fecha_orden": "2026-11-21 15:55",
+          "fecha_despacho": "2026-12-08 12:01"
         }
       ],
       "error": null
@@ -346,59 +346,29 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 16269,
+      "lineas": 16351,
       "mes": "2026-12",
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 692,
-      "outgoing": 28982,
-      "internal": 20326,
+      "incoming": 701,
+      "outgoing": 29032,
+      "internal": 20267,
       "total": 50000,
       "error": null
     },
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "Relacional Consultoría Estratégica LTDA.",
-          "total": 15,
-          "tarde": 15,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Lokal SpA",
-          "total": 11,
-          "tarde": 11,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
-          "total": 5,
-          "tarde": 5,
+          "cliente": "Yohana Alejandra Grisman Colmenares",
+          "total": 4,
+          "tarde": 4,
           "on_time_pct": 0.0
         },
         {
           "cliente": "Sawa SPA",
-          "total": 91,
-          "tarde": 91,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Celmedia Fidelizacion SPA",
-          "total": 25,
-          "tarde": 25,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Global Reward Solutions",
-          "total": 44,
-          "tarde": 44,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Yohana Alejandra Grisman Colmenares",
-          "total": 4,
-          "tarde": 4,
+          "total": 87,
+          "tarde": 87,
           "on_time_pct": 0.0
         },
         {
@@ -408,9 +378,39 @@
           "on_time_pct": 0.0
         },
         {
+          "cliente": "Relacional Consultoría Estratégica LTDA.",
+          "total": 11,
+          "tarde": 11,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Celmedia Fidelizacion SPA",
+          "total": 23,
+          "tarde": 23,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Lokal SpA",
+          "total": 9,
+          "tarde": 9,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
+          "total": 3,
+          "tarde": 3,
+          "on_time_pct": 0.0
+        },
+        {
           "cliente": "Gluky Group SPA",
           "total": 4,
           "tarde": 4,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Global Reward Solutions",
+          "total": 42,
+          "tarde": 42,
           "on_time_pct": 0.0
         },
         {
@@ -427,15 +427,9 @@
         },
         {
           "cliente": "Cliente Mercado Libre",
-          "total": 10,
-          "tarde": 9,
-          "on_time_pct": 0.1
-        },
-        {
-          "cliente": "Comercial ECCSA S A",
-          "total": 3,
-          "tarde": 2,
-          "on_time_pct": 0.3333333333333333
+          "total": 6,
+          "tarde": 5,
+          "on_time_pct": 0.16666666666666666
         },
         {
           "cliente": "Shenzhen Topwill Electronic Co. Ltd",
@@ -445,6 +439,12 @@
         },
         {
           "cliente": "All In Marketing Spa",
+          "total": 4,
+          "tarde": 0,
+          "on_time_pct": 1.0
+        },
+        {
+          "cliente": "Urban Products SpA",
           "total": 4,
           "tarde": 0,
           "on_time_pct": 1.0
@@ -3638,9 +3638,9 @@
         {
           "CURIER": "HOME DELIVERY CORP",
           "n_pedidos": 2014,
-          "ns_courier_pct": 99.8,
-          "ns_empresa_pct": 98.8,
-          "otif_total_pct": 98.3
+          "ns_courier_pct": 100.0,
+          "ns_empresa_pct": 99.5,
+          "otif_total_pct": 99.0
         },
         {
           "CURIER": "COLECTA",
@@ -3654,7 +3654,7 @@
           "n_pedidos": 1181,
           "ns_courier_pct": 76.4,
           "ns_empresa_pct": 98.4,
-          "otif_total_pct": 74.5
+          "otif_total_pct": 74.8
         },
         {
           "CURIER": "STARKEN",
@@ -4133,10 +4133,10 @@
           "hasta": "2025-12-25"
         },
         "n_ordenes": 54892,
-        "n_empresa_ok": 49543,
-        "n_courier_ok": 48626,
-        "n_otif_ok": 45410,
-        "ns_empresa_pct": 90.3,
+        "n_empresa_ok": 49522,
+        "n_courier_ok": 48610,
+        "n_otif_ok": 45395,
+        "ns_empresa_pct": 90.2,
         "ns_courier_pct": 88.6,
         "otif_total_pct": 82.7,
         "trend": [
@@ -4206,9 +4206,9 @@
             "anio": 2025,
             "label_corto": "12/25",
             "n_ordenes": 12172,
-            "ns_empresa_pct": 86.2,
-            "ns_courier_pct": 79.1,
-            "otif_total_pct": 72.8
+            "ns_empresa_pct": 86.1,
+            "ns_courier_pct": 79.0,
+            "otif_total_pct": 72.7
           }
         ],
         "por_courier": [
@@ -4232,9 +4232,9 @@
             "CURIER": "HOME DELIVERY CORP",
             "n_pedidos": 10721,
             "pct_volumen": 19.7,
-            "ns_courier_pct": 95.7,
-            "otif_total_pct": 95.5,
-            "ns_empresa_pct": 95.6
+            "ns_courier_pct": 95.6,
+            "otif_total_pct": 95.4,
+            "ns_empresa_pct": 95.5
           },
           {
             "CURIER": "WELIVERY",
@@ -4266,7 +4266,7 @@
             "pct_volumen": 5.2,
             "ns_courier_pct": 82.3,
             "otif_total_pct": 80.9,
-            "ns_empresa_pct": 95.6
+            "ns_empresa_pct": 95.5
           },
           {
             "CURIER": "COLECTA 1",
@@ -4354,9 +4354,9 @@
             "CANAL": "FALABELLA",
             "n_pedidos": 15007,
             "pct_volumen": 27.3,
-            "ns_empresa_pct": 94.6,
-            "ns_courier_pct": 92.2,
-            "otif_total_pct": 91.9
+            "ns_empresa_pct": 94.4,
+            "ns_courier_pct": 92.1,
+            "otif_total_pct": 91.8
           },
           {
             "CANAL": "ML",
@@ -4576,17 +4576,17 @@
       {
         "MES": "2025-11",
         "n_pedidos": 7378,
-        "n_medidos": 7093,
-        "emp_ok": 6421,
-        "cou_ok": 6296,
-        "tot_ok": 5833,
-        "n_med_cou": 7084,
-        "otif_empresa": 0.9052587057662485,
-        "otif_courier": 0.8887634105025409,
-        "otif_total": 0.8223600733117158,
-        "otif_empresa_pct": 90.5,
+        "n_medidos": 7060,
+        "emp_ok": 6400,
+        "cou_ok": 6280,
+        "tot_ok": 5818,
+        "n_med_cou": 7065,
+        "otif_empresa": 0.9065155807365439,
+        "otif_courier": 0.8888888888888888,
+        "otif_total": 0.8240793201133144,
+        "otif_empresa_pct": 90.7,
         "otif_courier_pct": 88.9,
-        "otif_total_pct": 82.2
+        "otif_total_pct": 82.4
       },
       {
         "MES": "2025-12",
@@ -8733,42 +8733,49 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.04465,
+      "valor": 0.045,
       "total_pickings": 20000,
-      "on_time": 895,
-      "on_time_pct": 0.04475,
+      "on_time": 902,
+      "on_time_pct": 0.0451,
       "in_full": 19990,
       "in_full_pct": 0.9995,
-      "both": 893,
+      "both": 900,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06609195402298851,
-      "total_pickings": 348,
-      "on_time": 25,
-      "on_time_pct": 0.07183908045977011,
-      "in_full": 340,
-      "in_full_pct": 0.9770114942528736,
-      "both": 23,
+      "valor": 0.06918238993710692,
+      "total_pickings": 318,
+      "on_time": 24,
+      "on_time_pct": 0.07547169811320754,
+      "in_full": 310,
+      "in_full_pct": 0.9748427672955975,
+      "both": 22,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997090168406504,
-      "ok": 27485,
-      "total": 27493,
+      "valor": 0.999698534122169,
+      "ok": 26529,
+      "total": 26537,
       "errores": 8,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.383343306090679,
+      "valor": 2.3833440358046314,
       "n_recepciones": 1142,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/01989",
+          "proveedor": "Cliente Mercado Libre, pamela saavedra mejias",
+          "horas": 0.0,
+          "scheduled": "2026-12-17 01:30",
+          "done": "2026-12-17 01:30"
+        },
         {
           "picking": "CA1/RET/01988",
           "proveedor": "Lhotse Store, María Kaulen",
@@ -8901,13 +8908,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-16 16:12",
           "done": "2026-12-16 16:12"
-        },
-        {
-          "picking": "CA1/IN/01131",
-          "proveedor": "Celiv Spa",
-          "horas": -44.2,
-          "scheduled": "2026-12-18 12:19",
-          "done": "2026-12-16 16:09"
         }
       ],
       "error": null
