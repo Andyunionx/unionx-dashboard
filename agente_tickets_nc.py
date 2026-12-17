@@ -717,6 +717,13 @@ for oc, cs in por_oc.items():
     if problema:
         marcas["revisar"] += [(i, problema) for i in tids]
         continue
+    # Boleta en $0 para los productos del ticket (Andrés, 16-dic; OC 23615 / BEL 611294): no hay monto que
+    # acreditar. Antes la NC se creaba, quedaba en $0 tras la poda y no se posteaba: cada hora un borrador $0
+    # y el ticket alternando entre «revisar» y «nc_previa». Queda en revisar, sin NC ni devolución de inventario.
+    if sum(por_prod[p]["price_unit"] * q for p, q in lineas.items()) <= 0:
+        marcas["revisar"] += [(i, f"boleta {bol['name']} en $0 para los productos del ticket: no hay monto que "
+                                  "acreditar con NC (revisar a mano)") for i in tids]
+        continue
     total_flag = (set(lineas) == set(cant_bol)) and all(lineas[p] == cant_bol[p] for p in lineas)
     frecep = min((c["frecep"] for c in cs if c["frecep"]), default=None)
     if frecep and str(frecep)[:7] == f"{HOY:%Y-%m}":
@@ -1320,7 +1327,12 @@ for a in acciones[:MAX_NC_POR_CORRIDA]:
            {"ref": f"{nc.get('ref') or ''} {TAG} {','.join('#'+str(r) for r in a['trefs'])}]".strip()})
         chk = ex("account.move", "read", [nc["id"]], fields=["amount_total"])[0]
         if chk["amount_total"] <= 0:
-            raise Exception("NC quedó en $0 tras la poda — no se postea")
+            # No dejar el borrador $0 (Andrés, 16-dic): nunca se posteó, no tiene efecto fiscal.
+            try:
+                ex("account.move", "unlink", [nc["id"]])
+            except Exception:
+                pass
+            raise Exception("NC quedó en $0 tras la poda — no se postea (borrador eliminado)")
         ex("account.move", "action_post", [nc["id"]])
         nc_name = ex("account.move", "read", [nc["id"]], fields=["name"])[0]["name"]
         if ret:
