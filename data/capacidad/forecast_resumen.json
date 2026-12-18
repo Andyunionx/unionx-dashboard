@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-18T00:00:42.928923",
+  "generado_en": "2026-12-18T04:18:42.805588",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -14,7 +14,7 @@
     "posiciones_ocupadas_hoy": 616,
     "posiciones_libres_hoy": 762,
     "pct_ocupacion_hoy": 44.7,
-    "m3_stock_calculado": 711.5
+    "m3_stock_calculado": 711.1
   },
   "pico_proyectado": {
     "fecha": "2026-12-18",
@@ -23,7 +23,7 @@
   },
   "minimo_proyectado": {
     "fecha": "2027-02-15",
-    "posiciones_ocupadas": 464.6,
+    "posiciones_ocupadas": 464.7,
     "pct_ocupacion": 33.7
   },
   "primer_critico": null,
@@ -72,7 +72,7 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 151.4,
+  "pallets_total_salientes_horizonte": 151.3,
   "m3_total_entrante_horizonte": 71.3,
   "m3_total_saliente_horizonte": 181.6,
   "salidas_debug": {
@@ -81,9 +81,9 @@
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 62246.0,
-    "demanda_cumplida_unidades": 16651.0,
-    "demanda_no_cubierta_unidades_total": 45595.0,
-    "pct_demanda_cumplida": 26.8,
+    "demanda_cumplida_unidades": 16639.0,
+    "demanda_no_cubierta_unidades_total": 45607.0,
+    "pct_demanda_cumplida": 26.7,
     "sku_sin_match_stock_count": 47,
     "top_no_cubiertos": [
       {
@@ -93,7 +93,7 @@
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 12307.0,
+        "unid_no_cubiertas": 12308.0,
         "sin_match_stock": true
       },
       {
@@ -128,7 +128,7 @@
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 410.0,
+        "unid_no_cubiertas": 411.0,
         "sin_match_stock": true
       },
       {
@@ -148,7 +148,7 @@
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 177.0,
+        "unid_no_cubiertas": 180.0,
         "sin_match_stock": true
       },
       {
@@ -168,7 +168,7 @@
       },
       {
         "sku": "1660857800718",
-        "unid_no_cubiertas": 155.0,
+        "unid_no_cubiertas": 156.0,
         "sin_match_stock": true
       },
       {
@@ -182,8 +182,8 @@
         "sin_match_stock": true
       },
       {
-        "sku": "SIMBACOHA-55",
-        "unid_no_cubiertas": 147.0,
+        "sku": "DYNTALSPER",
+        "unid_no_cubiertas": 148.0,
         "sin_match_stock": true
       }
     ],
