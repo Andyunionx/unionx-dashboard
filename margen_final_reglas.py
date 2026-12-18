@@ -260,7 +260,8 @@ def _reversa_devoluciones(df: pd.DataFrame, base: pd.Series, ref: pd.DataFrame) 
 
 def _sacar_envio_del_reparto(df: pd.DataFrame, base: pd.Series) -> float:
     """Costos que quedaron en líneas Delivery_* → a los productos del mismo pedido,
-    en proporción a su venta neta. Si el pedido no tiene productos, se quedan."""
+    en proporción a su venta neta. Si el pedido no tiene productos, se quedan. La comisión va solo a productos del
+    mismo canal que la línea de envío (18-dic-2026)."""
     env = base & df['sku'].astype(str).str.startswith('Delivery')
     costo = df[['comision', 'logistica', 'marketing']].abs().sum(axis=1) > 0
     env_c = env & costo
@@ -278,7 +279,19 @@ def _sacar_envio_del_reparto(df: pd.DataFrame, base: pd.Series) -> float:
     ec = env_c.copy(); ec[env_c] = tiene_prod.values
     # el descuento del despacho cobrado al cliente (_envio_cobrado) se queda en su línea
     fija = ec & df['fuente_comision'].astype(str).str.contains(ETIQ_ENVIO, regex=False)
-    for c in ('comision', 'logistica', 'marketing'):
+    # Comisión (18-dic-2026): la que quedó en la línea de envío es del canal de esa línea (pasarela de la web) → solo a
+    # productos del MISMO canal; si el pedido no tiene productos de ese canal, se queda en el envío. Antes pasaba también
+    # a las filas CMR del canje y la comisión CMR del RAW quedaba sobre la de la Base (dic-2026 al 17: +$5.171).
+    keyc = key + '|' + df['canal'].astype(str)
+    pmc = pm & keyc.isin(set(keyc[ec]))
+    ecc = ec & keyc.isin(set(keyc[pmc]))
+    if pmc.any():
+        wc = df.loc[pmc, 'venta_neta'] / df.loc[pmc].groupby(keyc[pmc])['venta_neta'].transform('sum')
+        tot = df.loc[ecc].groupby(keyc[ecc])['comision'].sum()
+        df.loc[pmc, 'comision'] = df.loc[pmc, 'comision'] + keyc[pmc].map(tot).fillna(0) * wc
+        movido += float(df.loc[ecc, 'comision'].abs().sum())
+        df.loc[ecc, 'comision'] = 0.0
+    for c in ('logistica', 'marketing'):
         ecc = ec & ~fija if c == 'logistica' else ec
         tot = df.loc[ecc].groupby(key[ecc])[c].sum()
         df.loc[pm, c] = df.loc[pm, c] + key[pm].map(tot).fillna(0) * w
