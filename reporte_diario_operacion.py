@@ -68,6 +68,10 @@ def get_odoo():
 def clasificar_wms(ptn, code, lo, ld):
     """Categoría WMS del movimiento según el trabajo real del equipo."""
     ptn, lo, ld = ptn or "", lo or "", ld or ""
+    # Traslado a Loginsa (mudanza al operador logístico, dic-2026): no es entrega a cliente ni
+    # preparación del equipo. Línea aparte; fuera de entregas, picking y productividad.
+    if "Loginsa" in ptn:
+        return "traslado_loginsa" if code == "outgoing" else "recepcion_loginsa"
     car = "Carrascal" in ptn
     res = "Reserva Stock" in ptn
     ff = "Fulfillment" in ptn
@@ -241,6 +245,8 @@ def main():
     ajustes = defaultdict(float)
     # comp4: flujo de stock por bodega
     flujo = defaultdict(lambda: {"in": 0.0, "out": 0.0})
+    # traslado a Loginsa (línea aparte; no es entrega ni preparación del equipo)
+    loginsa = defaultdict(lambda: {"uds": 0.0, "trasl": set()})
 
     for m in moves:
         q = m.get("product_uom_qty") or 0.0
@@ -280,6 +286,12 @@ def main():
             recep[(mk, sku, nm)] += q
             recep_tipo["Devolución (RET)" if "/RET/" in (pk.get("name") or "") else "Compra (IN)"] += q
 
+        # traslado a Loginsa: su propia línea; no entra a entregas ni a preparación
+        if cat in ("traslado_loginsa", "recepcion_loginsa"):
+            loginsa[cat]["uds"] += q
+            loginsa[cat]["trasl"].add((m.get("picking_id") or [None])[0])
+            continue
+
         # comp1 entregas (outgoing a cliente) + preparación equipo
         if code == "outgoing":
             mod = modalidad(cat, tn)
@@ -305,7 +317,7 @@ def main():
                            "resp": resp, "uds": s.get("scrap_qty") or 0.0})
 
     # ---- salida HTML ----
-    html = _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap_rows, flujo)
+    html = _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap_rows, flujo, loginsa)
     out = OUT_DIR / f"reporte_diario_op_{d}.html"
     out.write_text(html, encoding="utf-8")
     print(f"\nHTML guardado: {out.relative_to(PROJECT_ROOT)}", flush=True)
@@ -342,6 +354,8 @@ def main():
     print(f"\n--- RESUMEN {d} ---")
     print(f"  Entregas: {tot_ent_ped} pedidos · {tot_ent_uds:,.0f} uds")
     print(f"  Preparación equipo: " + " · ".join(f"{k} {v:,.0f}" for k, v in sorted(prep_cat.items())))
+    if loginsa:
+        print("  Traslado a Loginsa: " + " · ".join(f"{k} {v['uds']:,.0f} uds en {len(v['trasl'])} traslados" for k, v in sorted(loginsa.items())))
     print(f"  Recepciones: {sum(recep.values()):,.0f} uds ({len(recep)} productos)")
     print(f"  Ajustes: {sum(ajustes.values()):+,.0f} uds netos ({len(ajustes)} productos) · Merma {sum(r['uds'] for r in scrap_rows):,.0f} ({len(scrap_rows)} scraps)")
     print(f"  Bodegas con flujo: {len([w for w,v in flujo.items() if v['in'] or v['out']])}")
@@ -362,7 +376,7 @@ def _fmt(x):
     return f"{x:,.0f}".replace(",", ".")
 
 
-def _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap, flujo):
+def _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap, flujo, loginsa=None):
     css = """
     body{font-family:'Segoe UI',Arial,sans-serif;color:#1a2332;margin:0;background:#f4f6f9;padding:24px}
     .wrap{max-width:960px;margin:0 auto}
@@ -391,6 +405,17 @@ def _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap, flujo):
     <div class="kpi"><b>{sum(ajustes.values()):+,.0f}</b><span>AJUSTE NETO (uds)</span></div>
     <div class="kpi"><b>{_fmt(sum(r['uds'] for r in scrap))}</b><span>MERMA (uds)</span></div>
     """.replace(",", ".")
+    loginsa = loginsa or {}
+    sal_lg = loginsa.get("traslado_loginsa", {"uds": 0.0, "trasl": set()})
+    rec_lg = loginsa.get("recepcion_loginsa", {"uds": 0.0, "trasl": set()})
+    slog = ""
+    if sal_lg["uds"] or rec_lg["uds"]:
+        kpis += f'<div class="kpi"><b>{_fmt(sal_lg["uds"])}</b><span>UDS TRASLADADAS A LOGINSA</span></div>'
+        rows_l = [["Salida de CA1 a Loginsa (Traslado a Loginsa)", _fmt(len(sal_lg["trasl"])), _fmt(sal_lg["uds"])],
+                  ["Recibido por Loginsa según acta (Recepción Loginsa)", _fmt(len(rec_lg["trasl"])), _fmt(rec_lg["uds"])]]
+        slog = ("<h2>1c · Traslado a Loginsa</h2>" + _tbl(rows_l, ["Movimiento", "Traslados", "Unidades"], ["left", "right", "right"])
+                + '<div class="note">Mudanza del inventario al operador logístico: no es entrega a cliente ni preparación del equipo, '
+                  'por eso no suma en las secciones 1 y 1b.</div>')
 
     # comp1: entregas por canal x modalidad x linea
     rows1 = []
@@ -455,6 +480,7 @@ def _render(d, entregas, prep_cat, recep, recep_tipo, ajustes, scrap, flujo):
     <div class="note">Modalidad: Fulfillment = despacho desde bodega del marketplace · B2B = Corporativo/Distribución · B2C = resto.</div>
     <h2>1b · Volumen operacional por categoría WMS</h2>{tprep}
     <div class="note">La entrega CA1 ≈ preparación real del equipo: la mayoría de pedidos se pican en un solo paso (no generan un "Picking CA1" separado, por eso ese número es menor).</div>
+    {slog}
     <h2>2 · Unidades recepcionadas por marca y producto</h2>
     <div class="note">{rtipo}</div>{t2}
     <h2>3 · Unidades ajustadas por marca y producto</h2>

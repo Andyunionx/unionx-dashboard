@@ -38,6 +38,10 @@ _ENT_EQUIPO_CATS = ("entrega_ca1", "reposicion_fulfillment", "entrega_reserva")
 def _clasificar_wms(ptn, code, lo, ld):
     """Mirror de extract_volumen_inventario._clasificar_wms (ver taxonomía)."""
     ptn = ptn or ""; lo = lo or ""; ld = ld or ""
+    # Traslado a Loginsa (mudanza al operador logístico, dic-2026): no es entrega a cliente ni
+    # preparación del equipo. Línea aparte; fuera de entregas, picking y productividad.
+    if "Loginsa" in ptn:
+        return "traslado_loginsa" if code == "outgoing" else "recepcion_loginsa"
     car = "Carrascal" in ptn
     res = "Reserva Stock" in ptn
     ff = "Fulfillment" in ptn
