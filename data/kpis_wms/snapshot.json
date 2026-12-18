@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-12-17T19:34:11.369524",
+  "generado_en": "2026-12-18T09:15:08.485971",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.04505,
+      "valor": 0.04375,
       "total_pickings": 20000,
-      "on_time": 903,
-      "on_time_pct": 0.04515,
+      "on_time": 877,
+      "on_time_pct": 0.04385,
       "in_full": 19990,
       "in_full_pct": 0.9995,
-      "both": 901,
+      "both": 875,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06832298136645963,
-      "total_pickings": 322,
+      "valor": 0.06853582554517133,
+      "total_pickings": 321,
       "on_time": 24,
-      "on_time_pct": 0.07453416149068323,
-      "in_full": 313,
-      "in_full_pct": 0.9720496894409938,
+      "on_time_pct": 0.07476635514018691,
+      "in_full": 312,
+      "in_full_pct": 0.9719626168224299,
       "both": 22,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997027016983165,
-      "ok": 26901,
-      "total": 26909,
+      "valor": 0.9997017596182524,
+      "ok": 26816,
+      "total": 26824,
       "errores": 8,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.900235506338628,
+      "valor": 0.8857543718995841,
       "total_so": 20000,
       "total_con_pickings": 19957,
-      "cumplidos": 17966,
-      "parciales": 20,
-      "sin_iniciar": 1971,
+      "cumplidos": 17677,
+      "parciales": 18,
+      "sin_iniciar": 2262,
       "error": null
     },
     "oct_30d": {
-      "valor": 28.72970665253011,
-      "n_orders": 19964,
+      "valor": 28.850074191861015,
+      "n_orders": 19967,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 18.896944444444443,
+      "mediana_h": 19.155,
       "detalle": [
         {
           "so": "S314045",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 16725,
+      "lineas": 16900,
       "mes": "2026-12",
       "error": null
     },
@@ -4756,14 +4756,14 @@
       {
         "MES": "2026-11",
         "n_pedidos": 9094,
-        "n_medidos": 8757,
+        "n_medidos": 8758,
         "emp_ok": 8268,
         "cou_ok": 7896,
         "tot_ok": 7499,
-        "n_med_cou": 8757,
-        "otif_empresa": 0.9441589585474478,
-        "otif_courier": 0.9016786570743405,
-        "otif_total": 0.8563434966312664,
+        "n_med_cou": 8758,
+        "otif_empresa": 0.9440511532313314,
+        "otif_courier": 0.9015757022151176,
+        "otif_total": 0.8562457182005024,
         "otif_empresa_pct": 94.4,
         "otif_courier_pct": 90.2,
         "otif_total_pct": 85.6
@@ -4801,10 +4801,10 @@
       },
       "2026-11": {
         "n_pedidos": 9094,
-        "n_medidos": 8757,
-        "otif_empresa_pct": 0.9441589585474478,
-        "otif_courier_pct": 0.9016786570743405,
-        "otif_total_pct": 0.8563434966312664,
+        "n_medidos": 8758,
+        "otif_empresa_pct": 0.9440511532313314,
+        "otif_courier_pct": 0.9015757022151176,
+        "otif_total_pct": 0.8562457182005024,
         "n_empresa_ok": 8268,
         "n_courier_ok": 7896,
         "n_otif_ok": 7499,
@@ -4933,16 +4933,16 @@
         {
           "CLIENTE": "FALABELLA HDC",
           "n_pedidos": 1056,
-          "n_medidos": 988,
+          "n_medidos": 989,
           "emp_ok": 988,
           "cou_ok": 957,
           "tot_ok": 957,
-          "otif_empresa": 1.0,
-          "otif_courier": 0.9686234817813765,
-          "otif_total": 0.9686234817813765,
-          "otif_empresa_pct": 100.0,
-          "otif_courier_pct": 96.9,
-          "otif_total_pct": 96.9
+          "otif_empresa": 0.9989888776541962,
+          "otif_courier": 0.967644084934277,
+          "otif_total": 0.967644084934277,
+          "otif_empresa_pct": 99.9,
+          "otif_courier_pct": 96.8,
+          "otif_total_pct": 96.8
         },
         {
           "CLIENTE": "KITCHEN",
@@ -8733,31 +8733,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.04505,
+      "valor": 0.04375,
       "total_pickings": 20000,
-      "on_time": 903,
-      "on_time_pct": 0.04515,
+      "on_time": 877,
+      "on_time_pct": 0.04385,
       "in_full": 19990,
       "in_full_pct": 0.9995,
-      "both": 901,
+      "both": 875,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06832298136645963,
-      "total_pickings": 322,
+      "valor": 0.06853582554517133,
+      "total_pickings": 321,
       "on_time": 24,
-      "on_time_pct": 0.07453416149068323,
-      "in_full": 313,
-      "in_full_pct": 0.9720496894409938,
+      "on_time_pct": 0.07476635514018691,
+      "in_full": 312,
+      "in_full_pct": 0.9719626168224299,
       "both": 22,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997027016983165,
-      "ok": 26901,
-      "total": 26909,
+      "valor": 0.9997017596182524,
+      "ok": 26816,
+      "total": 26824,
       "errores": 8,
       "error": null
     }
