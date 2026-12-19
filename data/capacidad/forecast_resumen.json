@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-18T17:04:25.178476",
+  "generado_en": "2026-12-19T03:01:15.782025",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -14,17 +14,17 @@
     "posiciones_ocupadas_hoy": 626,
     "posiciones_libres_hoy": 752,
     "pct_ocupacion_hoy": 45.4,
-    "m3_stock_calculado": 694.4
+    "m3_stock_calculado": 692.9
   },
   "pico_proyectado": {
-    "fecha": "2026-12-18",
-    "posiciones_ocupadas": 616.9,
-    "pct_ocupacion": 44.8
+    "fecha": "2026-12-19",
+    "posiciones_ocupadas": 621.4,
+    "pct_ocupacion": 45.1
   },
   "minimo_proyectado": {
     "fecha": "2027-02-15",
-    "posiciones_ocupadas": 477.6,
-    "pct_ocupacion": 34.7
+    "posiciones_ocupadas": 487.0,
+    "pct_ocupacion": 35.3
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,23 +72,23 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 148.4,
+  "pallets_total_salientes_horizonte": 148.1,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 178.1,
+  "m3_total_saliente_horizonte": 177.7,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 787,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 62246.0,
-    "demanda_cumplida_unidades": 16084.0,
-    "demanda_no_cubierta_unidades_total": 46162.0,
+    "demanda_cumplida_unidades": 16049.0,
+    "demanda_no_cubierta_unidades_total": 46197.0,
     "pct_demanda_cumplida": 25.8,
     "sku_sin_match_stock_count": 48,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 19199.0,
+        "unid_no_cubiertas": 19200.0,
         "sin_match_stock": true
       },
       {
@@ -133,12 +133,12 @@
       },
       {
         "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 414.0,
+        "unid_no_cubiertas": 418.0,
         "sin_match_stock": true
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 257.0,
+        "unid_no_cubiertas": 267.0,
         "sin_match_stock": true
       },
       {
