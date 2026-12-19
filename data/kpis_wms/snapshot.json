@@ -1,40 +1,82 @@
 {
-  "generado_en": "2026-12-18T19:33:38.406115",
+  "generado_en": "2026-12-19T08:57:15.219949",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0436,
+      "valor": 0.0426,
       "total_pickings": 20000,
-      "on_time": 874,
-      "on_time_pct": 0.0437,
-      "in_full": 19990,
-      "in_full_pct": 0.9995,
-      "both": 872,
+      "on_time": 855,
+      "on_time_pct": 0.04275,
+      "in_full": 19989,
+      "in_full_pct": 0.99945,
+      "both": 852,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.05913978494623656,
-      "total_pickings": 372,
-      "on_time": 24,
-      "on_time_pct": 0.06451612903225806,
-      "in_full": 363,
-      "in_full_pct": 0.9758064516129032,
-      "both": 22,
+      "valor": 0.058823529411764705,
+      "total_pickings": 357,
+      "on_time": 23,
+      "on_time_pct": 0.06442577030812324,
+      "in_full": 348,
+      "in_full_pct": 0.9747899159663865,
+      "both": 21,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997160603371783,
-      "ok": 28167,
-      "total": 28175,
+      "valor": 0.9997126746399454,
+      "ok": 27835,
+      "total": 27843,
       "errores": 8,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.326338319088319,
-      "n_recepciones": 1170,
+      "valor": 2.3144749149659867,
+      "n_recepciones": 1176,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02015",
+          "proveedor": "Cliente Falabella Fcom, Lorena Raquel Arancibia Miquel",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02016",
+          "proveedor": "Cliente Ripley, Constanza Melgarejo",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02017",
+          "proveedor": "Lhotse Store, Darla Consterla",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02018",
+          "proveedor": "Cliente Falabella Fcom, Danae Núñez Roman",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02013",
+          "proveedor": "Cliente Mercado Libre, Carolina catalan",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:11"
+        },
+        {
+          "picking": "CA1/RET/02014",
+          "proveedor": "Cliente Mercado Libre, luis figueroa alarcon",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:11"
+        },
         {
           "picking": "CA1/RET/02010",
           "proveedor": "Cliente Mercado Libre, Eva Navarro aburto",
@@ -132,67 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-17 14:12",
           "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02000",
-          "proveedor": "Cliente Mercado Libre, Macarena Lara",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02001",
-          "proveedor": "Cliente Mercado Libre, María Claudia Ferrari Coronado",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02002",
-          "proveedor": "Cliente Falabella Fcom, Vanessa Teperman Urra",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/01998",
-          "proveedor": "Cliente Falabella Fcom, Carmen Besa Vergara",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:12",
-          "done": "2026-12-17 14:12"
-        },
-        {
-          "picking": "CA1/RET/01995",
-          "proveedor": "Cliente Mercado Libre, Barbara Perez Marquez",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 13:13",
-          "done": "2026-12-17 13:13"
-        },
-        {
-          "picking": "CA1/RET/01996",
-          "proveedor": "Cliente Falabella Fcom, Patricio Hernandez",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 13:13",
-          "done": "2026-12-17 13:13"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.9098972688549236,
+      "valor": 0.8933152936460212,
       "total_so": 20000,
-      "total_con_pickings": 19955,
-      "cumplidos": 18157,
+      "total_con_pickings": 19956,
+      "cumplidos": 17827,
       "parciales": 21,
-      "sin_iniciar": 1777,
+      "sin_iniciar": 2108,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.259342182152103,
+      "valor": 29.426462893396778,
       "n_orders": 19965,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.17222222222222,
+      "mediana_h": 19.1775,
       "detalle": [
         {
           "so": "S314045",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 18252,
+      "lineas": 18397,
       "mes": "2026-12",
       "error": null
     },
@@ -360,27 +360,21 @@
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "Yohana Alejandra Grisman Colmenares",
-          "total": 4,
-          "tarde": 4,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Sawa SPA",
-          "total": 115,
-          "tarde": 115,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "abc S.A.",
-          "total": 59,
-          "tarde": 59,
+          "total": 54,
+          "tarde": 54,
           "on_time_pct": 0.0
         },
         {
           "cliente": "Relacional Consultoría Estratégica LTDA.",
           "total": 11,
           "tarde": 11,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Sawa SPA",
+          "total": 108,
+          "tarde": 108,
           "on_time_pct": 0.0
         },
         {
@@ -405,6 +399,12 @@
           "cliente": "Gluky Group SPA",
           "total": 5,
           "tarde": 5,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Yohana Alejandra Grisman Colmenares",
+          "total": 3,
+          "tarde": 3,
           "on_time_pct": 0.0
         },
         {
@@ -4756,16 +4756,16 @@
       {
         "MES": "2026-11",
         "n_pedidos": 9094,
-        "n_medidos": 8758,
+        "n_medidos": 8759,
         "emp_ok": 8268,
         "cou_ok": 7896,
         "tot_ok": 7499,
-        "n_med_cou": 8758,
-        "otif_empresa": 0.9440511532313314,
-        "otif_courier": 0.9015757022151176,
-        "otif_total": 0.8562457182005024,
+        "n_med_cou": 8759,
+        "otif_empresa": 0.9439433725311108,
+        "otif_courier": 0.9014727708642539,
+        "otif_total": 0.8561479620961296,
         "otif_empresa_pct": 94.4,
-        "otif_courier_pct": 90.2,
+        "otif_courier_pct": 90.1,
         "otif_total_pct": 85.6
       },
       {
@@ -4801,10 +4801,10 @@
       },
       "2026-11": {
         "n_pedidos": 9094,
-        "n_medidos": 8758,
-        "otif_empresa_pct": 0.9440511532313314,
-        "otif_courier_pct": 0.9015757022151176,
-        "otif_total_pct": 0.8562457182005024,
+        "n_medidos": 8759,
+        "otif_empresa_pct": 0.9439433725311108,
+        "otif_courier_pct": 0.9014727708642539,
+        "otif_total_pct": 0.8561479620961296,
         "n_empresa_ok": 8268,
         "n_courier_ok": 7896,
         "n_otif_ok": 7499,
@@ -4933,16 +4933,16 @@
         {
           "CLIENTE": "FALABELLA HDC",
           "n_pedidos": 1056,
-          "n_medidos": 989,
+          "n_medidos": 990,
           "emp_ok": 988,
           "cou_ok": 957,
           "tot_ok": 957,
-          "otif_empresa": 0.9989888776541962,
-          "otif_courier": 0.967644084934277,
-          "otif_total": 0.967644084934277,
-          "otif_empresa_pct": 99.9,
-          "otif_courier_pct": 96.8,
-          "otif_total_pct": 96.8
+          "otif_empresa": 0.997979797979798,
+          "otif_courier": 0.9666666666666667,
+          "otif_total": 0.9666666666666667,
+          "otif_empresa_pct": 99.8,
+          "otif_courier_pct": 96.7,
+          "otif_total_pct": 96.7
         },
         {
           "CLIENTE": "KITCHEN",
@@ -8733,42 +8733,84 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0436,
+      "valor": 0.0426,
       "total_pickings": 20000,
-      "on_time": 874,
-      "on_time_pct": 0.0437,
-      "in_full": 19990,
-      "in_full_pct": 0.9995,
-      "both": 872,
+      "on_time": 855,
+      "on_time_pct": 0.04275,
+      "in_full": 19989,
+      "in_full_pct": 0.99945,
+      "both": 852,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.05913978494623656,
-      "total_pickings": 372,
-      "on_time": 24,
-      "on_time_pct": 0.06451612903225806,
-      "in_full": 363,
-      "in_full_pct": 0.9758064516129032,
-      "both": 22,
+      "valor": 0.058823529411764705,
+      "total_pickings": 357,
+      "on_time": 23,
+      "on_time_pct": 0.06442577030812324,
+      "in_full": 348,
+      "in_full_pct": 0.9747899159663865,
+      "both": 21,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997160603371783,
-      "ok": 28167,
-      "total": 28175,
+      "valor": 0.9997126746399454,
+      "ok": 27835,
+      "total": 27843,
       "errores": 8,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.326338319088319,
-      "n_recepciones": 1170,
+      "valor": 2.3144749149659867,
+      "n_recepciones": 1176,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02015",
+          "proveedor": "Cliente Falabella Fcom, Lorena Raquel Arancibia Miquel",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02016",
+          "proveedor": "Cliente Ripley, Constanza Melgarejo",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02017",
+          "proveedor": "Lhotse Store, Darla Consterla",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02018",
+          "proveedor": "Cliente Falabella Fcom, Danae Núñez Roman",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:12",
+          "done": "2026-12-18 21:12"
+        },
+        {
+          "picking": "CA1/RET/02013",
+          "proveedor": "Cliente Mercado Libre, Carolina catalan",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:11"
+        },
+        {
+          "picking": "CA1/RET/02014",
+          "proveedor": "Cliente Mercado Libre, luis figueroa alarcon",
+          "horas": 0.0,
+          "scheduled": "2026-12-18 21:11",
+          "done": "2026-12-18 21:11"
+        },
         {
           "picking": "CA1/RET/02010",
           "proveedor": "Cliente Mercado Libre, Eva Navarro aburto",
@@ -8866,48 +8908,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-17 14:12",
           "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02000",
-          "proveedor": "Cliente Mercado Libre, Macarena Lara",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02001",
-          "proveedor": "Cliente Mercado Libre, María Claudia Ferrari Coronado",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/02002",
-          "proveedor": "Cliente Falabella Fcom, Vanessa Teperman Urra",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:13",
-          "done": "2026-12-17 14:13"
-        },
-        {
-          "picking": "CA1/RET/01998",
-          "proveedor": "Cliente Falabella Fcom, Carmen Besa Vergara",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 14:12",
-          "done": "2026-12-17 14:12"
-        },
-        {
-          "picking": "CA1/RET/01995",
-          "proveedor": "Cliente Mercado Libre, Barbara Perez Marquez",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 13:13",
-          "done": "2026-12-17 13:13"
-        },
-        {
-          "picking": "CA1/RET/01996",
-          "proveedor": "Cliente Falabella Fcom, Patricio Hernandez",
-          "horas": 0.0,
-          "scheduled": "2026-12-17 13:13",
-          "done": "2026-12-17 13:13"
         }
       ],
       "error": null
