@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-20T09:04:46.324171",
+  "generado_en": "2026-12-20T19:07:44.878340",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
@@ -13,19 +13,19 @@
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06442577030812324,
-      "total_pickings": 357,
+      "valor": 0.06182795698924731,
+      "total_pickings": 372,
       "on_time": 25,
-      "on_time_pct": 0.0700280112044818,
-      "in_full": 349,
-      "in_full_pct": 0.9775910364145658,
+      "on_time_pct": 0.06720430107526881,
+      "in_full": 364,
+      "in_full_pct": 0.978494623655914,
       "both": 23,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997173344639955,
-      "ok": 28294,
-      "total": 28302,
+      "valor": 0.9997205240174672,
+      "ok": 28617,
+      "total": 28625,
       "errores": 8,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.8878865333533804,
+      "valor": 0.8785585404971933,
       "total_so": 20000,
-      "total_con_pickings": 19953,
-      "cumplidos": 17716,
+      "total_con_pickings": 19952,
+      "cumplidos": 17529,
       "parciales": 21,
-      "sin_iniciar": 2216,
+      "sin_iniciar": 2402,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.229290531517098,
+      "valor": 29.23708121883903,
       "n_orders": 19968,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.157222222222224,
+      "mediana_h": 19.161666666666665,
       "detalle": [
         {
           "so": "S314045",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 19444,
+      "lineas": 19769,
       "mes": "2026-12",
       "error": null
     },
@@ -367,8 +367,8 @@
         },
         {
           "cliente": "Sawa SPA",
-          "total": 108,
-          "tarde": 108,
+          "total": 123,
+          "tarde": 123,
           "on_time_pct": 0.0
         },
         {
@@ -8743,21 +8743,21 @@
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06442577030812324,
-      "total_pickings": 357,
+      "valor": 0.06182795698924731,
+      "total_pickings": 372,
       "on_time": 25,
-      "on_time_pct": 0.0700280112044818,
-      "in_full": 349,
-      "in_full_pct": 0.9775910364145658,
+      "on_time_pct": 0.06720430107526881,
+      "in_full": 364,
+      "in_full_pct": 0.978494623655914,
       "both": 23,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997173344639955,
-      "ok": 28294,
-      "total": 28302,
+      "valor": 0.9997205240174672,
+      "ok": 28617,
+      "total": 28625,
       "errores": 8,
       "error": null
     }
