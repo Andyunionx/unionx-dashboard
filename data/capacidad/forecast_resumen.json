@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-20T02:46:55.019058",
+  "generado_en": "2026-12-20T08:52:08.212110",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1378,
-    "posiciones_ocupadas_hoy": 619,
-    "posiciones_libres_hoy": 759,
-    "pct_ocupacion_hoy": 44.9,
-    "m3_stock_calculado": 682.6
+    "posiciones_ocupadas_hoy": 618,
+    "posiciones_libres_hoy": 760,
+    "pct_ocupacion_hoy": 44.8,
+    "m3_stock_calculado": 682.2
   },
   "pico_proyectado": {
     "fecha": "2026-12-20",
-    "posiciones_ocupadas": 610.5,
-    "pct_ocupacion": 44.3
+    "posiciones_ocupadas": 609.5,
+    "pct_ocupacion": 44.2
   },
   "minimo_proyectado": {
     "fecha": "2027-02-16",
-    "posiciones_ocupadas": 469.6,
-    "pct_ocupacion": 34.1
+    "posiciones_ocupadas": 468.7,
+    "pct_ocupacion": 34.0
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,17 +72,17 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 149.4,
+  "pallets_total_salientes_horizonte": 149.3,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 179.3,
+  "m3_total_saliente_horizonte": 179.2,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 786,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00594,
     "demanda_total_unidades_horizonte": 58134.0,
-    "demanda_cumplida_unidades": 16090.0,
-    "demanda_no_cubierta_unidades_total": 42044.0,
+    "demanda_cumplida_unidades": 16083.0,
+    "demanda_no_cubierta_unidades_total": 42051.0,
     "pct_demanda_cumplida": 27.7,
     "sku_sin_match_stock_count": 49,
     "top_no_cubiertos": [
@@ -138,7 +138,7 @@
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 309.0,
+        "unid_no_cubiertas": 311.0,
         "sin_match_stock": true
       },
       {
