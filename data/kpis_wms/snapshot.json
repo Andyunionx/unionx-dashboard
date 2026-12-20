@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-12-19T19:00:48.964755",
+  "generado_en": "2026-12-20T09:04:46.324171",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0426,
+      "valor": 0.0424,
       "total_pickings": 20000,
-      "on_time": 855,
-      "on_time_pct": 0.04275,
-      "in_full": 19989,
-      "in_full_pct": 0.99945,
-      "both": 852,
+      "on_time": 851,
+      "on_time_pct": 0.04255,
+      "in_full": 19991,
+      "in_full_pct": 0.99955,
+      "both": 848,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.06233062330623306,
-      "total_pickings": 369,
+      "valor": 0.06442577030812324,
+      "total_pickings": 357,
       "on_time": 25,
-      "on_time_pct": 0.06775067750677506,
-      "in_full": 360,
-      "in_full_pct": 0.975609756097561,
+      "on_time_pct": 0.0700280112044818,
+      "in_full": 349,
+      "in_full_pct": 0.9775910364145658,
       "both": 23,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9997217004104919,
-      "ok": 28738,
-      "total": 28746,
+      "valor": 0.9997173344639955,
+      "ok": 28294,
+      "total": 28302,
       "errores": 8,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.907040841894262,
+      "valor": 0.8878865333533804,
       "total_so": 20000,
-      "total_con_pickings": 19955,
-      "cumplidos": 18100,
+      "total_con_pickings": 19953,
+      "cumplidos": 17716,
       "parciales": 21,
-      "sin_iniciar": 1834,
+      "sin_iniciar": 2216,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.445161407463058,
-      "n_orders": 19965,
+      "valor": 29.229290531517098,
+      "n_orders": 19968,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.178055555555556,
+      "mediana_h": 19.157222222222224,
       "detalle": [
         {
           "so": "S314045",
@@ -200,13 +200,6 @@
           "horas": 666.2,
           "fecha_orden": "2026-11-10 17:50",
           "fecha_despacho": "2026-12-08 12:01"
-        },
-        {
-          "so": "S308091",
-          "cliente": "Cliente Walmart, Daniela Campos Campos",
-          "horas": 659.6,
-          "fecha_orden": "2026-10-23 00:41",
-          "fecha_despacho": "2026-11-19 12:18"
         },
         {
           "so": "S314566",
@@ -333,6 +326,13 @@
           "horas": 436.0,
           "fecha_orden": "2026-11-27 15:00",
           "fecha_despacho": "2026-12-15 19:01"
+        },
+        {
+          "so": "S316508",
+          "cliente": "Comercializadora Rigan SpA, Oficina WAW",
+          "horas": 433.6,
+          "fecha_orden": "2026-11-19 18:13",
+          "fecha_despacho": "2026-12-07 19:52"
         }
       ],
       "error": null
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 19302,
+      "lineas": 19444,
       "mes": "2026-12",
       "error": null
     },
@@ -360,12 +360,6 @@
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "abc S.A.",
-          "total": 55,
-          "tarde": 55,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "Relacional Consultoría Estratégica LTDA.",
           "total": 11,
           "tarde": 11,
@@ -375,12 +369,6 @@
           "cliente": "Sawa SPA",
           "total": 108,
           "tarde": 108,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Lokal SpA",
-          "total": 10,
-          "tarde": 10,
           "on_time_pct": 0.0
         },
         {
@@ -399,6 +387,18 @@
           "cliente": "Yohana Alejandra Grisman Colmenares",
           "total": 3,
           "tarde": 3,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Lokal SpA",
+          "total": 9,
+          "tarde": 9,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "abc S.A.",
+          "total": 50,
+          "tarde": 50,
           "on_time_pct": 0.0
         },
         {
@@ -421,15 +421,15 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 30,
-          "tarde": 28,
-          "on_time_pct": 0.06666666666666667
+          "total": 28,
+          "tarde": 26,
+          "on_time_pct": 0.07142857142857142
         },
         {
           "cliente": "Cliente Mercado Libre",
-          "total": 6,
-          "tarde": 5,
-          "on_time_pct": 0.16666666666666666
+          "total": 4,
+          "tarde": 3,
+          "on_time_pct": 0.25
         },
         {
           "cliente": "Shenzhen Topwill Electronic Co. Ltd",
@@ -8733,31 +8733,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0426,
+      "valor": 0.0424,
       "total_pickings": 20000,
-      "on_time": 855,
-      "on_time_pct": 0.04275,
-      "in_full": 19989,
-      "in_full_pct": 0.99945,
-      "both": 852,
+      "on_time": 851,
+      "on_time_pct": 0.04255,
+      "in_full": 19991,
+      "in_full_pct": 0.99955,
+      "both": 848,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.06233062330623306,
-      "total_pickings": 369,
+      "valor": 0.06442577030812324,
+      "total_pickings": 357,
       "on_time": 25,
-      "on_time_pct": 0.06775067750677506,
-      "in_full": 360,
-      "in_full_pct": 0.975609756097561,
+      "on_time_pct": 0.0700280112044818,
+      "in_full": 349,
+      "in_full_pct": 0.9775910364145658,
       "both": 23,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9997217004104919,
-      "ok": 28738,
-      "total": 28746,
+      "valor": 0.9997173344639955,
+      "ok": 28294,
+      "total": 28302,
       "errores": 8,
       "error": null
     }
