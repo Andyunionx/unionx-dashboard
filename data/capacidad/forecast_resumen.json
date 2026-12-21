@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-21T00:02:18.264387",
+  "generado_en": "2026-12-21T09:54:02.361425",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -14,7 +14,7 @@
     "posiciones_ocupadas_hoy": 614,
     "posiciones_libres_hoy": 764,
     "pct_ocupacion_hoy": 44.6,
-    "m3_stock_calculado": 679.0
+    "m3_stock_calculado": 677.8
   },
   "pico_proyectado": {
     "fecha": "2026-12-21",
@@ -23,7 +23,7 @@
   },
   "minimo_proyectado": {
     "fecha": "2027-02-18",
-    "posiciones_ocupadas": 467.5,
+    "posiciones_ocupadas": 467.8,
     "pct_ocupacion": 33.9
   },
   "primer_critico": null,
@@ -72,17 +72,17 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 146.5,
+  "pallets_total_salientes_horizonte": 146.2,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 175.8,
+  "m3_total_saliente_horizonte": 175.5,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 786,
     "sku_fallback": 5,
     "fallback_vol_m3": 0.00594,
     "demanda_total_unidades_horizonte": 56104.0,
-    "demanda_cumplida_unidades": 15726.0,
-    "demanda_no_cubierta_unidades_total": 40378.0,
+    "demanda_cumplida_unidades": 15696.0,
+    "demanda_no_cubierta_unidades_total": 40408.0,
     "pct_demanda_cumplida": 28.0,
     "sku_sin_match_stock_count": 50,
     "top_no_cubiertos": [
@@ -138,7 +138,7 @@
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 331.0,
+        "unid_no_cubiertas": 339.0,
         "sin_match_stock": true
       },
       {
@@ -153,7 +153,7 @@
       },
       {
         "sku": "DYNTALSPER",
-        "unid_no_cubiertas": 170.0,
+        "unid_no_cubiertas": 171.0,
         "sin_match_stock": true
       },
       {
@@ -173,7 +173,7 @@
       },
       {
         "sku": "SIMCUROM-30",
-        "unid_no_cubiertas": 142.0,
+        "unid_no_cubiertas": 144.0,
         "sin_match_stock": true
       },
       {
