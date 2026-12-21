@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-21T09:54:02.361425",
+  "generado_en": "2026-12-21T20:34:10.641069",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1378,
-    "posiciones_ocupadas_hoy": 614,
-    "posiciones_libres_hoy": 764,
-    "pct_ocupacion_hoy": 44.6,
-    "m3_stock_calculado": 677.8
+    "posiciones_ocupadas_hoy": 611,
+    "posiciones_libres_hoy": 767,
+    "pct_ocupacion_hoy": 44.3,
+    "m3_stock_calculado": 706.7
   },
   "pico_proyectado": {
     "fecha": "2026-12-21",
-    "posiciones_ocupadas": 603.3,
-    "pct_ocupacion": 43.8
+    "posiciones_ocupadas": 600.3,
+    "pct_ocupacion": 43.6
   },
   "minimo_proyectado": {
     "fecha": "2027-02-18",
-    "posiciones_ocupadas": 467.8,
-    "pct_ocupacion": 33.9
+    "posiciones_ocupadas": 465.7,
+    "pct_ocupacion": 33.8
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,28 +72,28 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 146.2,
+  "pallets_total_salientes_horizonte": 145.3,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 175.5,
+  "m3_total_saliente_horizonte": 174.4,
   "salidas_debug": {
     "horizonte_dias": 90,
-    "sku_con_vol_odoo": 786,
+    "sku_con_vol_odoo": 787,
     "sku_fallback": 5,
-    "fallback_vol_m3": 0.00594,
+    "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 56104.0,
-    "demanda_cumplida_unidades": 15696.0,
-    "demanda_no_cubierta_unidades_total": 40408.0,
-    "pct_demanda_cumplida": 28.0,
-    "sku_sin_match_stock_count": 50,
+    "demanda_cumplida_unidades": 15471.0,
+    "demanda_no_cubierta_unidades_total": 40633.0,
+    "pct_demanda_cumplida": 27.6,
+    "sku_sin_match_stock_count": 49,
     "top_no_cubiertos": [
       {
         "sku": "1564150661249",
-        "unid_no_cubiertas": 15948.0,
+        "unid_no_cubiertas": 15990.0,
         "sin_match_stock": true
       },
       {
         "sku": "1564150627423",
-        "unid_no_cubiertas": 9941.0,
+        "unid_no_cubiertas": 10000.0,
         "sin_match_stock": true
       },
       {
@@ -112,13 +112,13 @@
         "sin_match_stock": true
       },
       {
-        "sku": "67898087132855",
-        "unid_no_cubiertas": 715.0,
+        "sku": "67933835121467",
+        "unid_no_cubiertas": 721.0,
         "sin_match_stock": true
       },
       {
-        "sku": "67933835121467",
-        "unid_no_cubiertas": 668.0,
+        "sku": "67898087132855",
+        "unid_no_cubiertas": 715.0,
         "sin_match_stock": true
       },
       {
@@ -133,27 +133,32 @@
       },
       {
         "sku": "LVSILLERGO-BL",
-        "unid_no_cubiertas": 407.0,
+        "unid_no_cubiertas": 408.0,
         "sin_match_stock": true
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 339.0,
+        "unid_no_cubiertas": 388.0,
         "sin_match_stock": true
       },
       {
         "sku": "1661872956577",
-        "unid_no_cubiertas": 203.0,
+        "unid_no_cubiertas": 204.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVTEL-80",
-        "unid_no_cubiertas": 182.0,
+        "unid_no_cubiertas": 188.0,
         "sin_match_stock": true
       },
       {
         "sku": "DYNTALSPER",
-        "unid_no_cubiertas": 171.0,
+        "unid_no_cubiertas": 172.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "SIMCUROM-30",
+        "unid_no_cubiertas": 159.0,
         "sin_match_stock": true
       },
       {
@@ -172,18 +177,13 @@
         "sin_match_stock": true
       },
       {
-        "sku": "SIMCUROM-30",
-        "unid_no_cubiertas": 144.0,
-        "sin_match_stock": true
-      },
-      {
         "sku": "SIMCUPGL-30",
         "unid_no_cubiertas": 135.0,
         "sin_match_stock": true
       },
       {
         "sku": "LHCAMACXPL",
-        "unid_no_cubiertas": 129.0,
+        "unid_no_cubiertas": 128.0,
         "sin_match_stock": true
       }
     ],
@@ -191,7 +191,7 @@
       "Delivery_007"
     ]
   },
-  "stock_anomalies_count": 45,
+  "stock_anomalies_count": 44,
   "top_stock_anomalies": [
     {
       "sku": "6902221386601",
