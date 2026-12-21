@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-21T13:44:25.569631",
+  "generado_en": "2026-12-21T23:54:09.351129",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 19174,
-  "total_monto_pendiente_clp": 917281305.0,
+  "total_documentos_pendientes": 19536,
+  "total_monto_pendiente_clp": 933148567.0,
   "monto_por_aging": {
     "+90 días": 84101794.0,
-    "1-30 días": 587184365.0,
-    "31-60 días": 65251279.0,
+    "1-30 días": 600532615.0,
+    "31-60 días": 65240289.0,
     "61-90 días": 66099066.0,
-    "Vigente": 114644801.0
+    "Vigente": 117174803.0
   },
   "monto_por_tipo": {
-    "BOLETA": 804175524.0,
+    "BOLETA": 820042786.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 200625102.0
+      "monto": 207014843.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 98931551.0
+      "monto": 100393763.0
     },
     {
       "partner": "Cliente Kitchen Center",
@@ -34,15 +34,15 @@
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 55770505.0
+      "monto": 57100410.0
     },
     {
       "partner": "Cliente Paris",
-      "monto": 44080698.0
+      "monto": 45031718.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 32293408.0
+      "monto": 32675288.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -50,11 +50,11 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 22345249.0
+      "monto": 23557902.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 22118082.0
+      "monto": 22696658.0
     },
     {
       "partner": "GOPOINTS CHILE SPA",
@@ -62,11 +62,11 @@
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 18808128.0
+      "monto": 19120979.0
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18132395.0
+      "monto": 18426414.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -94,9 +94,9 @@
     },
     {
       "partner": "abc S.A.",
-      "monto": 6784096.0
+      "monto": 7122667.0
     }
   ],
-  "notas_credito_count": 793,
+  "notas_credito_count": 796,
   "pedidos_venta_count": 10000
 }
