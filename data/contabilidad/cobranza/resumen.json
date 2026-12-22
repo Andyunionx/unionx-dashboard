@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-22T13:06:58.836885",
+  "generado_en": "2026-12-22T22:36:28.630159",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15727,
-  "total_monto_pendiente_clp": 783800406.0,
+  "total_documentos_pendientes": 15989,
+  "total_monto_pendiente_clp": 792253969.0,
   "monto_por_aging": {
     "+90 días": 84280785.0,
-    "1-30 días": 468402887.0,
-    "31-60 días": 48749379.0,
+    "1-30 días": 475145378.0,
+    "31-60 días": 48645908.0,
     "61-90 días": 65978925.0,
-    "Vigente": 116388430.0
+    "Vigente": 118202973.0
   },
   "monto_por_tipo": {
-    "BOLETA": 670694625.0,
+    "BOLETA": 679148188.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 102696968.0
+      "monto": 106450278.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 101360242.0
+      "monto": 102045540.0
     },
     {
       "partner": "Cliente Kitchen Center",
@@ -34,15 +34,15 @@
     },
     {
       "partner": "Duty Free T C S A",
-      "monto": 57100410.0
+      "monto": 58738214.0
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45207544.0
+      "monto": 45395329.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 33189557.0
+      "monto": 33199537.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -54,7 +54,7 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18464473.0
+      "monto": 18577542.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -62,7 +62,7 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 16011290.0
+      "monto": 16538417.0
     },
     {
       "partner": "Comercial ECCSA S A",
@@ -70,11 +70,11 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 12924444.0
+      "monto": 14109051.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 9951732.0
+      "monto": 10376073.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -89,14 +89,14 @@
       "monto": 8093626.0
     },
     {
-      "partner": "INVERSIONES BAUM LTDA.",
-      "monto": 7205264.0
+      "partner": "abc S.A.",
+      "monto": 7212234.0
     },
     {
-      "partner": "abc S.A.",
-      "monto": 7122667.0
+      "partner": "INVERSIONES BAUM LTDA.",
+      "monto": 7205264.0
     }
   ],
-  "notas_credito_count": 796,
+  "notas_credito_count": 803,
   "pedidos_venta_count": 10000
 }
