@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-21T22:24:36.655351",
+  "generado_en": "2026-12-22T05:43:02.289854",
   "total_skus": 1773,
   "total_quants": 4467,
   "total_locations": 1439,
@@ -8,12 +8,12 @@
     "valor_total": 873467425.79,
     "unidades_total": 144237.0,
     "costo_promedio_sku": 492649.42,
-    "n_quiebre_critico": 190,
-    "n_bajo": 203,
+    "n_quiebre_critico": 189,
+    "n_bajo": 207,
     "n_optimo": 130,
-    "n_sobrestock": 172,
-    "n_sin_venta": 1078,
-    "rot_30d_promedio": 1.58,
+    "n_sobrestock": 171,
+    "n_sin_venta": 1076,
+    "rot_30d_promedio": 1.57,
     "rot_90d_promedio": 4.75
   },
   "ocupacion": {
@@ -1510,7 +1510,7 @@
         "Posicion": "101K16",
         "Ubicacion": "CA1/Stock/101K16",
         "Estado": "Ocupada",
-        "SKUs": 7
+        "SKUs": 6
       },
       {
         "Posicion": "101d24",
@@ -1995,8 +1995,8 @@
       {
         "Posicion": "1M0230",
         "Ubicacion": "CA1/Stock/1M0230",
-        "Estado": "Ocupada",
-        "SKUs": 1
+        "Estado": "Vacia",
+        "SKUs": 0
       },
       {
         "Posicion": "1M0240",
@@ -2967,8 +2967,8 @@
       {
         "Posicion": "1N1330",
         "Ubicacion": "CA1/Stock/1N1330",
-        "Estado": "Ocupada",
-        "SKUs": 1
+        "Estado": "Vacia",
+        "SKUs": 0
       },
       {
         "Posicion": "1N1340",
@@ -7485,8 +7485,8 @@
       {
         "Posicion": "401D26",
         "Ubicacion": "CA1/Stock/401D26",
-        "Estado": "Ocupada",
-        "SKUs": 1
+        "Estado": "Vacia",
+        "SKUs": 0
       },
       {
         "Posicion": "401E01",
@@ -8288,26 +8288,26 @@
       }
     ],
     "total": 1378,
-    "occupied": 611,
-    "empty": 767,
-    "pct": 44.3
+    "occupied": 608,
+    "empty": 770,
+    "pct": 44.1
   },
   "semaforo": [
     {
       "Categoria": "SIN VENTA",
-      "SKUs": 1078
+      "SKUs": 1076
     },
     {
       "Categoria": "BAJO",
-      "SKUs": 203
+      "SKUs": 207
     },
     {
       "Categoria": "CRITICO",
-      "SKUs": 190
+      "SKUs": 189
     },
     {
       "Categoria": "SOBRESTOCK",
-      "SKUs": 172
+      "SKUs": 171
     },
     {
       "Categoria": "OPTIMO",
