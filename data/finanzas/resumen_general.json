@@ -1,7 +1,7 @@
 {
-  "generado_en": "2026-10-28T07:02:38.295544",
+  "generado_en": "2026-12-22T16:08:41.463756",
   "archivo_origen": "Planificación Financiera 2026.xlsx",
-  "archivo_modificado": "2026-10-27T20:15:50.248000",
+  "archivo_modificado": "2026-12-22T16:08:40.604430",
   "hojas_procesadas": {
     "pyl_mensual": {
       "filas": 6930,
@@ -13,7 +13,7 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\pyl_mensual.parquet",
+      "archivo": "data/finanzas/pyl_mensual.parquet",
       "ok": true
     },
     "ppto_2026": {
@@ -27,7 +27,7 @@
         "seccion",
         "valor_ppto"
       ],
-      "archivo": "data\\finanzas\\ppto_2026.parquet",
+      "archivo": "data/finanzas/ppto_2026.parquet",
       "ok": true
     },
     "resumen_ytd": {
@@ -42,7 +42,7 @@
         "var_abs_ppto",
         "var_abs_yoy"
       ],
-      "archivo": "data\\finanzas\\resumen_ytd.parquet",
+      "archivo": "data/finanzas/resumen_ytd.parquet",
       "ok": true
     },
     "kt": {
@@ -55,7 +55,7 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\kt.parquet",
+      "archivo": "data/finanzas/kt.parquet",
       "ok": true
     },
     "eeff": {
@@ -68,7 +68,7 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\eeff.parquet",
+      "archivo": "data/finanzas/eeff.parquet",
       "ok": true
     },
     "eeff_ratios": {
@@ -81,11 +81,11 @@
         "ratio",
         "valor"
       ],
-      "archivo": "data\\finanzas\\eeff_ratios.parquet",
+      "archivo": "data/finanzas/eeff_ratios.parquet",
       "ok": true
     },
     "deuda": {
-      "filas": 2737,
+      "filas": 2809,
       "columnas": [
         "fecha",
         "year",
@@ -95,11 +95,11 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\deuda.parquet",
+      "archivo": "data/finanzas/deuda.parquet",
       "ok": true
     },
     "prestamos_comerciales": {
-      "filas": 8,
+      "filas": 5,
       "columnas": [
         "codigo",
         "credito",
@@ -110,7 +110,7 @@
         "cuotas_pend",
         "cuota_mensual"
       ],
-      "archivo": "data\\finanzas\\prestamos_comerciales.parquet",
+      "archivo": "data/finanzas/prestamos_comerciales.parquet",
       "ok": true
     },
     "ppe": {
@@ -123,7 +123,7 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\ppe.parquet",
+      "archivo": "data/finanzas/ppe.parquet",
       "ok": true
     },
     "otros_activos_pasivos": {
@@ -136,7 +136,7 @@
         "linea",
         "valor"
       ],
-      "archivo": "data\\finanzas\\otros_activos_pasivos.parquet",
+      "archivo": "data/finanzas/otros_activos_pasivos.parquet",
       "ok": true
     },
     "pl_bancos": {
@@ -147,7 +147,7 @@
         "concepto",
         "valor"
       ],
-      "archivo": "data\\finanzas\\pl_bancos.parquet",
+      "archivo": "data/finanzas/pl_bancos.parquet",
       "ok": true
     },
     "analisis_fin_2026": {
@@ -162,7 +162,7 @@
         "c5",
         "c6"
       ],
-      "archivo": "data\\finanzas\\analisis_fin_2026.parquet",
+      "archivo": "data/finanzas/analisis_fin_2026.parquet",
       "ok": true
     },
     "metas_2026": {
@@ -175,11 +175,11 @@
         "month",
         "valor"
       ],
-      "archivo": "data\\finanzas\\metas_2026.parquet",
+      "archivo": "data/finanzas/metas_2026.parquet",
       "ok": true
     },
     "fcst_eerr": {
-      "filas": 1008,
+      "filas": 1011,
       "columnas": [
         "fecha",
         "year",
@@ -188,7 +188,7 @@
         "linea",
         "valor_fcst"
       ],
-      "archivo": "data\\finanzas\\fcst_eerr.parquet",
+      "archivo": "data/finanzas/fcst_eerr.parquet",
       "ok": true
     },
     "fcst_ventas_2026": {
@@ -200,7 +200,7 @@
         "kpi",
         "valor"
       ],
-      "archivo": "data\\finanzas\\fcst_ventas_2026.parquet",
+      "archivo": "data/finanzas/fcst_ventas_2026.parquet",
       "ok": true
     },
     "ppto_ventas_2026": {
@@ -212,7 +212,7 @@
         "kpi",
         "valor"
       ],
-      "archivo": "data\\finanzas\\ppto_ventas_2026.parquet",
+      "archivo": "data/finanzas/ppto_ventas_2026.parquet",
       "ok": true
     },
     "fcst_gasto_2026": {
@@ -223,7 +223,7 @@
         "centro_costo",
         "valor"
       ],
-      "archivo": "data\\finanzas\\fcst_gasto_2026.parquet",
+      "archivo": "data/finanzas/fcst_gasto_2026.parquet",
       "ok": true
     },
     "dashboard_data": {
@@ -234,7 +234,7 @@
         "mes_num",
         "valor"
       ],
-      "archivo": "data\\finanzas\\dashboard_data.parquet",
+      "archivo": "data/finanzas/dashboard_data.parquet",
       "ok": true
     },
     "analisis_financiero": {
@@ -248,7 +248,7 @@
         "var_pct",
         "nota"
       ],
-      "archivo": "data\\finanzas\\analisis_financiero.parquet",
+      "archivo": "data/finanzas/analisis_financiero.parquet",
       "ok": true
     }
   }
