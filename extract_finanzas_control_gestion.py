@@ -192,6 +192,44 @@ def _limpiar_duplicados(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _marcar_fcst_copiado(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Marca, por (año, mes, kpi), las filas FCST de VENTA / COSTO / CONTRIB cuyo total del
+    mes es IGUAL al total PPTO del mismo mes: el Sheet no trae el real, trae el presupuesto
+    copiado como forecast (hallazgo 21-dic-2026: 2026 real solo ene-abr; may-dic FCST = PPTO).
+
+    No elimina nada (el GASTO sí es real y las vistas de costo operativo lo necesitan): agrega
+    la columna booleana `fcst_es_ppto` para que las vistas no muestren presupuesto como real,
+    y avisa por consola de los meses cerrados afectados. Devuelve (df, {kpi: [YYYY-MM, ...]}).
+    """
+    df = df.copy()
+    df["fcst_es_ppto"] = False
+    detectado: dict[str, list[str]] = {}
+    if not {"escenario", "kpi", "year", "month", "valor"}.issubset(df.columns):
+        return df, detectado
+    hoy = datetime.now()
+    for kpi in ("VENTA", "COSTO", "CONTRIB"):
+        x = df[df["kpi"] == kpi]
+        if x.empty:
+            continue
+        tot = (x.groupby(["year", "month", "escenario"])["valor"].sum()
+                .unstack("escenario").fillna(0.0))
+        if "FCST" not in tot.columns or "PPTO" not in tot.columns:
+            continue
+        iguales = tot[(tot["FCST"] - tot["PPTO"]).abs() < 0.5]   # miles de CLP
+        for (y, m), _ in iguales.iterrows():
+            mask = ((df["kpi"] == kpi) & (df["escenario"] == "FCST")
+                    & (df["year"] == y) & (df["month"] == m))
+            df.loc[mask, "fcst_es_ppto"] = True
+            cerrado = (int(y), int(m)) < (hoy.year, hoy.month)
+            if cerrado:
+                detectado.setdefault(kpi, []).append(f"{int(y)}-{int(m):02d}")
+    for kpi, meses in detectado.items():
+        print(f"    [AVISO] {kpi}: FCST = PPTO en meses ya cerrados {meses}: el Sheet no trae el "
+              f"real; las filas quedan con fcst_es_ppto=True y las vistas no las muestran como real.",
+              flush=True)
+    return df, detectado
+
+
 def _normalizar_tipo(t: str) -> tuple[str, str]:
     """('PPTO GASTO' | 'FCST CONTRIB') → (escenario, kpi)
     escenario in {'PPTO', 'FCST'}; kpi in {'VENTA','COSTO','GASTO','CONTRIB'}.
@@ -342,12 +380,15 @@ def main():
     # ─── Sin detalle personal: el repo es público (anonimizar_remuneraciones.py) ───
     df = anonimizar_remuneraciones(df)
 
+    # ─── ¿El FCST de venta / costo / contribución es real o el PPTO copiado? ───
+    df, fcst_copiado = _marcar_fcst_copiado(df)
+
     # ─── Guardar parquet ────────────────────────────────────────────────
     cols_out = ["fecha", "year", "month", "mes_text",
                 "linea_negocio", "canal", "tipo_costo",
                 "area", "sub_area", "centro_costo",
                 "cuenta_analitica", "cuenta_analitica_persona",
-                "escenario", "kpi", "valor", "tipo_raw"]
+                "escenario", "kpi", "valor", "tipo_raw", "fcst_es_ppto"]
     df_out = df[[c for c in cols_out if c in df.columns]].copy()
     # Guarda: si la fuente viene incompleta (otra pestaña, filtro, tabla cortada) no se pisa el
     # parquet bueno. El P&L trae siempre el año en curso completo (enero a diciembre).
@@ -382,6 +423,8 @@ def main():
         },
         "totales_por_linea_negocio": {k: round(v, 0) for k, v in by_lineanegocio.items()},
         "totales_por_year": {int(k): round(v, 0) for k, v in by_year.items() if pd.notna(k)},
+        # Meses cerrados en que el FCST del Sheet es el PPTO copiado (sin real cargado)
+        "fcst_igual_ppto_meses_cerrados": fcst_copiado,
     }
 
     with open(OUT_RESUMEN, "w", encoding="utf-8") as f:

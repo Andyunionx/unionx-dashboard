@@ -188,18 +188,97 @@ def drive_periodos() -> list[tuple[int, int]]:
     return _periodos(D.control_gestion())
 
 
+def drive_fcst_es_ppto(df: pd.DataFrame, year: int) -> dict[str, list[int]]:
+    """Meses del año en que el FCST del P&L Drive es el PPTO copiado (sin real cargado), por KPI
+    de venta / contribución. Usa la columna `fcst_es_ppto` del extract si viene; si el parquet es
+    anterior a esa columna, compara los totales FCST vs PPTO del mes (misma regla del extract).
+    Hallazgo 21-dic-2026: 2026 trae real solo ene-abr; may-dic FCST = PPTO."""
+    out: dict[str, list[int]] = {}
+    sub = df[df["year"] == year]
+    for k in ("venta", "contribucion"):
+        kpi = DRIVE_KPI[k]
+        s = sub[sub["kpi"] == kpi]
+        if s.empty:
+            continue
+        if "fcst_es_ppto" in s.columns:
+            m = s[(s["escenario"] == "FCST") & (s["fcst_es_ppto"].astype(bool))]["month"]
+            out[k] = sorted(int(x) for x in m.unique())
+        else:
+            tot = s.groupby(["month", "escenario"])["valor"].sum().unstack("escenario").fillna(0.0)
+            if {"FCST", "PPTO"} <= set(tot.columns):
+                out[k] = sorted(int(x) for x in tot.index[(tot["FCST"] - tot["PPTO"]).abs() < 0.5])
+    return out
+
+
 def drive_pl(year: int, mes: int, acumulado: bool = True) -> dict:
-    """P&L Real (FCST) vs Presupuesto (PPTO) del P&L Drive, en MM. EBIT = Contrib + GAV."""
+    """P&L Real vs Presupuesto (PPTO) en MM. EBIT = Contrib + GAV (GAV viene negativo).
+
+    Fuentes (regla 22-dic-2026):
+      - Presupuesto (venta, contribución, GAV): P&L Drive, escenario PPTO (la venta PPTO es la
+        misma meta de la planilla).
+      - GAV real: P&L Drive, escenario FCST (los meses cerrados son reales).
+      - Venta y contribución real: EERR de la planilla (Fcst EERR = Odoo), NO el FCST del Drive:
+        el Drive trae venta/contribución real solo hasta abr-26 y desde may-26 el FCST es el PPTO
+        copiado (`fcst_es_ppto`). Si el Drive tuviera real cargado, igual manda el EERR: es el
+        mismo real que el resto de la App (P&L, Metas, Dashboard de Cierre) y calza con el PPTO.
+      - El período se acota al último mes con cierre (regla «mes −1»): un FCST de un mes abierto
+        no es real.
+
+    Devuelve además `meses` (meses efectivamente sumados), `mes_corte`, `fuente` (texto por KPI)
+    y `drive_sin_real` (meses del año en que el Drive trae PPTO como FCST), para que la vista lo diga.
+    """
     df = D.control_gestion()
     if df is None or df.empty:
         return {}
-    sub = df[(df["year"] == year) & (df["month"] <= mes)] if acumulado else df[(df["year"] == year) & (df["month"] == mes)]
-    out = {}
+    periodos = _periodos(df[df["year"] == year])
+    ult = ultimo_mes_real(periodos)
+    mes_corte = min(mes, ult[1]) if (ult and ult[0] == year) else mes
+    if not acumulado and mes > mes_corte:
+        # mes abierto: no hay real; se devuelve el último cerrado y se avisa
+        meses = [mes_corte]
+    else:
+        meses = list(range(1, mes_corte + 1)) if acumulado else [mes]
+    sub = df[(df["year"] == year) & (df["month"].isin(meses))]
+    out: dict = {}
     for k, kpi in DRIVE_KPI.items():
         s = sub[sub["kpi"] == kpi]
         out[k] = {"ppto": float(s[s["escenario"] == "PPTO"]["valor"].sum()) / 1000,
                   "real": float(s[s["escenario"] == "FCST"]["valor"].sum()) / 1000}
-    out["ebit"] = {e: out["contribucion"][e] + out["gav"][e] for e in ("ppto", "real")}
+    # venta y contribución real desde el EERR de la planilla (Fcst EERR), mes a mes
+    pl_df = pl_source()
+    venta_real = contrib_real = 0.0
+    meses_pl = []
+    if pl_df is not None and not pl_df.empty:
+        for m in meses:
+            r = _pl_from(pl_df[(pl_df["year"] == year) & (pl_df["month"] == m)])
+            if r.get("venta"):
+                venta_real += r["venta"]
+                contrib_real += r.get("mg_contrib") or 0.0
+                meses_pl.append(m)
+    drive_sin_real = drive_fcst_es_ppto(df, year)
+    out["venta"]["drive_fcst"] = out["venta"]["real"]
+    out["contribucion"]["drive_fcst"] = out["contribucion"]["real"]
+    if meses_pl:
+        out["venta"]["real"] = venta_real
+        out["contribucion"]["real"] = contrib_real
+    else:
+        # sin planilla no hay real confiable: se deja None salvo meses con real cargado en el Drive
+        sin = set(drive_sin_real.get("venta", [])) | set(drive_sin_real.get("contribucion", []))
+        if any(m in sin for m in meses):
+            out["venta"]["real"] = None
+            out["contribucion"]["real"] = None
+    out["ebit"] = {e: ((out["contribucion"][e] + out["gav"][e])
+                       if out["contribucion"][e] is not None else None) for e in ("ppto", "real")}
+    out["meses"] = meses
+    out["mes_corte"] = mes_corte
+    out["meses_planilla"] = meses_pl
+    out["drive_sin_real"] = drive_sin_real
+    out["fuente"] = {
+        "ppto": "P&L Drive (PPTO)",
+        "venta": "EERR planilla (Odoo)" if meses_pl else "P&L Drive (FCST)",
+        "contribucion": "EERR planilla (Odoo)" if meses_pl else "P&L Drive (FCST)",
+        "gav": "P&L Drive (FCST, meses cerrados)",
+    }
     return out
 
 

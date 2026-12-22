@@ -33,12 +33,37 @@ def render():
             acum = modo != "Mes"
             etiqueta = (f"Ene–{P.MESES[month-1]} {year}" if acum else P.label_mes(year, month))
             pl = P.drive_pl(year, month, acumulado=acum)
+            meses_ok = pl.get("meses", [])
+            if meses_ok and (max(meses_ok) < month or not acum and meses_ok != [month]):
+                m_ult = max(meses_ok)
+                etiqueta = (f"Ene–{P.MESES[m_ult-1]} {year}" if acum else P.label_mes(year, m_ult))
+                st.warning(f"{P.label_mes(year, month)} no tiene cierre todavía: el período se acota a "
+                           f"**{etiqueta}** (último mes real). El FCST de un mes abierto no es real.")
 
             def _real(k): return pl.get(k, {}).get("real")
             def _ppto(k): return pl.get(k, {}).get("ppto")
             def _cumpl(k):
                 p, r = _ppto(k), _real(k)
                 return (r / p * 100) if (p and r is not None and p != 0) else None
+
+            # Aviso de fuente: el P&L Drive trae venta/contribución real solo hasta abr-26;
+            # desde may-26 su FCST es el PPTO copiado. La venta y contribución real salen del EERR.
+            sin_real = pl.get("drive_sin_real", {})
+            meses_sin = sorted(set(sin_real.get("venta", [])) | set(sin_real.get("contribucion", [])))
+            meses_sin_sel = [m for m in meses_sin if m in meses_ok]
+            fuente = pl.get("fuente", {})
+            if pl.get("meses_planilla"):
+                txt = (f"**Venta y contribución real:** {fuente.get('venta')} · **GAV real y presupuesto:** "
+                       f"P&L Drive (Sheet de Gabriela).")
+                if meses_sin_sel:
+                    txt += (f" El P&L Drive **no trae venta ni contribución real** en "
+                            f"{', '.join(P.MESES[m-1] for m in meses_sin_sel)}: su FCST es el presupuesto "
+                            f"copiado, por eso no se usa como real.")
+                st.info(txt)
+            elif meses_sin_sel:
+                st.error("El P&L Drive trae el presupuesto copiado como FCST en "
+                         f"{', '.join(P.MESES[m-1] for m in meses_sin_sel)} y no hay EERR de la planilla "
+                         "para reemplazarlo: venta y contribución real no se muestran.")
 
             st.markdown(f"### 📌 {etiqueta}")
             c = st.columns(4)
@@ -95,8 +120,10 @@ def render():
                 st.info(f"**Gasto total: {P.fmt_mm_md(g['Real'].sum())} vs presupuesto {P.fmt_mm_md(g['Ppto'].sum())} "
                         f"→ {'ahorro' if tot_ah>=0 else 'sobregasto'} de {P.fmt_mm_md(abs(tot_ah))}.** "
                         "Δ positivo = gastó menos que el presupuesto.")
-            st.caption("Fuente: P&L Drive de gestión (Sheet de Gabriela) → `control_gestion.parquet`. "
-                       "FCST = real acumulado; PPTO = presupuesto.")
+            st.caption("Fuentes: presupuesto y GAV real del P&L Drive de gestión (Sheet de Gabriela → "
+                       "`control_gestion.parquet`, FCST = real en meses cerrados); venta y margen de "
+                       "contribución real del EERR de la planilla (`fcst_eerr.parquet`, Odoo). "
+                       "El FCST de venta/contribución del Drive no se usa como real cuando es el PPTO copiado.")
 
     # ════════════════ TAB 2 — Metas 2026 ════════════════
     with tab2:
