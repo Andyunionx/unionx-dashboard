@@ -7,6 +7,7 @@ Cada corrida:
   3. Envía el pulso y guarda el estado (foto + correos procesados) en un JSON de la carpeta de Drive: no depende de un PC.
 
 Fuente de verdad: el Sheet. No cruza con bancos ni Odoo. Pagado = «Pagado USD» >= «Depósito USD».
+En producción = algún pago (aunque sea parcial) o «Sí» en «En producción sin pago ✍» (no es lo mismo que pagado).
 Credenciales: DRIVE_OAUTH_TOKEN_JSON y GMAIL_TOKEN_JSON (CI) o los archivos locales del proyecto.
 Config por entorno: SEG_COMEX_SHEET_ID, SEG_COMEX_FOLDER_ID, SEG_COMEX_TO (equipo, separado por comas; la cuenta de Gmail va siempre).
 Uso: --seco (no escribe ni envía; imprime) · --forzar (envía aunque ya salió hoy) · --inicial (primera puesta al día)
@@ -27,7 +28,8 @@ DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 HDR = {"N°": "no", "Modelo Topwill": "model", "SKU": "sku", "Descripción": "desc", "Prioridad": "prioridad", "Cantidad": "qty",
        "Precio Felipe USD": "precio", "Depósito USD": "deposito", "Pagado USD ✍": "pagado", "Fecha último pago ✍": "pago_real",
        "Making time (días)": "making", "Pago límite": "f_pago", "Grupo plan": "grupo", "Fecha plan": "f_plan", "Listo estimado": "listo",
-       "Holgura (días)": "holgura", "Nota Steven": "note", "Comentario UnionX": "comments", "Alerta": "alerta"}
+       "Holgura (días)": "holgura", "Nota Steven": "note", "Comentario UnionX": "comments", "Alerta": "alerta",
+       "Monto USD": "monto", "En producción sin pago ✍": "prod_sin_pago"}
 
 
 def hoy_chile():
@@ -119,6 +121,15 @@ def pagado(r):
 
 def saldo(r):
     return max(num(r.get("deposito")) - num(r.get("pagado")), 0.0)
+
+
+def monto(r):
+    return num(r.get("monto")) or num(r.get("qty")) * num(r.get("precio"))
+
+
+def en_produccion(r):
+    """Tiene algún pago (aunque sea parcial) o la planilla lo marca «En producción sin pago ✍»."""
+    return num(r.get("pagado")) > 0 or limpio(r.get("prod_sin_pago")).lower() not in ("", "no", "0", "false", "falso")
 
 
 def fpago(r):
@@ -325,6 +336,9 @@ def armar(cur, prev, caja, correos, notas_nuevas, fuera_planilla, steven, url):
     pag = sum(min(num(r.get("pagado")), num(r.get("deposito"))) for r in activos)
     pct = pag / tot if tot else 0
     completas = sum(1 for r in activos if pagado(r))
+    prod = [r for r in activos if en_produccion(r)]
+    tot_m = sum(monto(r) for r in activos)
+    pct_prod = sum(monto(r) for r in prod) / tot_m if tot_m else 0
     preguntas = [r for r in activos if steven and steven.get(r["sku"], {}).get("pregunta") and not limpio(r.get("comments"))]
     sin_modelo = [r for r in activos if not r.get("model") and not pagado(r)]
     N = 6
@@ -342,7 +356,7 @@ def armar(cur, prev, caja, correos, notas_nuevas, fuera_planilla, steven, url):
     H.append("<tr><td style='padding:14px 20px 0'><table width='100%' cellpadding='0' cellspacing='0'><tr>"
              + h_tarjeta(usd(sum(saldo(r) for r in pronto)), f"a pagar hasta el {dm(limite)}", AMBAR, F_AMBAR)
              + h_tarjeta(usd(sum(saldo(r) for r in atras)), f"atrasado · {len(atras)} productos", ROJO, F_ROJO)
-             + h_tarjeta(f"{pct:.0%}", f"pagado · {completas} de {len(activos)}", VERDE, F_VERDE)
+             + h_tarjeta(f"{pct_prod:.0%}", f"en producción · {len(prod)} de {len(activos)}", VERDE, F_VERDE)
              + h_tarjeta(str(len(notas_nuevas)), "notas nuevas de Steven", AZUL, F_AZUL) + "</tr></table></td></tr>")
 
     # ── 1) para hoy ──
@@ -436,11 +450,16 @@ def armar(cur, prev, caja, correos, notas_nuevas, fuera_planilla, steven, url):
             P.append("Semana\n" + "\n".join("- " + m for m in sem))
 
     # ── avance y botón ──
+    estado_prod = f"En producción: {len(prod)} de {len(activos)} productos, {pct_prod:.0%} del monto del pedido (algún pago o marcado «en producción sin pago»)."
     estado = f"Depósitos pagados: {usd(pag)} de {usd(tot)} ({pct:.0%}); {completas} de {len(activos)} productos con depósito completo."
-    ancho = max(2, min(100, round(pct * 100)))
+
+    def barra(texto, p, color):
+        ancho = max(2, min(100, round(p * 100)))
+        return (f"<div style='font-size:13px;margin-bottom:6px'>{E(texto)}</div><table width='100%' cellpadding='0' cellspacing='0' style='background:{BORDE};border-radius:6px'><tr>"
+                f"<td width='{ancho}%' style='background:{color};height:12px;border-radius:6px;font-size:1px'>&nbsp;</td><td style='font-size:1px'>&nbsp;</td></tr></table>")
     H.append(h_seccion("Avance"))
-    H.append(h_fila(f"<div style='font-size:13px;margin-bottom:6px'>{E(estado)}</div><table width='100%' cellpadding='0' cellspacing='0' style='background:{BORDE};border-radius:6px'><tr>"
-                    f"<td width='{ancho}%' style='background:{VERDE};height:12px;border-radius:6px;font-size:1px'>&nbsp;</td><td style='font-size:1px'>&nbsp;</td></tr></table>"))
+    H.append(h_fila(barra(estado_prod, pct_prod, VERDE)))
+    H.append(h_fila(barra(estado, pct, AZUL)))
     H.append(f"<tr><td align='center' style='padding:20px 24px 24px'><a href='{url}' style='background:{AZUL};color:#fff;text-decoration:none;font-size:14px;font-weight:bold;padding:10px 26px;border-radius:6px;display:inline-block'>Abrir la planilla</a></td></tr>")
     asunto = f"Seguimiento COMEX · {DIAS[HOY.weekday()]} {HOY.day}-{MESES[HOY.month - 1]} · " + (
         f"pagar {usd(sum(saldo(r) for r in pronto))}" if pronto else (f"{len(atras)} atrasados" if atras else "sin vencimientos")) + (
@@ -448,7 +467,7 @@ def armar(cur, prev, caja, correos, notas_nuevas, fuera_planilla, steven, url):
     cuerpo_html = (f"<table width='100%' cellpadding='0' cellspacing='0' style='background:{FONDO}'><tr><td align='center' style='padding:16px 8px'>"
                    f"<table width='680' cellpadding='0' cellspacing='0' style='max-width:680px;width:100%;background:#fff;border:1px solid {BORDE};border-radius:8px;font-family:Arial,Helvetica,sans-serif;color:#344054'>"
                    + "".join(H) + "</table></td></tr></table>")
-    return asunto, cuerpo_html, "\n\n".join(P + [estado, url])
+    return asunto, cuerpo_html, "\n\n".join(P + [estado_prod + "\n" + estado, url])
 
 
 def enviar(gmail, asunto, cuerpo_html, plano):
