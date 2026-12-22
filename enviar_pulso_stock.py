@@ -16,6 +16,7 @@ import openpyxl
 PROJECT_ROOT = Path(__file__).parent
 sys.path.insert(0, str(PROJECT_ROOT))
 from enviar_pulso_cyber import _enviar_via_gmail  # sender Gmail API (token CI o local)
+from stock_tipos import clasificar, resumen_por_tipo, TIPO_DISPONIBLE  # Disponible / Comprometido / Consignación
 
 TEMPLATE = PROJECT_ROOT / "data/templates/pulso_stock_template.xlsx"
 DETALLE = PROJECT_ROOT / "data/stock/detalle.parquet"
@@ -60,6 +61,10 @@ def _cargar_detalle() -> pd.DataFrame:
         det.loc[vacio, "SKU"] = rescatado.fillna("").values
         n = int((rescatado.fillna("") != "").sum())
         print(f"[pulso] SKU recuperado del nombre en {n} filas (de {int(vacio.sum())} sin SKU)", flush=True)
+    # «Tipo» = Disponible / Comprometido / Consignación/otros según la bodega (stock_tipos).
+    # Reemplaza la clasificación Planner/Fulfillment/PV-Outlet/Marketing del extractor, que
+    # dejaba CA1/Output, CA1/Input, BRSt y las consignaciones como si fueran vendibles.
+    det["Tipo"] = clasificar(det["Bodega"])
     return det
 
 
@@ -108,6 +113,16 @@ def construir_html() -> tuple[str, str]:
     sku = pd.read_parquet(SKUS).drop_duplicates("SKU")
     tot_val = det["Valor"].sum(); tot_uds = det["Disponible"].sum()
     n_sku = sku["SKU"].nunique()
+    # Disponible para vender = solo bodegas Tipo «Disponible», unidades no reservadas a costo.
+    por_tipo = resumen_por_tipo(det)
+    disp = por_tipo.set_index("Tipo").loc[TIPO_DISPONIBLE]
+    filas_tipo = "".join(
+        f'<tr style="background:{GR if i % 2 == 0 else "#fff"};">'
+        f'<td style="padding:4px 12px;">{r.Tipo}</td>'
+        f'<td style="padding:4px 12px;text-align:right;">{miles(r.Uds)}</td>'
+        f'<td style="padding:4px 12px;text-align:right;">{clp(r.Valor)}</td>'
+        f'<td style="padding:4px 12px;text-align:right;">{r.Pct:.1f}%</td></tr>'
+        for i, r in enumerate(por_tipo.itertuples(index=False)))
 
     # Categorías (sobrias, sin conflación):
     cri = sku[sku["Semaforo"] == "CRITICO"]
@@ -119,8 +134,23 @@ def construir_html() -> tuple[str, str]:
     html = f"""<div style="font-family:Arial,sans-serif;color:#222;max-width:680px;line-height:1.5;">
 <h2 style="color:{AZ};margin-bottom:2px;">📦 Pulso Stock Live</h2>
 <div style="color:#64748b;font-size:12px;">Foto al {{HOY}}</div>
-<div style="font-size:14px;margin:12px 0;"><b>Inventario total:</b> {clp(tot_val)} ·
-{miles(tot_uds)} uds · {miles(n_sku)} SKUs</div>
+<div style="font-size:14px;margin:12px 0 4px;"><b>Disponible para vender:</b> {clp(disp.Valor)} ·
+{miles(disp.Uds)} uds <span style="color:#64748b;">(CA1/Stock + fulfillment de marketplaces, sin reservas)</span></div>
+<div style="font-size:13px;margin:0 0 8px;color:#475569;">Inventario total a costo: {clp(tot_val)} ·
+{miles(tot_uds)} uds no reservadas · {miles(n_sku)} SKUs</div>
+
+<table style="border-collapse:collapse;font-size:12px;margin:4px 0 12px;">
+<tr style="background:{AZ};color:#fff;">
+  <th style="padding:4px 12px;text-align:left;">Tipo</th>
+  <th style="padding:4px 12px;text-align:right;">Uds</th>
+  <th style="padding:4px 12px;text-align:right;">Valor a costo</th>
+  <th style="padding:4px 12px;text-align:right;">%</th></tr>
+{filas_tipo}
+</table>
+<div style="font-size:12px;color:#64748b;margin:0 0 12px;">Comprometido = pickeado sin salir (CA1/Output),
+recibido sin guardar (CA1/Input), zonas Entrada/Salida, tránsito a Loginsa y reserva manual (BRSt).
+Consignación/otros = stock en terceros, postventa, outlet y open box, notas de crédito y marketing.
+En el Excel, la columna <b>Tipo</b> de la sábana y el filtro de la tabla dinámica usan esta misma clasificación.</div>
 
 <table style="border-collapse:collapse;font-size:13px;margin:8px 0;">
 <tr style="background:{AZ};color:#fff;">
@@ -146,8 +176,9 @@ def construir_html() -> tuple[str, str]:
 </table>
 
 <div style="font-size:13px;margin:12px 0;">📎 <b>Excel adjunto (Pulso Stock LIVE):</b> hoja <b>Resumen</b> con
-<b>tabla dinámica interactiva por bodega</b> (arrastrá Marca/Categoría/SKU/Bodega; se refresca
-sola al abrir) + hoja <b>Stock por Bodega</b> con la sábana completa para planificación.</div>
+<b>tabla dinámica interactiva por bodega</b> (filtro <b>Tipo</b> = Disponible / Comprometido /
+Consignación/otros; arrastra Marca/Categoría/SKU/Bodega; se refresca sola al abrir) + hoja
+<b>Stock por Bodega</b> con la sábana completa para planificación.</div>
 <div style="margin-top:16px;font-size:12px;color:#475569;">
 🔗 Dashboard Stock LIVE: <a href="https://unionx-ventas.streamlit.app/stock-live">unionx-ventas.streamlit.app/stock-live</a></div>
 </div>"""

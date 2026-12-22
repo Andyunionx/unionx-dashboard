@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from views.shared import cached_stock, kpi_card, COLOR_VENTA, COLOR_MARGEN, COLOR_COSTO
+from stock_tipos import clasificar, resumen_por_tipo, TIPO_DISPONIBLE, TIPOS
 
 
 SEM_DISPLAY = {
@@ -53,6 +54,10 @@ def render():
         return
 
     df_sku['Semaforo'] = df_sku['Semaforo'].map(SEM_DISPLAY).fillna(df_sku['Semaforo'])
+    # Tipo = Disponible / Comprometido / Consignación/otros según la bodega (stock_tipos),
+    # misma clasificación que el Pulso Stock Live. Reemplaza Planner/Fulfillment/PV-Outlet/Marketing.
+    if not df_det.empty and 'Bodega' in df_det.columns:
+        df_det['Tipo'] = clasificar(df_det['Bodega'])
 
     # Filtros sidebar (defensivos)
     with st.sidebar:
@@ -76,6 +81,13 @@ def render():
         if 'Bodega' in df_det.columns:
             bod_options = sorted([b for b in df_det['Bodega'].dropna().unique() if b])
             bod_f = st.selectbox("Bodega", ["Todas"] + bod_options, key="stock_bod")
+
+        tipo_f = "Todos"
+        if 'Tipo' in df_det.columns:
+            tipo_f = st.selectbox("Tipo", ["Todos"] + TIPOS, key="stock_tipo",
+                                  help="Disponible = CA1/Stock + fulfillment · Comprometido = Output, Input, "
+                                       "Entrada/Salida, tránsito a Loginsa, BRSt · Consignación/otros = terceros, "
+                                       "postventa, outlet, NC, marketing")
 
     df_f = df_sku.copy()
     if sku_f and 'SKU' in df_f.columns:
@@ -101,10 +113,26 @@ def render():
     total_qty = float(df_f['Qty'].sum()) if 'Qty' in df_f.columns else 0
     n_skus = len(df_f)
 
-    cols = st.columns(3)
-    cols[0].markdown(kpi_card("Valor Inventario", f"${total_val/1e6:,.1f}M", f"{n_skus:,} SKUs activos", COLOR_VENTA), unsafe_allow_html=True)
-    cols[1].markdown(kpi_card("Unidades en stock", f"{total_qty:,.0f}", "", COLOR_MARGEN), unsafe_allow_html=True)
-    cols[2].markdown(kpi_card("SKUs activos", f"{n_skus:,}", "", COLOR_VENTA), unsafe_allow_html=True)
+    # Disponible para vender: solo bodegas Tipo «Disponible», unidades no reservadas a costo
+    # (mismos filtros SKU / categoría / bodega que el detalle).
+    df_dk = df_det.copy()
+    if sku_f and 'SKU' in df_dk.columns:
+        df_dk = df_dk[df_dk['SKU'].isin(sku_f)]
+    if cat_f != "Todas" and 'Categoria' in df_dk.columns:
+        df_dk = df_dk[df_dk['Categoria'] == cat_f]
+    if bod_f != "Todas" and 'Bodega' in df_dk.columns:
+        df_dk = df_dk[df_dk['Bodega'].astype(str).str.contains(bod_f, na=False)]
+    disp_val = disp_uds = 0.0
+    if not df_dk.empty and {'Tipo', 'Disponible', 'Costo Unit'} <= set(df_dk.columns):
+        pt = resumen_por_tipo(df_dk).set_index('Tipo')
+        disp_val = float(pt.loc[TIPO_DISPONIBLE, 'Valor']); disp_uds = float(pt.loc[TIPO_DISPONIBLE, 'Uds'])
+
+    cols = st.columns(4)
+    cols[0].markdown(kpi_card("Disponible para vender", f"${disp_val/1e6:,.1f}M",
+                              f"{disp_uds:,.0f} uds · CA1/Stock + fulfillment, sin reservas", COLOR_MARGEN), unsafe_allow_html=True)
+    cols[1].markdown(kpi_card("Valor Inventario total", f"${total_val/1e6:,.1f}M", f"{n_skus:,} SKUs activos", COLOR_VENTA), unsafe_allow_html=True)
+    cols[2].markdown(kpi_card("Unidades en stock", f"{total_qty:,.0f}", "todas las bodegas", COLOR_COSTO), unsafe_allow_html=True)
+    cols[3].markdown(kpi_card("SKUs activos", f"{n_skus:,}", "", COLOR_VENTA), unsafe_allow_html=True)
 
     st.divider()
 
@@ -152,6 +180,18 @@ def render():
             df_d2 = df_d2[df_d2['Categoria'] == cat_f]
         if bod_f != "Todas" and 'Bodega' in df_d2.columns:
             df_d2 = df_d2[df_d2['Bodega'].astype(str).str.contains(bod_f, na=False)]
+        if tipo_f != "Todos" and 'Tipo' in df_d2.columns:
+            df_d2 = df_d2[df_d2['Tipo'] == tipo_f]
+
+        # Resumen por Tipo (unidades no reservadas y su valor a costo) antes del detalle
+        if not df_d2.empty and {'Tipo', 'Disponible', 'Costo Unit'} <= set(df_d2.columns):
+            rt = resumen_por_tipo(df_d2)
+            rt = rt[rt['Uds'] > 0] if tipo_f != "Todos" else rt
+            st.dataframe(
+                rt.rename(columns={'Uds': 'Uds disponibles', 'Valor': 'Valor a costo', 'Pct': '% del valor'})
+                  .style.format({'Uds disponibles': '{:,.0f}', 'Valor a costo': '${:,.0f}', '% del valor': '{:.1f}%'}),
+                hide_index=True, width='stretch', height=150,
+            )
 
         cols2 = [c for c in ['Bodega', 'Ubicacion', 'Tipo', 'SKU', 'Producto', 'Categoria',
                               'Marca', 'Qty', 'Reservada', 'Disponible', 'Costo Unit', 'Valor'] if c in df_d2.columns]
