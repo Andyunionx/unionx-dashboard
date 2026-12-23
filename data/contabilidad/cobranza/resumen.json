@@ -1,32 +1,32 @@
 {
-  "generado_en": "2026-12-23T03:54:14.861774",
+  "generado_en": "2026-12-23T12:50:29.480748",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 16086,
-  "total_monto_pendiente_clp": 795411306.0,
+  "total_documentos_pendientes": 16140,
+  "total_monto_pendiente_clp": 795869878.0,
   "monto_por_aging": {
-    "+90 días": 84362171.0,
-    "1-30 días": 460166588.0,
+    "+90 días": 84186391.0,
+    "1-30 días": 461938413.0,
     "31-60 días": 60908461.0,
     "61-90 días": 72995260.0,
-    "Vigente": 116978826.0
+    "Vigente": 115841353.0
   },
   "monto_por_tipo": {
-    "BOLETA": 682305525.0,
+    "BOLETA": 682764097.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 108965368.0
+      "monto": 110268477.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 102114754.0
+      "monto": 102291589.0
     },
     {
       "partner": "Cliente Kitchen Center",
-      "monto": 99592059.0
+      "monto": 100060806.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -38,7 +38,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45415289.0
+      "monto": 45435160.0
     },
     {
       "partner": "Cliente Ripley",
@@ -54,7 +54,7 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 18591532.0
+      "monto": 18741522.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -62,7 +62,7 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 16370219.0
+      "monto": 16515501.0
     },
     {
       "partner": "Comercial ECCSA S A",
@@ -70,11 +70,11 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 14413794.0
+      "monto": 14437458.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 10459678.0
+      "monto": 10486658.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -97,6 +97,6 @@
       "monto": 7205264.0
     }
   ],
-  "notas_credito_count": 804,
+  "notas_credito_count": 805,
   "pedidos_venta_count": 10000
 }
