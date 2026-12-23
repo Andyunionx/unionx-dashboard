@@ -117,6 +117,31 @@ def _lista_glosas(xs, k=3, minimo=50_000):
     return (txt + (f' y {resto} menor{"es" if resto > 1 else ""}' if resto else '')) if vis else f'{len(xs)} glosa{"s" if len(xs) > 1 else ""} menor{"es" if len(xs) > 1 else ""}'
 
 
+def flota_propia_hist(sh, base):
+    """Abono de flota propia de Ripley, montos positivos por mes: lo FACTURADO (base: la carga de Gabriela hasta
+    oct-2026 y nuestras facturas desde nov, en el mes del corte) y lo PAGADO por Ripley en sus liquidaciones (pestaña
+    2b, en el mes de la liquidación). La liquidación paga facturas nuestras, así que no se compara con la carga: solo
+    se controla que Ripley no abone más de lo facturado (Gabriela 22-dic-2026)."""
+    fact = base[D.es_flota_propia(base)].groupby('Mes')['Monto'].sum()
+    try:
+        vl = sh.worksheet(D.H_LIQ).get_all_values(value_render_option='UNFORMATTED_VALUE')
+        l = pd.DataFrame(vl[1:], columns=vl[0])
+        l['Valor'] = pd.to_numeric(l['Valor'], errors='coerce').fillna(0)
+        l['Mes'] = l['Mes'].map(PA.mes_str)
+        l['Canal'] = D.canonizar(l['Canal'], ['Ripley'])
+        pag = -l[D.es_flota_propia(l)].groupby('Mes')['Valor'].sum()
+    except Exception as e:
+        print(f'   [WARN] flota propia: sin la pestaña 2b ({type(e).__name__}: {e})')
+        pag = pd.Series(dtype=float)
+    return fact, pag
+
+
+def fp_sin_factura(fact, pag, mstr, pago_mes) -> float:
+    """Lo que Ripley abonó por flota propia hasta el mes mstr (liquidaciones anteriores + la del mes) por sobre lo
+    facturado con corte hasta ese mes. > 0 = abonó algo que no facturamos (o la factura no está en la base)."""
+    return float(pag[pag.index < mstr].sum() + pago_mes - fact[fact.index <= mstr].sum())
+
+
 # ───────────────────────── datos ─────────────────────────
 def cargar():
     gc = D._cli()
@@ -726,6 +751,7 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
                 auto_rows.append((MESES_ES[mes], canal, desc, len(fs), max((f['modifiedTime'][:10] for f, _ in fs), default='')))
         if cuadrar:
             import rentabilidad_liquidaciones as RL
+            fp_fact, fp_pag = flota_propia_hist(sh, base)
             for mstr in [M1] + sorted(X['en_curso']):
                 mes = int(mstr[5:7])
                 if not any(arbol.get(c, {}).get(mes) for c in ESPERADO):
@@ -733,12 +759,19 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
                 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
                     bajar_mes(drv, arbol, mes, Path(td))
                     liq = RL.leer_carpeta(Path(td))
-                a = liq[liq['canal'].isin(MK)].groupby('canal')['monto_neto'].sum()
-                b = gab[(gab['Mes'] == mstr) & gab['Canal'].isin(MK)].groupby('Canal')['Valor'].sum()
+                liq = liq[liq['canal'].isin(MK)]
+                gm = gab[(gab['Mes'] == mstr) & gab['Canal'].isin(MK)]
+                # flota propia de Ripley = pago de facturas NUESTRAS: no se compara con la carga (ver flota_propia_hist)
+                fl = D.es_flota_propia(liq.rename(columns={'canal': 'Canal', 'glosa': 'Glosa'}))
+                fg = D.es_flota_propia(gm)
+                a = liq[~fl].groupby('canal')['monto_neto'].sum()
+                b = gm[~fg].groupby('Canal')['Valor'].sum()
                 q = pd.DataFrame({'agente': a, 'carga': b}).fillna(0)
                 q['dif'] = q['agente'] - q['carga']
                 q = q.reindex(MK).fillna(0)
-                q['ex'] = [explicar_cuadre(liq[liq['canal'] == c], gab[(gab['Mes'] == mstr) & (gab['Canal'] == c)]) for c in MK]
+                q['ex'] = [explicar_cuadre(liq[~fl & (liq['canal'] == c)], gm[~fg & (gm['Canal'] == c)]) for c in MK]
+                q['fp'] = [float(liq.loc[fl & (liq['canal'] == c), 'monto_neto'].sum()) for c in MK]
+                q['fp_sobra'] = [fp_sin_factura(fp_fact, fp_pag, mstr, -q.loc[c, 'fp']) if q.loc[c, 'fp'] else 0.0 for c in MK]
                 cuadre[mstr] = q
     except Exception as e:
         print(f'   [WARN] automatización: {type(e).__name__}: {e}')
@@ -746,9 +779,11 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
     def estado_cuadre(r):
         """cuadra = total ±2%. Si no, se mira glosa a glosa: lo que la carga suma aparte (Recíbelo, Blue Express,
         marketing facturado aparte) no es diferencia; un abono o cargo de la liquidación que la carga no tiene
-        (≥ $100 mil o ≥2% de la carga) se marca «revisar»."""
+        (≥ $100 mil o ≥2% de la carga) se marca «revisar». El abono de flota propia de Ripley no se compara (es pago
+        de facturas nuestras): solo marca «revisar» si Ripley abonó más de lo que facturamos."""
+        fp_mal = float(r.get('fp_sobra', 0) or 0) > 1000
         if r.carga and r.agente and abs(r.dif) <= abs(r.carga) * 0.02:
-            return 'cuadra', 'good'
+            return ('revisar', 'warn') if fp_mal else ('cuadra', 'good')
         if not r.agente:
             return 'sin archivo', 'warn'
         if not r.carga:
@@ -756,22 +791,26 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
         ex = r['ex'] if 'ex' in r.index else None
         if isinstance(ex, dict) and abs(ex['dif_comun']) <= abs(r.carga) * 0.02:
             tope = max(100_000, abs(r.carga) * 0.02)
-            if any(abs(v) >= tope for _, v in ex['solo_carpeta']):
+            if fp_mal or any(abs(v) >= tope for _, v in ex['solo_carpeta']):
                 return 'revisar', 'warn'
             return 'cuadra glosa a glosa', 'good'
         return f'dif. {mm(r.dif)}', 'bad'
 
     def explica_cuadre(r):
         ex = r['ex'] if 'ex' in r.index else None
-        if not isinstance(ex, dict) or not (r.carga and r.agente) or abs(r.dif) <= abs(r.carga) * 0.02:
-            return ''
         t = []
-        if ex['solo_carga']:
-            t.append('La carga suma aparte: ' + _lista_glosas(ex['solo_carga']) + '.')
-        if ex['solo_carpeta']:
-            t.append('La liquidación trae y la carga no: ' + _lista_glosas(ex['solo_carpeta']) + '.')
-        if abs(ex['dif_comun']) > abs(r.carga) * 0.02:
-            t.append(f'En las glosas comunes la diferencia es {mm(ex["dif_comun"])}.')
+        if isinstance(ex, dict) and r.carga and r.agente and abs(r.dif) > abs(r.carga) * 0.02:
+            if ex['solo_carga']:
+                t.append('La carga suma aparte: ' + _lista_glosas(ex['solo_carga']) + '.')
+            if ex['solo_carpeta']:
+                t.append('La liquidación trae y la carga no: ' + _lista_glosas(ex['solo_carpeta']) + '.')
+            if abs(ex['dif_comun']) > abs(r.carga) * 0.02:
+                t.append(f'En las glosas comunes la diferencia es {mm(ex["dif_comun"])}.')
+        fp = float(r.get('fp', 0) or 0)
+        if fp:
+            t.append(f'Flota propia {mm(fp)}: es el pago de facturas nuestras; la macro lo toma de las facturas y no se compara con la carga.')
+        if float(r.get('fp_sobra', 0) or 0) > 1000:
+            t.append(f'Ripley abonó {mm(r["fp_sobra"])} de flota propia por sobre lo facturado: revisar.')
         return ' '.join(t)
 
     qm = cuadre.get(M1)
@@ -791,6 +830,7 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
         {'label': f'Lectura automática · {l1}', 'valor': f'{cuadran}/5', 'unidad': 'canales',
          'meta': 'cuadran glosa a glosa con la carga manual (±2%)', 'color': GOOD if cuadran == 5 else AMBER,
          'expl': 'Lo que la carga suma aparte (facturas de Recíbelo y Blue Express, marketing facturado aparte) no es diferencia. '
+                 'El abono de flota propia de Ripley paga facturas nuestras y no se compara. '
                  '«Revisar» = la liquidación trae un abono o cargo que la carga no tiene.'},
     ]
     titulos = []

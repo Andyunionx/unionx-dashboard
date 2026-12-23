@@ -27,7 +27,7 @@ Uso:
     python macro_rentabilidad_canal.py --desde 2026-05 --hasta 2026-08
     python macro_rentabilidad_canal.py --plantilla     # planilla vacía p/ Gabriela
 """
-import argparse, json, os, sys
+import argparse, datetime as dt, json, os, re, sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -135,21 +135,85 @@ def modalidad_odoo(pedidos):
     return out
 
 
+# Abono de flota propia de Ripley (cofinanciamiento de los pedidos que despachamos con flota propia). La factura la
+# emitimos NOSOTROS a Ripley («Despacho Flota Propia FP<ddmmaaaa>», un corte por línea), a veces el mes siguiente al
+# corte, y el extract la deja como venta de «Ripley tienda» o «UnionX B2B». En la macro NO es venta: es un abono en
+# la comisión de envío de Ripley, en el mes del CORTE (devengado; Andrés 10-nov-2026).
+#   · Hasta oct-2026 Gabriela lo cargaba a mano en su pestaña.
+#   · Desde nov-2026 no lo carga (22-dic-2026: «la factura es nuestra»): la macro lo toma sola de las facturas.
+# Regla para no contarlo dos veces: en un mes en que la carga de Gabriela que entra a la base ya trae el abono, manda
+# su carga y no se suman las facturas (macro_rentabilidad_drive.armar_base).
+GLOSA_FLOTA_PROPIA = 'Abono por uso de flota propia'
+FUENTE_FLOTA_PROPIA = 'Factura flota propia'
+_FP = {}
+
+
+def _corte_fp(*textos):
+    """('Despacho Flota Propia FP30092026', …) → ('FP30092026', '2026-09'). None si ningún texto trae una fecha de
+    corte válida (año 2024–2035)."""
+    for t in textos:
+        for d, m, a in re.findall(r'FP\s*(\d{2})(\d{2})(\d{4})', str(t or '').upper()):
+            try:
+                f = dt.date(int(a), int(m), int(d))
+            except ValueError:
+                continue
+            if 2024 <= f.year <= 2035:
+                return f'FP{d}{m}{a}', f'{a}-{m}'
+    return None
+
+
+def lineas_flota_propia() -> pd.DataFrame:
+    """Líneas de las FAC y N/C de flota propia en Odoo (producto o descripción con «flota propia»), una consulta por
+    corrida. Columnas: documento (account.move.name, como el RAW), tipo, estado, fecha, linea, neto (sin IVA; las N/C
+    en negativo), corte y mes (el del corte; vacío si la línea no trae una fecha de corte válida)."""
+    if 'df' not in _FP:
+        rpc = _odoo()
+        ls = rpc('account.move.line', 'search_read',
+                 ['|', ['product_id.name', 'ilike', 'flota propia'], ['name', 'ilike', 'flota propia'],
+                  ['display_type', '=', 'product'], ['move_id.move_type', 'in', ['out_invoice', 'out_refund']]],
+                 fields=['move_id', 'name', 'product_id', 'price_subtotal'])
+        # move_id[1] es el display_name: en las N/C trae «(Reversión de: …)»; el RAW guarda solo `name`
+        ids = sorted({l['move_id'][0] for l in ls})
+        mv = {m['id']: m for m in rpc('account.move', 'read', ids,
+                                       fields=['name', 'move_type', 'state', 'invoice_date', 'date'])} if ids else {}
+        filas = []
+        for l in ls:
+            m = mv[l['move_id'][0]]
+            fecha = str(m.get('invoice_date') or m.get('date') or '')[:10]
+            corte = _corte_fp(l.get('name'), (l.get('product_id') or [0, ''])[1])
+            filas.append({'documento': m['name'], 'tipo': m['move_type'], 'estado': m['state'], 'fecha': fecha,
+                          'linea': str(l.get('name') or ''),
+                          'neto': (-1 if m['move_type'] == 'out_refund' else 1) * float(l.get('price_subtotal') or 0),
+                          'corte': corte[0] if corte else '', 'mes': corte[1] if corte else ''})
+        _FP['df'] = pd.DataFrame(filas, columns=['documento', 'tipo', 'estado', 'fecha', 'linea', 'neto', 'corte', 'mes'])
+    return _FP['df'].copy()
+
+
 def docs_flota_propia():
-    """Documentos del cofinanciamiento de flota propia de Ripley (FAC/N-C «Despacho Flota
-    Propia FP<corte>»). Ripley paga por los pedidos que despachamos con flota propia; se
-    factura el mes siguiente al corte y el extract lo deja como venta de «Ripley tienda»
-    o «UnionX B2B». Ese ingreso entra DEVENGADO (mes del corte) en la carga de Gabriela
-    como «Abono por uso de flota propia» (Comisión envío, Flex (Flota Propia)): si además
-    queda en el RAW, se cuenta dos veces y en el mes equivocado (Gabriela 10-nov-2026)."""
-    rpc = _odoo()
-    ls = rpc('account.move.line', 'search_read',
-             ['|', ['product_id.name', 'ilike', 'flota propia'], ['name', 'ilike', 'flota propia'],
-              ['display_type', '=', 'product'], ['move_id.move_type', 'in', ['out_invoice', 'out_refund']]],
-             fields=['move_id'])
-    # move_id[1] es el display_name: en las N/C trae «(Reversión de: …)»; el RAW guarda solo `name`
-    ids = sorted({l['move_id'][0] for l in ls})
-    return {m['name'] for m in rpc('account.move', 'read', ids, fields=['name'])} if ids else set()
+    """Documentos de flota propia (cualquier estado): se sacan del RAW para que no se cuenten como venta."""
+    return set(lineas_flota_propia()['documento'])
+
+
+def filas_flota_propia(meses) -> pd.DataFrame:
+    """El abono de flota propia como costo comercial de Ripley, desde nuestras facturas publicadas: Comisión envío,
+    Envío directo, con el signo de la carga de Gabriela (abono negativo), una fila por mes del corte.
+    Una línea SIN corte FPddmmaaaa válido NO se suma (se avisa con documento y monto): ponerla en el mes de la
+    factura podía contar dos veces un corte que Gabriela ya cargó en su mes (ej. corte de octubre facturado en
+    noviembre). El documento igual queda fuera de la venta (docs_flota_propia)."""
+    ls = lineas_flota_propia()
+    ls = ls[ls['estado'] == 'posted']
+    for _, r in ls[ls['corte'] == ''].iterrows():
+        print(f'[flota propia] [WARN] {r["documento"]} ({r["fecha"]}) ${r["neto"]:,.0f}: la línea no trae un corte '
+              f'FPddmmaaaa válido («{r["linea"][:60]}»); NO se suma al abono', flush=True)
+    ls = ls[(ls['corte'] != '') & ls['mes'].isin(set(meses))]
+    g = ls.groupby('mes', as_index=False)['neto'].sum()
+    g = g[g['neto'].round() != 0]
+    if not len(g):
+        return pd.DataFrame(columns=COLS)
+    return pd.DataFrame({'Año': g['mes'].str[:4].astype(int), 'Mes': g['mes'], 'Línea de negocio': '',
+                         'Canal': 'Ripley', 'Modalidad': 'Envío directo', 'Centro de costo': 'Comisión envío',
+                         'Glosa': GLOSA_FLOTA_PROPIA, 'Valor': (-g['neto']).round(0),
+                         'Fuente': FUENTE_FLOTA_PROPIA})[COLS]
 
 
 def cargar_raw(desde, hasta):
@@ -173,7 +237,7 @@ def construir(desde, hasta):
     fp = v['documento'].astype(str).isin(docs_flota_propia())
     if fp.any():
         print(f'[flota propia] {int(fp.sum())} filas fuera del RAW (neto ${v.loc[fp, "venta_neta"].sum():,.0f}): '
-              'el ingreso va devengado en la carga de Gabriela', flush=True)
+              'no es venta; va como abono de la comisión de envío de Ripley en el mes del corte', flush=True)
         v = v[~fp]
 
     peds = sorted({p for p in v['pedido'].astype(str) if p.startswith('S')})

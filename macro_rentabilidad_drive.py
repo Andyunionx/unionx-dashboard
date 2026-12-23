@@ -41,7 +41,7 @@ H_RAW, H_GAB, H_CON, H_INS = '1. RAW ventas', '2. Carga Gabriela', '3. Consolida
 
 sys.path.insert(0, str(ROOT))
 from macro_rentabilidad_canal import (construir, COLS, CC_GABRIELA,  # noqa: E402
-                                      SIGNO, MOD_GABRIELA)
+                                      SIGNO, MOD_GABRIELA, filas_flota_propia)
 
 H_BASE, H_DIN, H_PCT = '5. Base dinámica', '6. Rentabilidad', '7. Rentabilidad %'
 H_LIQ = '2b. Liquidaciones (automático)'
@@ -67,6 +67,12 @@ def canonizar(canales: pd.Series, ref) -> pd.Series:
     return canales.map(f)
 
 
+def es_flota_propia(d: pd.DataFrame) -> pd.Series:
+    """Filas del abono de flota propia de Ripley (en la carga, en la lectura o desde las facturas). Es factura
+    nuestra: en la macro entra desde las facturas (ver filas_flota_propia), no desde la liquidación de Ripley."""
+    return (d['Canal'].astype(str) == 'Ripley') & d['Glosa'].astype(str).str.lower().str.contains('flota propia')
+
+
 def combinar(gab: pd.DataFrame, liq) -> pd.DataFrame:
     """Costos comerciales que entran a la base. Por canal × mes se usa UNA sola fuente: la carga de Gabriela si cargó
     ese canal ese mes (al menos la mitad de lo que da la lectura de su carpeta), o la lectura automática si no (canal
@@ -80,6 +86,9 @@ def combinar(gab: pd.DataFrame, liq) -> pd.DataFrame:
         return gab
     es_regla = liq['Glosa'].astype(str).str.contains(r'\(regla\)|Aporte comercial \(provisión\)', regex=True)
     regla, carpeta = liq[es_regla], liq[~es_regla]
+    # el abono de flota propia que trae la liquidación de Ripley es el pago de NUESTRAS facturas: entra desde las
+    # facturas (armar_base), en el mes del corte; desde la liquidación se contaría dos veces (Gabriela 22-dic-2026)
+    carpeta = carpeta[~es_flota_propia(carpeta)]
     k = ['Mes', 'Canal']
     tg = gab.groupby(k)['Valor'].sum() if len(gab) else pd.Series(dtype=float)
     tl = carpeta.groupby(k)['Valor'].sum()
@@ -342,6 +351,28 @@ def comerciales(t, vals_gab, liq=None) -> pd.DataFrame:
     return combinar(g, liq)
 
 
+def con_flota_propia(g: pd.DataFrame, meses, fp=None) -> pd.DataFrame:
+    """Suma a los costos comerciales el abono de flota propia de Ripley desde nuestras facturas, en el mes del corte.
+    Regla de corte: en un mes en que la carga de Gabriela que entra a la base (g) ya trae el abono, manda su carga
+    y las facturas de ese mes no se suman (ago–oct 2026 los cargó a mano); si las dos fuentes difieren, se avisa.
+    Sin acceso a Odoo la base sale sin las facturas y se avisa en el log. fp: filas ya leídas (pruebas)."""
+    try:
+        fp = filas_flota_propia(meses) if fp is None else fp
+    except Exception as e:
+        print(f'[flota propia] [WARN] sin las facturas de Odoo, la base sale sin el abono automático: {type(e).__name__}: {e}')
+        return g
+    if not len(fp):
+        return g
+    man = g[es_flota_propia(g) & (g['Fuente'] == 'Gabriela')].groupby('Mes')['Valor'].sum()
+    for m, v in fp.groupby('Mes')['Valor'].sum().items():
+        if m in man.index:
+            aviso = '' if abs(man[m] - v) <= 1 else f' — NO CALZA con las facturas (${-v:,.0f})'
+            print(f'[flota propia] {m}: manda la carga de Gabriela (${-man[m]:,.0f}){aviso}')
+        else:
+            print(f'[flota propia] {m}: abono desde las facturas ${-v:,.0f}')
+    return pd.concat([g, fp[~fp['Mes'].isin(man.index)]], ignore_index=True)
+
+
 def armar_base(t, vals_gab, liq=None):
     """RAW + costos comerciales (carga de Gabriela o lectura de sus liquidaciones, ver combinar()), con el
     monto ya con signo y la modalidad resuelta.
@@ -351,7 +382,7 @@ def armar_base(t, vals_gab, liq=None):
     del mes: es el único repartidor que tenemos, y queda declarado acá para que
     nadie lo lea como un dato informado.
     """
-    g = comerciales(t, vals_gab, liq)
+    g = con_flota_propia(comerciales(t, vals_gab, liq), sorted(t['Mes'].astype(str).unique()))
     g['Línea de negocio'] = g['Línea de negocio'].replace('', pd.NA)
 
     vent = t[t['Centro de costo'] == 'Ingreso venta']
@@ -629,6 +660,7 @@ def main():
         vista = liq.copy()
         vista['Usada en la base'] = ['Sí' if (m, c, cc) in claves else 'No (manda la carga de Gabriela)'
                                      for m, c, cc in zip(vista['Mes'], vista['Canal'], vista['Centro de costo'])]
+        vista.loc[es_flota_propia(vista), 'Usada en la base'] = 'No (factura nuestra: entra desde las facturas de flota propia)'
         fuera = gab_df(vals_gab, fuera=True)
         if len(fuera):
             fuera = fuera.reindex(columns=COLS).assign(**{'Usada en la base': 'No (centro de costo no comercial, de la carga de Gabriela)'})
@@ -682,6 +714,10 @@ def main():
         ['5. Base dinámica', 'RAW + costos comerciales. Por canal y mes entra una sola fuente: tu carga si '
                              'cargaste ese canal ese mes, o la lectura de tus liquidaciones si no. Las reglas de comisión '
                              '(LATAM, CMR, El Volcán) y el Control Aportes se suman aparte. La columna Fuente dice cuál se usó.'],
+        ['Flota propia de Ripley', 'El abono lo facturamos nosotros: no es venta. Entra solo, desde nuestras facturas '
+                                   '(glosa FPddmmaaaa), como «Abono por uso de flota propia» en la comisión de envío de Ripley, '
+                                   'en el mes del corte (Fuente «Factura flota propia»). No hace falta cargarlo; si lo cargas en '
+                                   'un mes, ese mes manda tu carga.'],
         ['', ''],
         ['QUÉ LLENAR EN TU PESTAÑA', ''],
         ['Glosa', 'La glosa contable que corresponda. Son siempre las mismas y se repiten mes a mes.'],

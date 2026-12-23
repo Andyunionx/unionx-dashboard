@@ -68,6 +68,9 @@ def leer_mes(drv, arbol, mes):
 
 
 def cuadre(liq, gab, mes_str, canales):
+    # el abono de flota propia de Ripley paga facturas nuestras: la macro lo toma de las facturas, no se compara
+    liq = liq[~R.D.es_flota_propia(liq.rename(columns={'canal': 'Canal', 'glosa': 'Glosa'}))]
+    gab = gab[~R.D.es_flota_propia(gab)]
     a = liq[liq['canal'].isin(canales)].groupby(['canal', 'centro_costo'])['monto_neto'].sum()
     g = gab[(gab['Mes'] == mes_str) & gab['Canal'].isin(canales)].groupby(['Canal', 'cc'])['Valor'].sum()
     g.index.names = a.index.names
