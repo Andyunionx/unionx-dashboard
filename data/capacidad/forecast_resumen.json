@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-22T18:29:20.178979",
+  "generado_en": "2026-12-23T00:53:11.784948",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1378,
-    "posiciones_ocupadas_hoy": 579,
-    "posiciones_libres_hoy": 799,
-    "pct_ocupacion_hoy": 42.0,
-    "m3_stock_calculado": 706.0
+    "posiciones_ocupadas_hoy": 577,
+    "posiciones_libres_hoy": 801,
+    "pct_ocupacion_hoy": 41.9,
+    "m3_stock_calculado": 705.9
   },
   "pico_proyectado": {
-    "fecha": "2026-12-22",
-    "posiciones_ocupadas": 566.7,
-    "pct_ocupacion": 41.1
+    "fecha": "2026-12-23",
+    "posiciones_ocupadas": 569.4,
+    "pct_ocupacion": 41.3
   },
   "minimo_proyectado": {
     "fecha": "2027-02-19",
-    "posiciones_ocupadas": 431.4,
-    "pct_ocupacion": 31.3
+    "posiciones_ocupadas": 441.7,
+    "pct_ocupacion": 32.1
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -81,8 +81,8 @@
     "sku_fallback": 4,
     "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 52960.0,
-    "demanda_cumplida_unidades": 15353.0,
-    "demanda_no_cubierta_unidades_total": 37607.0,
+    "demanda_cumplida_unidades": 15354.0,
+    "demanda_no_cubierta_unidades_total": 37606.0,
     "pct_demanda_cumplida": 29.0,
     "sku_sin_match_stock_count": 49,
     "top_no_cubiertos": [
@@ -173,7 +173,7 @@
       },
       {
         "sku": "1629726159155",
-        "unid_no_cubiertas": 136.0,
+        "unid_no_cubiertas": 135.0,
         "sin_match_stock": true
       },
       {
@@ -183,7 +183,7 @@
       },
       {
         "sku": "LHMOMAK-BK",
-        "unid_no_cubiertas": 122.0,
+        "unid_no_cubiertas": 121.0,
         "sin_match_stock": true
       }
     ],
