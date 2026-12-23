@@ -3546,7 +3546,7 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-11-17 20:16:59Z",
-    "ts_actualizado": "2026-12-22 18:34:48Z",
+    "ts_actualizado": "2026-12-23 18:29:08Z",
     "log": [
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-B Dinasty SZ 40HQ.xlsx · descargado",
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-A Innovatek SZ 40HQ .xlsx · descargado",
@@ -3631,7 +3631,10 @@
       "2026-12-21 20:39:17Z · PO NO creada: sin líneas resolubles",
       "2026-12-22 18:34:41Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
       "2026-12-22 18:34:42Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-22 18:34:48Z · PO NO creada: sin líneas resolubles"
+      "2026-12-22 18:34:48Z · PO NO creada: sin líneas resolubles",
+      "2026-12-23 18:29:03Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
+      "2026-12-23 18:29:03Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-23 18:29:08Z · PO NO creada: sin líneas resolubles"
     ],
     "productos_sin_sku": [
       "PJ-1200W",
@@ -3783,6 +3786,45 @@
     "ts_actualizado": "2026-11-24 21:47:09Z",
     "log": [
       "2026-11-24 21:47:09Z · PI detectado: 26TP1031PI Gift box .xls · descargado"
+    ]
+  },
+  "26TP1222": {
+    "embarque": "26TP1222",
+    "fase": 1,
+    "pi": null,
+    "pl": {
+      "msg_id": "1a2a29ca84d7f953",
+      "filename": "26TP1222PI PL.xlsx",
+      "attachment_id": "ANGjdJ_R1GY5vs_PG4rKZk_dacXfnwuL9H6ljWzeD59RiVzzWBBMREW3DTATKYwpaeBtCU_D_V9Q9wgZ9fBLSIMsikpNGD2q2hhaG53z-JvYnbnAOv9ecKDzvKuYAOsWIIcDyEqSkNpVuURACGLEJkB4FXdSqtMicv4xhiwOFsoc4fUMgUQQ7EeAiyPWwp9smCnPeH8aX7z3Ay_q3xC5B1aOGmCCkGufGWT5EGHXFzqvOugDhvYDkI4IbjloB8dSOzPU5jF6QbHjZg-4VesuVdNrdhiVO3IE8yaVPXSDyCpY-wy520qrSNNS5H_3uolLFPSOdJfqUkPX4jdY6GERdSBe3SrdXc1I1b_U6XeACWRwdXwAMCJCa-5RlsOZABgZJBD2c9V5b2FUwjkGoyWVXnQojk6lIXByCcn7J0Dpgg",
+      "subject": "about the shipping",
+      "date": "Wed, 23 Dec 2026 19:13:05 +0800 (GMT+08:00)",
+      "path": "/home/runner/work/unionx-dashboard/unionx-dashboard/agente-comex-auto/data/inbox/26TP1222/26TP1222PI PL.xlsx"
+    },
+    "pi_candidatos": [],
+    "pl_candidatos": [
+      {
+        "msg_id": "1a2a29ca84d7f953",
+        "filename": "26TP1222PI PL.xlsx",
+        "attachment_id": "ANGjdJ_R1GY5vs_PG4rKZk_dacXfnwuL9H6ljWzeD59RiVzzWBBMREW3DTATKYwpaeBtCU_D_V9Q9wgZ9fBLSIMsikpNGD2q2hhaG53z-JvYnbnAOv9ecKDzvKuYAOsWIIcDyEqSkNpVuURACGLEJkB4FXdSqtMicv4xhiwOFsoc4fUMgUQQ7EeAiyPWwp9smCnPeH8aX7z3Ay_q3xC5B1aOGmCCkGufGWT5EGHXFzqvOugDhvYDkI4IbjloB8dSOzPU5jF6QbHjZg-4VesuVdNrdhiVO3IE8yaVPXSDyCpY-wy520qrSNNS5H_3uolLFPSOdJfqUkPX4jdY6GERdSBe3SrdXc1I1b_U6XeACWRwdXwAMCJCa-5RlsOZABgZJBD2c9V5b2FUwjkGoyWVXnQojk6lIXByCcn7J0Dpgg",
+        "subject": "about the shipping",
+        "date": "Wed, 23 Dec 2026 19:13:05 +0800 (GMT+08:00)",
+        "path": "/home/runner/work/unionx-dashboard/unionx-dashboard/agente-comex-auto/data/inbox/26TP1222/26TP1222PI PL.xlsx"
+      }
+    ],
+    "flete_usd": null,
+    "flete_moneda": null,
+    "seimex_ref": null,
+    "eta_puerto": null,
+    "eta_bodega": null,
+    "costeo_path": null,
+    "skus": [],
+    "skus_faltantes": null,
+    "po_id": null,
+    "po_name": null,
+    "ts_creado": "2026-12-23 18:28:41Z",
+    "ts_actualizado": "2026-12-23 18:28:41Z",
+    "log": [
+      "2026-12-23 18:28:41Z · PL detectado: 26TP1222PI PL.xlsx · descargado"
     ]
   }
 }
