@@ -30,6 +30,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -81,6 +82,39 @@ def mm(x):
 
 def nom(m):
     return MESES_ES[int(m[5:7])]
+
+
+def _k_glosa(s) -> str:
+    """Llave de glosa para cuadrar: sin tildes ni mayúsculas, y solo lo que va antes de « / » (la carga junta dos
+    escrituras así: «Envio: Cofinanciamiento logistico / Cofinanciamiento Logistico»)."""
+    s = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'\s+', ' ', s.split(' / ')[0]).strip()
+
+
+def explicar_cuadre(a: pd.DataFrame, b: pd.DataFrame) -> dict:
+    """Abre por glosa la diferencia de un canal × mes. a = lectura de la carpeta (glosa, monto_neto); b = carga manual
+    (Glosa, Valor). Devuelve la diferencia en las glosas que están en los dos lados, lo que la carga suma aparte
+    (facturas de Recíbelo y Blue Express, marketing facturado aparte) y lo que la liquidación trae y la carga no
+    (abonos). Reunión de control de gestión 22-dic-2026: la diferencia de noviembre en Mercado Libre era la factura
+    de Recíbelo que se carga aparte, no un error de la lectura."""
+    ka, kb = a['glosa'].map(_k_glosa), b['Glosa'].map(_k_glosa)
+    sa, sb = a.groupby(ka)['monto_neto'].sum(), b.groupby(kb)['Valor'].sum()
+    nom_a, nom_b = a.groupby(ka)['glosa'].first(), b.groupby(kb)['Glosa'].first()
+    comun = sa.index.intersection(sb.index)
+
+    def lista(s, nm):
+        s = s[s.abs() >= 1]
+        return [('(sin glosa)' if k in ('', 'nan') else str(nm[k]), float(v)) for k, v in s.reindex(s.abs().sort_values(ascending=False).index).items()]
+    return dict(dif_comun=float(sa[comun].sum() - sb[comun].sum()),
+                solo_carga=lista(sb.drop(comun), nom_b), solo_carpeta=lista(sa.drop(comun), nom_a))
+
+
+def _lista_glosas(xs, k=3, minimo=50_000):
+    """Las glosas que mueven la cifra (≥ $50 mil), hasta k; el resto se resume."""
+    vis = [(g, v) for g, v in xs if abs(v) >= minimo][:k]
+    resto = len(xs) - len(vis)
+    txt = ' · '.join(f'{g} {mm(v)}' for g, v in vis)
+    return (txt + (f' y {resto} menor{"es" if resto > 1 else ""}' if resto else '')) if vis else f'{len(xs)} glosa{"s" if len(xs) > 1 else ""} menor{"es" if len(xs) > 1 else ""}'
 
 
 # ───────────────────────── datos ─────────────────────────
@@ -577,7 +611,7 @@ def dashboard_html(ctx):
     cuad = ''
     for mstr, filas in ctx['cuadre'].items():
         cuad += f'<div class="mini" style="margin-top:14px">Cuadre {nom(mstr).lower()} · lectura automática vs carga manual (neto)</div>' + _tabla(
-            ['Canal', 'Automática', 'Carga manual', 'Estado'], filas, ['left', 'right', 'right', 'left'])
+            ['Canal', 'Automática', 'Carga manual', 'Estado', 'Qué explica la diferencia'], filas, ['left', 'right', 'right', 'left', 'left'])
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rentabilidad por canal</title><style>
 :root{{--navy:{NAVY};--blue:{BLUE};--ink:{INK};--mute:{MUTE};--rule:{RULE};--bg:{BG};--good:{GOOD};--bad:{BAD};--warn:{AMBER}}}
@@ -703,21 +737,46 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
                 b = gab[(gab['Mes'] == mstr) & gab['Canal'].isin(MK)].groupby('Canal')['Valor'].sum()
                 q = pd.DataFrame({'agente': a, 'carga': b}).fillna(0)
                 q['dif'] = q['agente'] - q['carga']
-                cuadre[mstr] = q.reindex(MK).fillna(0)
+                q = q.reindex(MK).fillna(0)
+                q['ex'] = [explicar_cuadre(liq[liq['canal'] == c], gab[(gab['Mes'] == mstr) & (gab['Canal'] == c)]) for c in MK]
+                cuadre[mstr] = q
     except Exception as e:
         print(f'   [WARN] automatización: {type(e).__name__}: {e}')
-    qm = cuadre.get(M1)
-    cuadran = int(((qm['dif'].abs() <= qm['carga'].abs() * 0.02) & (qm['carga'] != 0)).sum()) if qm is not None else 0
-    faltan = sum(1 for r in auto_rows if not r[3])
 
     def estado_cuadre(r):
+        """cuadra = total ±2%. Si no, se mira glosa a glosa: lo que la carga suma aparte (Recíbelo, Blue Express,
+        marketing facturado aparte) no es diferencia; un abono o cargo de la liquidación que la carga no tiene
+        (≥ $100 mil o ≥2% de la carga) se marca «revisar»."""
         if r.carga and r.agente and abs(r.dif) <= abs(r.carga) * 0.02:
             return 'cuadra', 'good'
         if not r.agente:
             return 'sin archivo', 'warn'
         if not r.carga:
             return 'sin carga', 'warn'
+        ex = r['ex'] if 'ex' in r.index else None
+        if isinstance(ex, dict) and abs(ex['dif_comun']) <= abs(r.carga) * 0.02:
+            tope = max(100_000, abs(r.carga) * 0.02)
+            if any(abs(v) >= tope for _, v in ex['solo_carpeta']):
+                return 'revisar', 'warn'
+            return 'cuadra glosa a glosa', 'good'
         return f'dif. {mm(r.dif)}', 'bad'
+
+    def explica_cuadre(r):
+        ex = r['ex'] if 'ex' in r.index else None
+        if not isinstance(ex, dict) or not (r.carga and r.agente) or abs(r.dif) <= abs(r.carga) * 0.02:
+            return ''
+        t = []
+        if ex['solo_carga']:
+            t.append('La carga suma aparte: ' + _lista_glosas(ex['solo_carga']) + '.')
+        if ex['solo_carpeta']:
+            t.append('La liquidación trae y la carga no: ' + _lista_glosas(ex['solo_carpeta']) + '.')
+        if abs(ex['dif_comun']) > abs(r.carga) * 0.02:
+            t.append(f'En las glosas comunes la diferencia es {mm(ex["dif_comun"])}.')
+        return ' '.join(t)
+
+    qm = cuadre.get(M1)
+    cuadran = sum(1 for _, r in qm.iterrows() if estado_cuadre(r)[1] == 'good') if qm is not None else 0
+    faltan = sum(1 for r in auto_rows if not r[3])
 
     kpis = [
         {'label': f'Margen total · {l1}', 'valor': n(t1) if t1 is not None else '—', 'unidad': '%',
@@ -730,8 +789,9 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
          'meta': f'{len(alert)} requieren gestión', 'color': BAD if con_gestion == 0 else AMBER if alert else GOOD,
          'expl': 'Acciones con responsable trabajando y gestión registrada en la planilla.'},
         {'label': f'Lectura automática · {l1}', 'valor': f'{cuadran}/5', 'unidad': 'canales',
-         'meta': 'cuadran con la carga manual (±2%)', 'color': GOOD if cuadran == 5 else AMBER,
-         'expl': 'Las diferencias son documentos que aún no están en la carpeta (Envíame, marketing, factura Ripley).'},
+         'meta': 'cuadran glosa a glosa con la carga manual (±2%)', 'color': GOOD if cuadran == 5 else AMBER,
+         'expl': 'Lo que la carga suma aparte (facturas de Recíbelo y Blue Express, marketing facturado aparte) no es diferencia. '
+                 '«Revisar» = la liquidación trae un abono o cargo que la carga no tiene.'},
     ]
     titulos = []
     for dc in det:
@@ -752,7 +812,8 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
                          'sem_c': 'good' if sem.startswith('🟢') else 'bad' if sem.startswith('🔴') else 'warn' if sem.startswith('🟡') else 'neu',
                          'Responsable': str(r.get('Responsable', '')), 'Fecha': str(r.get('Fecha compromiso', '')).strip(),
                          'Gestion': str(r.get(rol['gestion_cur'] or '', '')).strip()})
-    cuadre_ctx = {m: [[f'<b>{c}</b>', mm(r.agente) if r.agente else '—', mm(r.carga) if r.carga else '—', _chip(*estado_cuadre(r))] for c, r in q.iterrows()]
+    cuadre_ctx = {m: [[f'<b>{c}</b>', mm(r.agente) if r.agente else '—', mm(r.carga) if r.carga else '—', _chip(*estado_cuadre(r)),
+                       H.escape(explica_cuadre(r)) or '—'] for c, r in q.iterrows()]
                   for m, q in cuadre.items()}
     ctx = dict(fecha=hoy.strftime('%d-%m-%Y'), titular=titular, intro=intro, kpis=kpis, l0=l0, l1=l1,
                mancuerna=[(d['canal'], d['mg0'], d['mg1']) for d in sorted(det, key=lambda d: -d['mg1'])],
@@ -792,9 +853,9 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
     cuad_mail = ''
     for mstr, q in cuadre.items():
         cuad_mail += (f'<p style="margin:12px 0 4px">Lectura automática de <b>{nom(mstr).lower()}</b> contra la carga manual (neto):</p><table style="border-collapse:collapse">'
-                      f'<tr>{th("Canal")}{th("Automática", "right")}{th("Carga manual", "right")}{th("Estado")}</tr>'
+                      f'<tr>{th("Canal")}{th("Automática", "right")}{th("Carga manual", "right")}{th("Estado")}{th("Qué explica la diferencia")}</tr>'
                       + ''.join(f'<tr><td style="{tdl};font-weight:600">{c}</td><td style="{tdl};text-align:right">{mm(r.agente) if r.agente else "—"}</td>'
-                                f'<td style="{tdl};text-align:right">{mm(r.carga) if r.carga else "—"}</td><td style="{tdl}">{estado_cuadre(r)[0]}</td></tr>' for c, r in q.iterrows()) + '</table>')
+                                f'<td style="{tdl};text-align:right">{mm(r.carga) if r.carga else "—"}</td><td style="{tdl}">{estado_cuadre(r)[0]}</td><td style="{tdl}">{H.escape(explica_cuadre(r)) or "—"}</td></tr>' for c, r in q.iterrows()) + '</table>')
     encurso = ''.join(f'<p style="margin:10px 0 0">Carga manual de <b>{nom(m).lower()}</b> en curso: faltan {", ".join(c for c in MK if c not in cs) or "ninguno"}.</p>' for m, cs in X['en_curso'].items())
     h3 = 'style="color:#1E3A5F;margin:18px 0 6px"'
     body = f"""<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;line-height:1.5;max-width:960px">

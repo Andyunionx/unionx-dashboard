@@ -42,6 +42,7 @@ MES_CORTO = {1: 'Ene', 2: 'Feb', 3: 'Mar', 4: 'Abr', 5: 'May', 6: 'Jun', 7: 'Jul
 MES_NUM = {v: k for k, v in MES_CORTO.items()}
 MOD_MAP = {'colecta': 'Colecta', 'fulfillment': 'Fulfillment', 'flex': 'Envío directo',
            'flex (flota propia)': 'Envío directo', 'envío directo': 'Envío directo', 'envio directo': 'Envío directo'}
+CARGO_CUENTA = {'sin pedido (cuenta)', 'general'}     # cargos de la cuenta, sin pedido (TOD-1/TOD-2 los excluyen)
 WEBS = ['Simplit web', 'Lhotse web', 'UnionX web']
 COLS_IZQ = ['ID', 'Canal', 'Prioridad (share de venta)', 'Acción', 'Indicador', 'Unidad', 'Meta propuesta']
 COLS_DER = ['Mes en curso (solo RAW)', 'Resultado del mes', 'Semáforo']
@@ -223,7 +224,12 @@ class Ctx:
         return None if x is None or y is None else x - y
 
     def pct_sin_mod(self, c, m):
+        """% de la carga CON pedido que quedó sin modalidad. Los cargos de la cuenta (Modalidad «Sin pedido (cuenta)»
+        o «General»: Product Ads, Asesoría Comercial, Seguidores, Desarrollo Estratégico, Productos Patrocinados) no
+        tienen pedido y por lo tanto no pueden tener modalidad: quedan fuera del numerador y del denominador. Siguen
+        en la rentabilidad del canal. Andrés, reunión de control de gestión 22-dic-2026."""
         x = self.solo_gab[(self.solo_gab['Canal'] == c) & (self.solo_gab['Mes'] == m)]
+        x = x[~x['Modalidad'].astype(str).str.strip().str.lower().isin(CARGO_CUENTA)]
         tot = x['Valor'].abs().sum()
         return float(x[x['mod'] == '']['Valor'].abs().sum()) / tot * 100 if tot else None
 
@@ -268,9 +274,9 @@ PLAN = [
      lambda x, m: x.pct_cc(WEBS, 'Comisión envío', m), None, 'Martín + Operaciones'),
     ('LAT-1', 'LATAM Pass', 'Revisar el costo de couriers de LATAM', 'Comisión de envío como % del ingreso', '%', 'gab', 'sube',
      lambda x, m: x.pct_cc('LATAM Pass', 'Comisión envío', m), None, 'Martín'),
-    ('TOD-1', 'Todos', 'Cargar la modalidad siempre que la liquidación la informe', '% de la carga de Mercado Libre sin modalidad', '%', 'gab', 'baja',
+    ('TOD-1', 'Todos', 'Cargar la modalidad siempre que la liquidación la informe', '% de la carga con pedido de Mercado Libre sin modalidad', '%', 'gab', 'baja',
      lambda x, m: x.pct_sin_mod('Mercado Libre', m), lambda x: 10.0, 'Gabriela'),
-    ('TOD-2', 'Todos', 'Cargar la modalidad siempre que la liquidación la informe', '% de la carga de Falabella sin modalidad', '%', 'gab', 'baja',
+    ('TOD-2', 'Todos', 'Cargar la modalidad siempre que la liquidación la informe', '% de la carga con pedido de Falabella sin modalidad', '%', 'gab', 'baja',
      lambda x, m: x.pct_sin_mod('Falabella', m), lambda x: 10.0, 'Gabriela'),
     ('TOD-3', 'Todos', 'Higiene de glosas (mayúsculas, nombres)', 'Glosas partidas en dos por escritura distinta (n)', 'n', 'gab', 'baja',
      lambda x, m: float(x.glosas_partidas(m)), lambda x: 0.0, 'Gabriela'),
