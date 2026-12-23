@@ -107,8 +107,16 @@ TOL_COSTO = 0.03
 STOCK_DESDE_MOVES = str((pd.Timestamp(VENTANA_DESDE) - pd.DateOffset(months=1)).date())
 STOCK_ROI = CACHE / "stock_diario_roi.parquet"
 BODEGA_PROPIA = "CA1"
-EXCLUIR_PATRON = (r"respuesto|repuesto|dummy|personalizaci|post venta|compostable|bolsa|cinta embalaje|"
-                  r"\bfilm\b|etiqueta|dice cup|corporativo")
+# 23-dic: «repuesto», «bolsa» y «film» en cualquier parte del nombre sacaban productos de venta (XRCADCANRR «Rueda de
+# Repuesto», Mochila HydroRoad «con Bolsa de Agua», Window Film). Repuesto/dummy solo al inicio del nombre.
+EXCLUIR_PATRON = (r"^\s*(?:repuestos?|respuestos?|dummy)\b|personalizaci|post venta|compostable|cinta embalaje|"
+                  r"etiqueta|dice cup|corporativo|bolsa botella")
+# 23-dic: el catálogo de Odoo (volumen, peso, kits) se vuelve a leer en cada corrida; antes quedaba fijo en el del 1-oct
+# (caché de Actions) y el ROI no veía las correcciones de Odoo ni el stock de los productos nuevos. ROI_REFRESCAR_ODOO=0 lo apaga.
+REFRESCAR_ODOO = os.environ.get("ROI_REFRESCAR_ODOO", "1").strip() != "0"
+# 23-dic: el campo volume de Odoo mezcla m³, litros y cm³. Implausible = más de M3_UNIT_MAX por unidad, o más de V_MIN_DENS
+# con menos de DENS_MIN kg/m³ (peso ÷ volumen). Se trata como sin medida (mediana de la categoría con datos válidos).
+M3_UNIT_MAX, DENS_MIN, V_MIN_DENS = 1.5, 15.0, 0.01
 
 SHEET_MAESTRA_PRODUCTOS = "1LskgqxkQXRza4gpRtOWWeeMh0uzkUTcg9JuN9xSMOh0"
 FILE_MAESTRA_PRICING = "1gVJmFCR19KbYkZfds7fH-62rJ0Zpt32P"
@@ -197,7 +205,7 @@ def bajar_odoo(refresh: bool) -> pd.DataFrame:
         import diagnostico_caja_odoo as dco
         rows = dco.conectar().search_read_paginated(
             "product.product", ["|", ("active", "=", True), ("active", "=", False)],
-            ["id", "default_code", "name", "active", "standard_price", "volume"], page_size=2000)
+            ["id", "default_code", "name", "active", "standard_price", "volume", "weight"], page_size=2000)
         df = pd.DataFrame(rows)
         df["default_code"] = df["default_code"].map(lambda x: str(x).strip() if x else "")
         df["name"] = df["name"].map(lambda x: str(x) if x else "")
@@ -419,6 +427,19 @@ def copia_productos() -> pd.DataFrame:
     return c.drop_duplicates("sku").set_index("sku")
 
 
+def volumen_odoo(prod: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """m³ por unidad desde el campo volume de Odoo (mediana por código). Devuelve (válidos, implausibles)."""
+    po = prod.assign(k=prod["default_code"].astype(str).str.strip().str.upper()).query("volume > 0")
+    vol = po.groupby("k")["volume"].median()
+    if "weight" in po.columns:
+        peso = po[po["weight"] > 0].groupby("k")["weight"].median().reindex(vol.index)
+    else:
+        peso = pd.Series(np.nan, index=vol.index)
+    dens = peso / vol
+    malo = (vol > M3_UNIT_MAX) | ((vol > V_MIN_DENS) & (dens < DENS_MIN))
+    return vol[~malo], vol[malo]
+
+
 def medidas() -> tuple[pd.Series, pd.Series]:
     """m³ por unidad: medidas oficiales → maestro enviado a Loginsa. Devuelve (m3, fuente)."""
     me = pd.read_parquet(ROOT / "data/comex/_medidas_oficiales.parquet")
@@ -557,9 +578,9 @@ def conciliacion_eerr(s: pd.DataFrame) -> pd.DataFrame:
 # ── Motor ───────────────────────────────────────────────────────────────────
 def calcular(refresh=False):
     bajar_drive(refresh)
-    prod = bajar_odoo(refresh)
+    prod = bajar_odoo(refresh or REFRESCAR_ODOO)
     pr, mae_pr, packs = cargar_pricing()
-    tmpl, kits = plantillas_y_kits(refresh)
+    tmpl, kits = plantillas_y_kits(refresh or REFRESCAR_ODOO)
     mp = cargar_maestra_productos(pr)
     pi = historial_pi(set(prod["default_code"].str.upper()) - {""})
     aud = auditar_costo(mp, pi)
@@ -709,7 +730,7 @@ def calcular(refresh=False):
 
     # medidas: oficiales → Loginsa → volumen Odoo → mediana de la categoría
     m3, m3f = medidas()
-    m3o = prod.assign(k=prod.default_code.str.upper()).query("volume > 0").groupby("k")["volume"].median()
+    m3o, m3_implausible = volumen_odoo(prod)
     idx = s.index.to_series()
     s["m3_unit"] = idx.map(m3).astype(float)
     s["m3_fuente"] = idx.map(m3f)
@@ -717,9 +738,14 @@ def calcular(refresh=False):
     s.loc[falta, "m3_unit"] = idx[falta].map(m3o)
     s.loc[falta & s["m3_unit"].notna(), "m3_fuente"] = "Volumen Odoo (sin validar)"
     falta = s["m3_unit"].isna()
+    malos = falta & idx.isin(m3_implausible.index)
+    if malos.any():
+        print(f"[medidas][WARN] {int(malos.sum())} SKU con volumen de Odoo implausible (se usa la mediana de su categoría; "
+              f"corregir en Odoo): " + ", ".join(f"{k}={m3_implausible[k]:g}" for k in idx[malos].head(40)))
     s.loc[falta, "m3_unit"] = s["categoria_padre"].map(s.groupby("categoria_padre")["m3_unit"].median())
     s["m3_unit"] = s["m3_unit"].fillna(s["m3_unit"].median())
     s.loc[falta, "m3_fuente"] = "FALTA — mediana de la categoría"
+    s.loc[malos, "m3_fuente"] = "FALTA — volumen de Odoo implausible (mediana de la categoría)"
 
     # unidades por caja master: último packing list de Steven → Copia de Productos (2024) → promedio (supuesto)
     fmt = pd.read_parquet(FORMATO_SKU) if FORMATO_SKU.exists() else pd.DataFrame(columns=["uds_caja"])
