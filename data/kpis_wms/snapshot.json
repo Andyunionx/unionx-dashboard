@@ -1,40 +1,61 @@
 {
-  "generado_en": "2026-12-23T20:28:46.872915",
+  "generado_en": "2026-12-24T09:56:10.567394",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.03915,
+      "valor": 0.03865,
       "total_pickings": 20000,
-      "on_time": 786,
-      "on_time_pct": 0.0393,
+      "on_time": 776,
+      "on_time_pct": 0.0388,
       "in_full": 19991,
       "in_full_pct": 0.99955,
-      "both": 783,
+      "both": 773,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.05741626794258373,
-      "total_pickings": 418,
-      "on_time": 26,
-      "on_time_pct": 0.06220095693779904,
-      "in_full": 410,
-      "in_full_pct": 0.9808612440191388,
-      "both": 24,
+      "valor": 0.046228710462287104,
+      "total_pickings": 411,
+      "on_time": 21,
+      "on_time_pct": 0.051094890510948905,
+      "in_full": 403,
+      "in_full_pct": 0.9805352798053528,
+      "both": 19,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9996718837155888,
-      "ok": 30467,
-      "total": 30477,
+      "valor": 0.9996676415846849,
+      "ok": 30078,
+      "total": 30088,
       "errores": 10,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.0289118347895156,
-      "n_recepciones": 1259,
+      "valor": 2.0417323918642865,
+      "n_recepciones": 1251,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02096",
+          "proveedor": "Cliente Mercado Libre, Boris González Mancilla",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:13",
+          "done": "2026-12-23 21:13"
+        },
+        {
+          "picking": "CA1/RET/02094",
+          "proveedor": "Cliente Falabella Fcom, Valwin Diaz Vargas",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:12",
+          "done": "2026-12-23 21:12"
+        },
+        {
+          "picking": "CA1/RET/02095",
+          "proveedor": "Cliente Falabella Fcom, Sebastian Otarola Orellana",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:12",
+          "done": "2026-12-23 21:12"
+        },
         {
           "picking": "CA1/RET/02093",
           "proveedor": "Cliente Mercado Libre, José contreras",
@@ -153,46 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-23 14:28",
           "done": "2026-12-23 14:28"
-        },
-        {
-          "picking": "CA1/RET/02076",
-          "proveedor": "Cliente Mercado Libre, Nicole Atenea Nazar Queirolo",
-          "horas": 0.1,
-          "scheduled": "2026-12-23 14:22",
-          "done": "2026-12-23 14:27"
-        },
-        {
-          "picking": "CA1/RET/02077",
-          "proveedor": "Cliente Mercado Libre, Nelson Jiménez Palta",
-          "horas": 0.0,
-          "scheduled": "2026-12-23 14:27",
-          "done": "2026-12-23 14:27"
-        },
-        {
-          "picking": "CA1/RET/02075",
-          "proveedor": "Cliente Falabella Fcom, Claudia Moscoso garate",
-          "horas": 0.2,
-          "scheduled": "2026-12-23 14:12",
-          "done": "2026-12-23 14:22"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.815412365968534,
+      "valor": 0.8102230017539463,
       "total_so": 20000,
-      "total_con_pickings": 19958,
-      "cumplidos": 16274,
+      "total_con_pickings": 19955,
+      "cumplidos": 16168,
       "parciales": 20,
-      "sin_iniciar": 3664,
+      "sin_iniciar": 3767,
       "error": null
     },
     "oct_30d": {
-      "valor": 30.11962956935403,
+      "valor": 30.205065751404884,
       "n_orders": 19970,
       "min_h": 0.0175,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.68138888888889,
+      "mediana_h": 19.836388888888887,
       "detalle": [
         {
           "so": "S314045",
@@ -221,13 +221,6 @@
           "horas": 628.9,
           "fecha_orden": "2026-11-27 08:43",
           "fecha_despacho": "2026-12-23 13:37"
-        },
-        {
-          "so": "S306892",
-          "cliente": "RETAIL  COMMUNICATION CHILE S.A.",
-          "horas": 599.1,
-          "fecha_orden": "2026-10-29 14:09",
-          "fecha_despacho": "2026-11-23 13:17"
         },
         {
           "so": "S315633",
@@ -333,6 +326,13 @@
           "horas": 436.0,
           "fecha_orden": "2026-11-27 15:00",
           "fecha_despacho": "2026-12-15 19:01"
+        },
+        {
+          "so": "S332581",
+          "cliente": "DISTRIBUIDORA IMPORTADORA DIMARSA LIMITADA",
+          "horas": 436.0,
+          "fecha_orden": "2026-11-27 15:00",
+          "fecha_despacho": "2026-12-15 19:01"
         }
       ],
       "error": null
@@ -351,9 +351,9 @@
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 741,
-      "outgoing": 29078,
-      "internal": 20181,
+      "incoming": 748,
+      "outgoing": 28977,
+      "internal": 20275,
       "total": 50000,
       "error": null
     },
@@ -408,6 +408,12 @@
           "on_time_pct": 0.0
         },
         {
+          "cliente": "Cliente Mercado Libre",
+          "total": 3,
+          "tarde": 3,
+          "on_time_pct": 0.0
+        },
+        {
           "cliente": "DISTRIBUIDORA IMPORTADORA DIMARSA LIMITADA",
           "total": 8,
           "tarde": 8,
@@ -415,15 +421,9 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 27,
-          "tarde": 25,
-          "on_time_pct": 0.07407407407407407
-        },
-        {
-          "cliente": "Cliente Mercado Libre",
-          "total": 4,
-          "tarde": 3,
-          "on_time_pct": 0.25
+          "total": 26,
+          "tarde": 24,
+          "on_time_pct": 0.07692307692307693
         },
         {
           "cliente": "COMERCIAL SMOKE SPA",
@@ -432,14 +432,14 @@
           "on_time_pct": 0.25
         },
         {
-          "cliente": "Shenzhen Topwill Electronic Co. Ltd",
-          "total": 10,
+          "cliente": "All In Marketing Spa",
+          "total": 4,
           "tarde": 0,
           "on_time_pct": 1.0
         },
         {
-          "cliente": "All In Marketing Spa",
-          "total": 4,
+          "cliente": "Shenzhen Topwill Electronic Co. Ltd",
+          "total": 7,
           "tarde": 0,
           "on_time_pct": 1.0
         },
@@ -4756,14 +4756,14 @@
       {
         "MES": "2026-11",
         "n_pedidos": 9094,
-        "n_medidos": 8759,
+        "n_medidos": 8761,
         "emp_ok": 8268,
         "cou_ok": 7896,
         "tot_ok": 7499,
-        "n_med_cou": 8759,
-        "otif_empresa": 0.9439433725311108,
-        "otif_courier": 0.9014727708642539,
-        "otif_total": 0.8561479620961296,
+        "n_med_cou": 8761,
+        "otif_empresa": 0.943727884944641,
+        "otif_courier": 0.9012669786554046,
+        "otif_total": 0.8559525168359776,
         "otif_empresa_pct": 94.4,
         "otif_courier_pct": 90.1,
         "otif_total_pct": 85.6
@@ -4801,10 +4801,10 @@
       },
       "2026-11": {
         "n_pedidos": 9094,
-        "n_medidos": 8759,
-        "otif_empresa_pct": 0.9439433725311108,
-        "otif_courier_pct": 0.9014727708642539,
-        "otif_total_pct": 0.8561479620961296,
+        "n_medidos": 8761,
+        "otif_empresa_pct": 0.943727884944641,
+        "otif_courier_pct": 0.9012669786554046,
+        "otif_total_pct": 0.8559525168359776,
         "n_empresa_ok": 8268,
         "n_courier_ok": 7896,
         "n_otif_ok": 7499,
@@ -4933,16 +4933,16 @@
         {
           "CLIENTE": "FALABELLA HDC",
           "n_pedidos": 1056,
-          "n_medidos": 990,
+          "n_medidos": 992,
           "emp_ok": 988,
           "cou_ok": 957,
           "tot_ok": 957,
-          "otif_empresa": 0.997979797979798,
-          "otif_courier": 0.9666666666666667,
-          "otif_total": 0.9666666666666667,
-          "otif_empresa_pct": 99.8,
-          "otif_courier_pct": 96.7,
-          "otif_total_pct": 96.7
+          "otif_empresa": 0.9959677419354839,
+          "otif_courier": 0.9647177419354839,
+          "otif_total": 0.9647177419354839,
+          "otif_empresa_pct": 99.6,
+          "otif_courier_pct": 96.5,
+          "otif_total_pct": 96.5
         },
         {
           "CLIENTE": "KITCHEN",
@@ -8733,42 +8733,63 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.03915,
+      "valor": 0.03865,
       "total_pickings": 20000,
-      "on_time": 786,
-      "on_time_pct": 0.0393,
+      "on_time": 776,
+      "on_time_pct": 0.0388,
       "in_full": 19991,
       "in_full_pct": 0.99955,
-      "both": 783,
+      "both": 773,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.05741626794258373,
-      "total_pickings": 418,
-      "on_time": 26,
-      "on_time_pct": 0.06220095693779904,
-      "in_full": 410,
-      "in_full_pct": 0.9808612440191388,
-      "both": 24,
+      "valor": 0.046228710462287104,
+      "total_pickings": 411,
+      "on_time": 21,
+      "on_time_pct": 0.051094890510948905,
+      "in_full": 403,
+      "in_full_pct": 0.9805352798053528,
+      "both": 19,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9996718837155888,
-      "ok": 30467,
-      "total": 30477,
+      "valor": 0.9996676415846849,
+      "ok": 30078,
+      "total": 30088,
       "errores": 10,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.0289118347895156,
-      "n_recepciones": 1259,
+      "valor": 2.0417323918642865,
+      "n_recepciones": 1251,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02096",
+          "proveedor": "Cliente Mercado Libre, Boris González Mancilla",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:13",
+          "done": "2026-12-23 21:13"
+        },
+        {
+          "picking": "CA1/RET/02094",
+          "proveedor": "Cliente Falabella Fcom, Valwin Diaz Vargas",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:12",
+          "done": "2026-12-23 21:12"
+        },
+        {
+          "picking": "CA1/RET/02095",
+          "proveedor": "Cliente Falabella Fcom, Sebastian Otarola Orellana",
+          "horas": 0.0,
+          "scheduled": "2026-12-23 21:12",
+          "done": "2026-12-23 21:12"
+        },
         {
           "picking": "CA1/RET/02093",
           "proveedor": "Cliente Mercado Libre, José contreras",
@@ -8887,27 +8908,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-23 14:28",
           "done": "2026-12-23 14:28"
-        },
-        {
-          "picking": "CA1/RET/02076",
-          "proveedor": "Cliente Mercado Libre, Nicole Atenea Nazar Queirolo",
-          "horas": 0.1,
-          "scheduled": "2026-12-23 14:22",
-          "done": "2026-12-23 14:27"
-        },
-        {
-          "picking": "CA1/RET/02077",
-          "proveedor": "Cliente Mercado Libre, Nelson Jiménez Palta",
-          "horas": 0.0,
-          "scheduled": "2026-12-23 14:27",
-          "done": "2026-12-23 14:27"
-        },
-        {
-          "picking": "CA1/RET/02075",
-          "proveedor": "Cliente Falabella Fcom, Claudia Moscoso garate",
-          "horas": 0.2,
-          "scheduled": "2026-12-23 14:12",
-          "done": "2026-12-23 14:22"
         }
       ],
       "error": null
