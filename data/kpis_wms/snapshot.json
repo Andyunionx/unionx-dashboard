@@ -1,37 +1,37 @@
 {
-  "generado_en": "2026-12-24T20:29:44.986949",
+  "generado_en": "2026-12-25T09:58:42.251560",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.03865,
+      "valor": 0.0385,
       "total_pickings": 20000,
-      "on_time": 776,
-      "on_time_pct": 0.0388,
+      "on_time": 773,
+      "on_time_pct": 0.03865,
       "in_full": 19988,
       "in_full_pct": 0.9994,
-      "both": 773,
+      "both": 770,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.04337899543378995,
-      "total_pickings": 438,
-      "on_time": 21,
-      "on_time_pct": 0.04794520547945205,
-      "in_full": 430,
-      "in_full_pct": 0.9817351598173516,
-      "both": 19,
+      "valor": 0.036855036855036855,
+      "total_pickings": 407,
+      "on_time": 17,
+      "on_time_pct": 0.04176904176904177,
+      "in_full": 399,
+      "in_full_pct": 0.9803439803439803,
+      "both": 15,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993843162670123,
-      "ok": 30841,
-      "total": 30860,
+      "valor": 0.9993624802872194,
+      "ok": 29784,
+      "total": 29803,
       "errores": 19,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 2.014890028040659,
-      "n_recepciones": 1268,
+      "valor": 2.016416951679383,
+      "n_recepciones": 1267,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.8265162907268171,
+      "valor": 0.8221141797403639,
       "total_so": 20000,
-      "total_con_pickings": 19950,
-      "cumplidos": 16489,
+      "total_con_pickings": 19951,
+      "cumplidos": 16402,
       "parciales": 23,
-      "sin_iniciar": 3438,
+      "sin_iniciar": 3526,
       "error": null
     },
     "oct_30d": {
-      "valor": 30.29657196368838,
-      "n_orders": 19963,
-      "min_h": 0.0175,
+      "valor": 29.734886420557,
+      "n_orders": 19964,
+      "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.84611111111111,
+      "mediana_h": 19.55638888888889,
       "detalle": [
         {
           "so": "S314045",
@@ -351,54 +351,30 @@
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 748,
-      "outgoing": 28979,
-      "internal": 20273,
+      "incoming": 761,
+      "outgoing": 28983,
+      "internal": 20256,
       "total": 50000,
       "error": null
     },
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "Relacional Consultoría Estratégica LTDA.",
-          "total": 14,
-          "tarde": 14,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
-          "total": 5,
-          "tarde": 5,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "Sawa SPA",
-          "total": 144,
-          "tarde": 144,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Yohana Alejandra Grisman Colmenares",
-          "total": 3,
-          "tarde": 3,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "Lokal SpA",
-          "total": 13,
-          "tarde": 13,
+          "total": 139,
+          "tarde": 139,
           "on_time_pct": 0.0
         },
         {
           "cliente": "abc S.A.",
-          "total": 66,
-          "tarde": 66,
+          "total": 61,
+          "tarde": 61,
           "on_time_pct": 0.0
         },
         {
-          "cliente": "Global Reward Solutions",
-          "total": 73,
-          "tarde": 73,
+          "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
+          "total": 4,
+          "tarde": 4,
           "on_time_pct": 0.0
         },
         {
@@ -414,9 +390,27 @@
           "on_time_pct": 0.0
         },
         {
+          "cliente": "Global Reward Solutions",
+          "total": 72,
+          "tarde": 72,
+          "on_time_pct": 0.0
+        },
+        {
           "cliente": "Cliente Mercado Libre",
           "total": 3,
           "tarde": 3,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Relacional Consultoría Estratégica LTDA.",
+          "total": 9,
+          "tarde": 9,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "Lokal SpA",
+          "total": 10,
+          "tarde": 10,
           "on_time_pct": 0.0
         },
         {
@@ -427,9 +421,9 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 29,
-          "tarde": 27,
-          "on_time_pct": 0.06896551724137931
+          "total": 28,
+          "tarde": 26,
+          "on_time_pct": 0.07142857142857142
         },
         {
           "cliente": "COMERCIAL SMOKE SPA",
@@ -438,14 +432,14 @@
           "on_time_pct": 0.25
         },
         {
-          "cliente": "All In Marketing Spa",
-          "total": 4,
+          "cliente": "Shenzhen Topwill Electronic Co. Ltd",
+          "total": 7,
           "tarde": 0,
           "on_time_pct": 1.0
         },
         {
-          "cliente": "Shenzhen Topwill Electronic Co. Ltd",
-          "total": 7,
+          "cliente": "Urban Products SpA",
+          "total": 4,
           "tarde": 0,
           "on_time_pct": 1.0
         }
@@ -481,6 +475,14 @@
       "2025-05"
     ],
     "cortes_disponibles": [
+      {
+        "label": "Corte Diciembre 2026 (26-11 al 25-12)",
+        "mes": 12,
+        "anio": 2026,
+        "desde": "2026-11-26",
+        "hasta": "2026-12-25",
+        "key": "2026-12"
+      },
       {
         "label": "Corte Noviembre 2026 (26-10 al 25-11)",
         "mes": 11,
@@ -627,6 +629,420 @@
       }
     ],
     "dashboard_por_corte": {
+      "2026-12": {
+        "corte": {
+          "label": "Corte Diciembre 2026 (26-11 al 25-12)",
+          "mes": 12,
+          "anio": 2026,
+          "desde": "2026-11-26",
+          "hasta": "2026-12-25",
+          "key": "2026-12"
+        },
+        "resumen": {
+          "n_ordenes": 4195,
+          "cancelacion_clp": 4538029.621851,
+          "quiebre_clp": 896860.10926,
+          "n_canceladas": 149,
+          "n_quiebres": 19,
+          "n_medidos": 4023,
+          "ns_empresa_pct": 0.8903803131991052,
+          "ns_courier_pct": 0.8453890131742481,
+          "otif_total_pct": 0.7588864031817052,
+          "n_empresa_ok": 3582,
+          "n_courier_ok": 3401,
+          "n_otif_ok": 3053
+        },
+        "por_cliente": [
+          {
+            "CLIENTE": "MERCADO LIBRE F",
+            "ORDENES": 777,
+            "A_TPO_EMP": 746,
+            "A_TPO_COU": 560,
+            "OTIF": 557,
+            "NS_EMP_PCT": 0.9601,
+            "NS_COU_PCT": 0.7207,
+            "OTIF_PCT": 0.7169
+          },
+          {
+            "CLIENTE": "FALABELLA HDC",
+            "ORDENES": 637,
+            "A_TPO_EMP": 588,
+            "A_TPO_COU": 557,
+            "OTIF": 557,
+            "NS_EMP_PCT": 0.9231,
+            "NS_COU_PCT": 0.8744,
+            "OTIF_PCT": 0.8744
+          },
+          {
+            "CLIENTE": "PAGINAS",
+            "ORDENES": 579,
+            "A_TPO_EMP": 299,
+            "A_TPO_COU": 493,
+            "OTIF": 236,
+            "NS_EMP_PCT": 0.5164,
+            "NS_COU_PCT": 0.8515,
+            "OTIF_PCT": 0.4076
+          },
+          {
+            "CLIENTE": "MERCADO LIBRE C",
+            "ORDENES": 386,
+            "A_TPO_EMP": 355,
+            "A_TPO_COU": 336,
+            "OTIF": 326,
+            "NS_EMP_PCT": 0.9197,
+            "NS_COU_PCT": 0.8705,
+            "OTIF_PCT": 0.8446
+          },
+          {
+            "CLIENTE": "FALABELLA F",
+            "ORDENES": 325,
+            "A_TPO_EMP": 298,
+            "A_TPO_COU": 263,
+            "OTIF": 263,
+            "NS_EMP_PCT": 0.9169,
+            "NS_COU_PCT": 0.8092,
+            "OTIF_PCT": 0.8092
+          },
+          {
+            "CLIENTE": "KITCHEN",
+            "ORDENES": 286,
+            "A_TPO_EMP": 239,
+            "A_TPO_COU": 227,
+            "OTIF": 191,
+            "NS_EMP_PCT": 0.8357,
+            "NS_COU_PCT": 0.7937,
+            "OTIF_PCT": 0.6678
+          },
+          {
+            "CLIENTE": "PARIS C",
+            "ORDENES": 267,
+            "A_TPO_EMP": 255,
+            "A_TPO_COU": 233,
+            "OTIF": 231,
+            "NS_EMP_PCT": 0.9551,
+            "NS_COU_PCT": 0.8727,
+            "OTIF_PCT": 0.8652
+          },
+          {
+            "CLIENTE": "TRAVEL DUTY",
+            "ORDENES": 222,
+            "A_TPO_EMP": 221,
+            "A_TPO_COU": 221,
+            "OTIF": 221,
+            "NS_EMP_PCT": 0.9955,
+            "NS_COU_PCT": 0.9955,
+            "OTIF_PCT": 0.9955
+          },
+          {
+            "CLIENTE": "RIPLEY RT",
+            "ORDENES": 184,
+            "A_TPO_EMP": 112,
+            "A_TPO_COU": 25,
+            "OTIF": 21,
+            "NS_EMP_PCT": 0.6087,
+            "NS_COU_PCT": 0.1359,
+            "OTIF_PCT": 0.1141
+          },
+          {
+            "CLIENTE": "LATAM PASS",
+            "ORDENES": 163,
+            "A_TPO_EMP": 137,
+            "A_TPO_COU": 149,
+            "OTIF": 132,
+            "NS_EMP_PCT": 0.8405,
+            "NS_COU_PCT": 0.9141,
+            "OTIF_PCT": 0.8098
+          },
+          {
+            "CLIENTE": "PARIS F",
+            "ORDENES": 148,
+            "A_TPO_EMP": 144,
+            "A_TPO_COU": 139,
+            "OTIF": 138,
+            "NS_EMP_PCT": 0.973,
+            "NS_COU_PCT": 0.9392,
+            "OTIF_PCT": 0.9324
+          },
+          {
+            "CLIENTE": "WALMART",
+            "ORDENES": 99,
+            "A_TPO_EMP": 91,
+            "A_TPO_COU": 89,
+            "OTIF": 87,
+            "NS_EMP_PCT": 0.9192,
+            "NS_COU_PCT": 0.899,
+            "OTIF_PCT": 0.8788
+          },
+          {
+            "CLIENTE": "BICE",
+            "ORDENES": 52,
+            "A_TPO_EMP": 39,
+            "A_TPO_COU": 44,
+            "OTIF": 36,
+            "NS_EMP_PCT": 0.75,
+            "NS_COU_PCT": 0.8462,
+            "OTIF_PCT": 0.6923
+          },
+          {
+            "CLIENTE": "RIPLEY FP",
+            "ORDENES": 48,
+            "A_TPO_EMP": 38,
+            "A_TPO_COU": 44,
+            "OTIF": 37,
+            "NS_EMP_PCT": 0.7917,
+            "NS_COU_PCT": 0.9167,
+            "OTIF_PCT": 0.7708
+          },
+          {
+            "CLIENTE": "GRS",
+            "ORDENES": 15,
+            "A_TPO_EMP": 15,
+            "A_TPO_COU": 15,
+            "OTIF": 15,
+            "NS_EMP_PCT": 1.0,
+            "NS_COU_PCT": 1.0,
+            "OTIF_PCT": 1.0
+          },
+          {
+            "CLIENTE": "RIPLEY FT",
+            "ORDENES": 7,
+            "A_TPO_EMP": 5,
+            "A_TPO_COU": 6,
+            "OTIF": 5,
+            "NS_EMP_PCT": 0.7143,
+            "NS_COU_PCT": 0.8571,
+            "OTIF_PCT": 0.7143
+          },
+          {
+            "CLIENTE": "TOTAL",
+            "ORDENES": 4195,
+            "A_TPO_EMP": 3582,
+            "NS_EMP_PCT": 0.8538736591179976,
+            "A_TPO_COU": 3401,
+            "NS_COU_PCT": 0.8107270560190704,
+            "OTIF": 3053,
+            "OTIF_PCT": 0.7277711561382598
+          }
+        ],
+        "pareto_quiebres": [
+          {
+            "SKU": "SMBATSAV9-CR",
+            "monto": 134436.48739,
+            "n_ordenes": 2,
+            "pct": 0.14989683006519672,
+            "pct_acumulado": 0.14989683006519672
+          },
+          {
+            "SKU": "Pack457",
+            "monto": 130243.6975,
+            "n_ordenes": 1,
+            "pct": 0.14522186476491208,
+            "pct_acumulado": 0.2951186948301088
+          },
+          {
+            "SKU": "10080151190002",
+            "monto": 105016.72269,
+            "n_ordenes": 3,
+            "pct": 0.11709376033755071,
+            "pct_acumulado": 0.4122124551676595
+          },
+          {
+            "SKU": "XRPARREQ-BK",
+            "monto": 71420.16807,
+            "n_ordenes": 1,
+            "pct": 0.07963356529362069,
+            "pct_acumulado": 0.4918460204612802
+          },
+          {
+            "SKU": "LVPROHEX",
+            "monto": 63547.89916,
+            "n_ordenes": 1,
+            "pct": 0.07085597687295225,
+            "pct_acumulado": 0.5627019973342324
+          },
+          {
+            "SKU": "Pack452",
+            "monto": 63017.0,
+            "n_ordenes": 1,
+            "pct": 0.07026402373051843,
+            "pct_acumulado": 0.6329660210647509
+          },
+          {
+            "SKU": "SIMCUPRO-4",
+            "monto": 61642.01681,
+            "n_ordenes": 1,
+            "pct": 0.0687309159740206,
+            "pct_acumulado": 0.7016969370387715
+          },
+          {
+            "SKU": "DYNHYDLA",
+            "monto": 56486.0,
+            "n_ordenes": 1,
+            "pct": 0.06298195160737681,
+            "pct_acumulado": 0.7646788886461483
+          },
+          {
+            "SKU": "Lenzi4",
+            "monto": 50420.0,
+            "n_ordenes": 1,
+            "pct": 0.05621835499139501,
+            "pct_acumulado": 0.8208972436375434
+          },
+          {
+            "SKU": "OB-SIMBATOTOUL",
+            "monto": 49424.36975,
+            "n_ordenes": 1,
+            "pct": 0.05510822617674464,
+            "pct_acumulado": 0.876005469814288
+          },
+          {
+            "SKU": "Pack460",
+            "monto": 34018.48739,
+            "n_ordenes": 1,
+            "pct": 0.037930650542667886,
+            "pct_acumulado": 0.9139361203569558
+          },
+          {
+            "SKU": "1661872956577",
+            "monto": 26884.0,
+            "n_ordenes": 1,
+            "pct": 0.029975689321472897,
+            "pct_acumulado": 0.9439118096784287
+          },
+          {
+            "SKU": "LVCAMSEGEX-BK",
+            "monto": 16714.28571,
+            "n_ordenes": 1,
+            "pct": 0.018636446796358206,
+            "pct_acumulado": 0.9625482564747869
+          },
+          {
+            "SKU": "SIMSECBILBK",
+            "monto": 13436.97479,
+            "n_ordenes": 1,
+            "pct": 0.014982241546105621,
+            "pct_acumulado": 0.9775304980208925
+          },
+          {
+            "SKU": "LTS26-WLG03M-BK",
+            "monto": 12597.0,
+            "n_ordenes": 1,
+            "pct": 0.014045668739123423,
+            "pct_acumulado": 0.9915761667600159
+          },
+          {
+            "SKU": "6902221326225",
+            "monto": 7555.0,
+            "n_ordenes": 1,
+            "pct": 0.008423833239983922,
+            "pct_acumulado": 0.9999999999999999
+          }
+        ],
+        "opciones_filtros": {
+          "couriers": [
+            "Todos",
+            "ACUERDO",
+            "BLUEXPRESS",
+            "COLECTA",
+            "HDC",
+            "RECIBELO",
+            "STARKEN",
+            "WELIVERY"
+          ],
+          "clientes": [
+            "Todos",
+            "BICE",
+            "FALABELLA F",
+            "FALABELLA HDC",
+            "GRS",
+            "KITCHEN",
+            "LATAM PASS",
+            "MERCADO LIBRE C",
+            "MERCADO LIBRE F",
+            "PAGINAS",
+            "PARIS C",
+            "PARIS F",
+            "RIPLEY FP",
+            "RIPLEY FT",
+            "RIPLEY RT",
+            "TRAVEL DUTY",
+            "WALMART"
+          ],
+          "servicios": [
+            "Todos",
+            "ACUERDO1",
+            "ACUERDO2",
+            "Blue Express",
+            "Blue Express (regiones)",
+            "Blue Express Priority",
+            "COLECTA1",
+            "COLECTA2",
+            "ENVÍO CMR",
+            "FLEX",
+            "FLEX1",
+            "FLEX2",
+            "Flujo Flota Propia",
+            "Flujo Tradicional Habitualidad",
+            "HDC",
+            "Next Day",
+            "Priority",
+            "Rango de fechas",
+            "Recibelo",
+            "Recibelo (RM)",
+            "Recibelo ⚡",
+            "Recíbelo 🕒",
+            "Retiro Tienda Ripley Antofagasta_BE",
+            "Retiro Tienda Ripley Arica_BE",
+            "Retiro Tienda Ripley Castellón_BE",
+            "Retiro Tienda Ripley Chillan_BE",
+            "Retiro Tienda Ripley Copiapo_BE",
+            "Retiro Tienda Ripley Coquimbo_BE",
+            "Retiro Tienda Ripley Costanera Center_BE",
+            "Retiro Tienda Ripley Crillon_BE",
+            "Retiro Tienda Ripley Curico_BE",
+            "Retiro Tienda Ripley El Trebol_BE",
+            "Retiro Tienda Ripley Florida_BE",
+            "Retiro Tienda Ripley Huechuraba_BE",
+            "Retiro Tienda Ripley Iquique_BE",
+            "Retiro Tienda Ripley La Calera_BE",
+            "Retiro Tienda Ripley La Serena_BE",
+            "Retiro Tienda Ripley Los Andes_BE",
+            "Retiro Tienda Ripley Los Angeles_BE",
+            "Retiro Tienda Ripley Maipu_BE",
+            "Retiro Tienda Ripley Mall Calama_BE",
+            "Retiro Tienda Ripley Mall Concepcion_BE",
+            "Retiro Tienda Ripley Marina Arauco_BE",
+            "Retiro Tienda Ripley Nueva Alameda_BE",
+            "Retiro Tienda Ripley Nueva Valdivia_BE",
+            "Retiro Tienda Ripley Osorno_BE",
+            "Retiro Tienda Ripley Parque Arauco_BE",
+            "Retiro Tienda Ripley Plaza Egana_BE",
+            "Retiro Tienda Ripley Plaza Oeste_BE",
+            "Retiro Tienda Ripley Plaza Vespucio_BE",
+            "Retiro Tienda Ripley Portal Temuco_BE",
+            "Retiro Tienda Ripley Puente_BE",
+            "Retiro Tienda Ripley Puerto Montt_BE",
+            "Retiro Tienda Ripley Punta Arenas_BE",
+            "Retiro Tienda Ripley Quilpue_BE",
+            "Retiro Tienda Ripley Rancagua_BE",
+            "Retiro Tienda Ripley San Bernardo_BE",
+            "Retiro Tienda Ripley San Fernando_BE",
+            "Retiro Tienda Ripley Talca_BE",
+            "Retiro Tienda Ripley Temuco_BE",
+            "Retiro Tienda Ripley Tobalaba_BE",
+            "Retiro Tienda Ripley Valparaiso_BE",
+            "Retiro Tienda Ripley Vina Del Mar_BE",
+            "Retiro en Copec 24/7 Los Pozos",
+            "Same Day"
+          ]
+        },
+        "filtros_aplicados": {
+          "courier": "Todos",
+          "cliente": "Todos",
+          "servicio": "Todos"
+        },
+        "error": null
+      },
       "2026-11": {
         "corte": {
           "label": "Corte Noviembre 2026 (26-10 al 25-11)",
@@ -2683,396 +3099,53 @@
           "servicio": "Todos"
         },
         "error": null
-      },
-      "2026-06": {
-        "corte": {
-          "label": "Corte Junio 2026 (26-05 al 25-06)",
-          "mes": 6,
-          "anio": 2026,
-          "desde": "2026-05-26",
-          "hasta": "2026-06-25",
-          "key": "2026-06"
-        },
-        "resumen": {
-          "n_ordenes": 13713,
-          "cancelacion_clp": 4639676.320351,
-          "quiebre_clp": 797676.766333,
-          "n_canceladas": 367,
-          "n_quiebres": 29,
-          "n_medidos": 13318,
-          "ns_empresa_pct": 0.9906142063372879,
-          "ns_courier_pct": 0.9167292386244181,
-          "otif_total_pct": 0.9096711217900586,
-          "n_empresa_ok": 13193,
-          "n_courier_ok": 12209,
-          "n_otif_ok": 12115
-        },
-        "por_cliente": [
-          {
-            "CLIENTE": "MERCADO LIBRE F",
-            "ORDENES": 2525,
-            "A_TPO_EMP": 2467,
-            "A_TPO_COU": 2286,
-            "OTIF": 2286,
-            "NS_EMP_PCT": 0.977,
-            "NS_COU_PCT": 0.9053,
-            "OTIF_PCT": 0.9053
-          },
-          {
-            "CLIENTE": "FALABELLA HDC",
-            "ORDENES": 2379,
-            "A_TPO_EMP": 2244,
-            "A_TPO_COU": 2244,
-            "OTIF": 2244,
-            "NS_EMP_PCT": 0.9433,
-            "NS_COU_PCT": 0.9433,
-            "OTIF_PCT": 0.9433
-          },
-          {
-            "CLIENTE": "PAGINAS",
-            "ORDENES": 2001,
-            "A_TPO_EMP": 1922,
-            "A_TPO_COU": 1731,
-            "OTIF": 1665,
-            "NS_EMP_PCT": 0.9605,
-            "NS_COU_PCT": 0.8651,
-            "OTIF_PCT": 0.8321
-          },
-          {
-            "CLIENTE": "PARIS",
-            "ORDENES": 1353,
-            "A_TPO_EMP": 1282,
-            "A_TPO_COU": 1263,
-            "OTIF": 1242,
-            "NS_EMP_PCT": 0.9475,
-            "NS_COU_PCT": 0.9335,
-            "OTIF_PCT": 0.918
-          },
-          {
-            "CLIENTE": "KITCHEN CENTER",
-            "ORDENES": 1241,
-            "A_TPO_EMP": 1239,
-            "A_TPO_COU": 1211,
-            "OTIF": 1210,
-            "NS_EMP_PCT": 0.9984,
-            "NS_COU_PCT": 0.9758,
-            "OTIF_PCT": 0.975
-          },
-          {
-            "CLIENTE": "FALABELLA F",
-            "ORDENES": 1204,
-            "A_TPO_EMP": 1158,
-            "A_TPO_COU": 1059,
-            "OTIF": 1058,
-            "NS_EMP_PCT": 0.9618,
-            "NS_COU_PCT": 0.8796,
-            "OTIF_PCT": 0.8787
-          },
-          {
-            "CLIENTE": "MERCADO LIBRE C",
-            "ORDENES": 1088,
-            "A_TPO_EMP": 1064,
-            "A_TPO_COU": 1064,
-            "OTIF": 1064,
-            "NS_EMP_PCT": 0.9779,
-            "NS_COU_PCT": 0.9779,
-            "OTIF_PCT": 0.9779
-          },
-          {
-            "CLIENTE": "RIPLEY",
-            "ORDENES": 897,
-            "A_TPO_EMP": 799,
-            "A_TPO_COU": 364,
-            "OTIF": 359,
-            "NS_EMP_PCT": 0.8907,
-            "NS_COU_PCT": 0.4058,
-            "OTIF_PCT": 0.4002
-          },
-          {
-            "CLIENTE": "WALMART",
-            "ORDENES": 558,
-            "A_TPO_EMP": 551,
-            "A_TPO_COU": 520,
-            "OTIF": 520,
-            "NS_EMP_PCT": 0.9875,
-            "NS_COU_PCT": 0.9319,
-            "OTIF_PCT": 0.9319
-          },
-          {
-            "CLIENTE": "DUTY TRAVEL",
-            "ORDENES": 436,
-            "A_TPO_EMP": 436,
-            "A_TPO_COU": 436,
-            "OTIF": 436,
-            "NS_EMP_PCT": 1.0,
-            "NS_COU_PCT": 1.0,
-            "OTIF_PCT": 1.0
-          },
-          {
-            "CLIENTE": "BICE",
-            "ORDENES": 31,
-            "A_TPO_EMP": 31,
-            "A_TPO_COU": 31,
-            "OTIF": 31,
-            "NS_EMP_PCT": 1.0,
-            "NS_COU_PCT": 1.0,
-            "OTIF_PCT": 1.0
-          },
-          {
-            "CLIENTE": "TOTAL",
-            "ORDENES": 13713,
-            "A_TPO_EMP": 13193,
-            "NS_EMP_PCT": 0.9620797783125501,
-            "A_TPO_COU": 12209,
-            "NS_COU_PCT": 0.8903230511193758,
-            "OTIF": 12115,
-            "OTIF_PCT": 0.8834682418143368
-          }
-        ],
-        "pareto_quiebres": [
-          {
-            "SKU": "20-65095",
-            "monto": 174655.4622,
-            "n_ordenes": 1,
-            "pct": 0.21895518281535095,
-            "pct_acumulado": 0.21895518281535095
-          },
-          {
-            "SKU": "LVSPTVUN",
-            "monto": 174655.4622,
-            "n_ordenes": 1,
-            "pct": 0.21895518281535095,
-            "pct_acumulado": 0.4379103656307019
-          },
-          {
-            "SKU": "BDCOCPQMD",
-            "monto": 47050.42017,
-            "n_ordenes": 1,
-            "pct": 0.05898431815470255,
-            "pct_acumulado": 0.49689468378540447
-          },
-          {
-            "SKU": "1597098592591",
-            "monto": 47042.01681,
-            "n_ordenes": 1,
-            "pct": 0.05897378336121893,
-            "pct_acumulado": 0.5558684671466234
-          },
-          {
-            "SKU": "",
-            "monto": 42840.33614,
-            "n_ordenes": 2,
-            "pct": 0.05370638577946969,
-            "pct_acumulado": 0.6095748529260931
-          },
-          {
-            "SKU": "751178",
-            "monto": 40328.0,
-            "n_ordenes": 1,
-            "pct": 0.050556819130375144,
-            "pct_acumulado": 0.6601316720564683
-          },
-          {
-            "SKU": "SMBATSAV9-CR",
-            "monto": 38067.22689,
-            "n_ordenes": 1,
-            "pct": 0.047722622115470216,
-            "pct_acumulado": 0.7078542941719385
-          },
-          {
-            "SKU": "LTW25-MPK08L-GR",
-            "monto": 30235.29412,
-            "n_ordenes": 1,
-            "pct": 0.03790419302168555,
-            "pct_acumulado": 0.745758487193624
-          },
-          {
-            "SKU": "DYNTALCPER",
-            "monto": 25201.68067,
-            "n_ordenes": 1,
-            "pct": 0.031593850709548246,
-            "pct_acumulado": 0.7773523379031723
-          },
-          {
-            "SKU": "1623703690011",
-            "monto": 23495.79832,
-            "n_ordenes": 1,
-            "pct": 0.029455287293890405,
-            "pct_acumulado": 0.8068076251970626
-          },
-          {
-            "SKU": "1660858844449",
-            "monto": 20159.66387,
-            "n_ordenes": 1,
-            "pct": 0.025272973616463714,
-            "pct_acumulado": 0.8320805988135264
-          },
-          {
-            "SKU": "LHHEDWEPR-BK",
-            "monto": 19647.05882,
-            "n_ordenes": 1,
-            "pct": 0.02463035110113523,
-            "pct_acumulado": 0.8567109499146616
-          },
-          {
-            "SKU": "LVFNOTHS15-BK",
-            "monto": 19319.32773,
-            "n_ordenes": 1,
-            "pct": 0.024219494092592022,
-            "pct_acumulado": 0.8809304440072536
-          },
-          {
-            "SKU": "SIMCUROM-30",
-            "monto": 19033.61345,
-            "n_ordenes": 1,
-            "pct": 0.023861311064003316,
-            "pct_acumulado": 0.904791755071257
-          },
-          {
-            "SKU": "LHCAMACSUM",
-            "monto": 19033.61345,
-            "n_ordenes": 1,
-            "pct": 0.023861311064003316,
-            "pct_acumulado": 0.9286530661352603
-          },
-          {
-            "SKU": "PACK34",
-            "monto": 19033.61345,
-            "n_ordenes": 1,
-            "pct": 0.023861311064003316,
-            "pct_acumulado": 0.9525143771992637
-          },
-          {
-            "SKU": "1627418212924",
-            "monto": 15117.64706,
-            "n_ordenes": 1,
-            "pct": 0.018952096510842776,
-            "pct_acumulado": 0.9714664737101064
-          },
-          {
-            "SKU": "Pack449",
-            "monto": 8394.957983,
-            "n_ordenes": 1,
-            "pct": 0.010524260373775787,
-            "pct_acumulado": 0.9819907340838822
-          },
-          {
-            "SKU": "172462A",
-            "monto": 7555.0,
-            "n_ordenes": 1,
-            "pct": 0.009471254922881972,
-            "pct_acumulado": 0.9914619890067641
-          },
-          {
-            "SKU": "1660858025311",
-            "monto": 6714.0,
-            "n_ordenes": 1,
-            "pct": 0.00841694315714488,
-            "pct_acumulado": 0.999878932163909
-          }
-        ],
-        "opciones_filtros": {
-          "couriers": [
-            "Todos",
-            "BLUEXPRESS",
-            "COLECTA",
-            "HDC",
-            "RECIBELO",
-            "RETIRO EN BODEGA",
-            "STARKEN",
-            "WELIVERY"
-          ],
-          "clientes": [
-            "Todos",
-            "BICE",
-            "DUTY TRAVEL",
-            "FALABELLA F",
-            "FALABELLA HDC",
-            "KITCHEN CENTER",
-            "MERCADO LIBRE C",
-            "MERCADO LIBRE F",
-            "PAGINAS",
-            "PARIS",
-            "RIPLEY",
-            "WALMART"
-          ],
-          "servicios": [
-            "Todos",
-            "10d_Retiro Tienda Ripley Portal Temuco",
-            "4d_Retiro Tienda Ripley Costanera Center",
-            "4d_Retiro Tienda Ripley Plaza Egaña",
-            "4d_Retiro Tienda Ripley Plaza Oeste",
-            "5d_Retiro Tienda Ripley Curicó",
-            "5d_Retiro Tienda Ripley El Trébol",
-            "5d_Retiro Tienda Ripley Los Andes",
-            "BLUEXPRES",
-            "BLUEXPRESS",
-            "COLECTA 1",
-            "COLECTA 2",
-            "DESPACHO EATTOUCH API",
-            "Envío",
-            "FLEX",
-            "FLEX1",
-            "FLEX2",
-            "Flujo Tradicional Habitualidad",
-            "HDC",
-            "Next Day",
-            "Priority",
-            "Retirado en bodega",
-            "Retiro Tienda Ripley Antofagasta_BE",
-            "Retiro Tienda Ripley Arica_BE",
-            "Retiro Tienda Ripley Castellón_BE",
-            "Retiro Tienda Ripley Chillan_BE",
-            "Retiro Tienda Ripley Copiapo_BE",
-            "Retiro Tienda Ripley Coquimbo_BE",
-            "Retiro Tienda Ripley Costanera Center_BE",
-            "Retiro Tienda Ripley Crillon_BE",
-            "Retiro Tienda Ripley Curico_BE",
-            "Retiro Tienda Ripley El Trebol_BE",
-            "Retiro Tienda Ripley Florida_BE",
-            "Retiro Tienda Ripley Huechuraba_BE",
-            "Retiro Tienda Ripley Iquique_BE",
-            "Retiro Tienda Ripley La Calera_BE",
-            "Retiro Tienda Ripley La Serena_BE",
-            "Retiro Tienda Ripley Los Andes_BE",
-            "Retiro Tienda Ripley Los Angeles_BE",
-            "Retiro Tienda Ripley Maipu_BE",
-            "Retiro Tienda Ripley Mall Calama_BE",
-            "Retiro Tienda Ripley Mall Concepcion_BE",
-            "Retiro Tienda Ripley Marina Arauco_BE",
-            "Retiro Tienda Ripley Nueva Alameda_BE",
-            "Retiro Tienda Ripley Nueva Valdivia_BE",
-            "Retiro Tienda Ripley Parque Arauco_BE",
-            "Retiro Tienda Ripley Plaza Egana_BE",
-            "Retiro Tienda Ripley Plaza Oeste_BE",
-            "Retiro Tienda Ripley Plaza Vespucio_BE",
-            "Retiro Tienda Ripley Portal Temuco_BE",
-            "Retiro Tienda Ripley Pto.Montt Costanera_BE",
-            "Retiro Tienda Ripley Puente_BE",
-            "Retiro Tienda Ripley Puerto Montt_BE",
-            "Retiro Tienda Ripley Punta Arenas_BE",
-            "Retiro Tienda Ripley Quilpue_BE",
-            "Retiro Tienda Ripley Rancagua_BE",
-            "Retiro Tienda Ripley San Bernardo_BE",
-            "Retiro Tienda Ripley San Fernando_BE",
-            "Retiro Tienda Ripley Talca_BE",
-            "Retiro Tienda Ripley Temuco_BE",
-            "Retiro Tienda Ripley Tobalaba_BE",
-            "Retiro Tienda Ripley Valparaiso_BE",
-            "Retiro Tienda Ripley Vina Del Mar_BE",
-            "Same Day",
-            "nan"
-          ]
-        },
-        "filtros_aplicados": {
-          "courier": "Todos",
-          "cliente": "Todos",
-          "servicio": "Todos"
-        },
-        "error": null
       }
     },
     "couriers_por_corte": {
+      "2026-12": [
+        {
+          "CURIER": "RECIBELO",
+          "n_pedidos": 1637,
+          "ns_courier_pct": 81.3,
+          "ns_empresa_pct": 98.2,
+          "otif_total_pct": 79.6
+        },
+        {
+          "CURIER": "BLUEXPRESS",
+          "n_pedidos": 1091,
+          "ns_courier_pct": 79.8,
+          "ns_empresa_pct": 63.6,
+          "otif_total_pct": 51.4
+        },
+        {
+          "CURIER": "HOME DELIVERY CORP",
+          "n_pedidos": 637,
+          "ns_courier_pct": 94.1,
+          "ns_empresa_pct": 99.3,
+          "otif_total_pct": 94.1
+        },
+        {
+          "CURIER": "COLECTA",
+          "n_pedidos": 371,
+          "ns_courier_pct": 92.1,
+          "ns_empresa_pct": 99.7,
+          "otif_total_pct": 91.8
+        },
+        {
+          "CURIER": "STARKEN",
+          "n_pedidos": 231,
+          "ns_courier_pct": 99.6,
+          "ns_empresa_pct": 97.8,
+          "otif_total_pct": 97.4
+        },
+        {
+          "CURIER": "WELIVERY",
+          "n_pedidos": 223,
+          "ns_courier_pct": 76.8,
+          "ns_empresa_pct": 93.2,
+          "otif_total_pct": 71.8
+        }
+      ],
       "2026-11": [
         {
           "CURIER": "RECIBELO",
@@ -3619,57 +3692,6 @@
           "ns_empresa_pct": 100.0,
           "otif_total_pct": 84.3
         }
-      ],
-      "2025-12": [
-        {
-          "CURIER": "RECIBELO",
-          "n_pedidos": 2968,
-          "ns_courier_pct": 78.6,
-          "ns_empresa_pct": 99.7,
-          "otif_total_pct": 78.4
-        },
-        {
-          "CURIER": "BLUEXPRESS",
-          "n_pedidos": 2648,
-          "ns_courier_pct": 77.3,
-          "ns_empresa_pct": 79.8,
-          "otif_total_pct": 60.6
-        },
-        {
-          "CURIER": "HOME DELIVERY CORP",
-          "n_pedidos": 2014,
-          "ns_courier_pct": 100.0,
-          "ns_empresa_pct": 99.5,
-          "otif_total_pct": 99.0
-        },
-        {
-          "CURIER": "COLECTA",
-          "n_pedidos": 1989,
-          "ns_courier_pct": 82.0,
-          "ns_empresa_pct": 91.4,
-          "otif_total_pct": 80.6
-        },
-        {
-          "CURIER": "FLEX",
-          "n_pedidos": 1181,
-          "ns_courier_pct": 76.4,
-          "ns_empresa_pct": 98.4,
-          "otif_total_pct": 74.8
-        },
-        {
-          "CURIER": "STARKEN",
-          "n_pedidos": 698,
-          "ns_courier_pct": 100.0,
-          "ns_empresa_pct": 100.0,
-          "otif_total_pct": 100.0
-        },
-        {
-          "CURIER": "WELIVERY",
-          "n_pedidos": 545,
-          "ns_courier_pct": 85.9,
-          "ns_empresa_pct": 43.9,
-          "otif_total_pct": 36.8
-        }
       ]
     },
     "ytd_por_anio": {
@@ -3686,19 +3708,20 @@
           "2026-08",
           "2026-09",
           "2026-10",
-          "2026-11"
+          "2026-11",
+          "2026-12"
         ],
         "ventana": {
           "desde": "2025-12-26",
-          "hasta": "2026-11-25"
+          "hasta": "2026-12-25"
         },
-        "n_ordenes": 87490,
-        "n_empresa_ok": 84132,
-        "n_courier_ok": 79435,
-        "n_otif_ok": 78722,
-        "ns_empresa_pct": 96.2,
-        "ns_courier_pct": 90.8,
-        "otif_total_pct": 90.0,
+        "n_ordenes": 91685,
+        "n_empresa_ok": 87714,
+        "n_courier_ok": 82836,
+        "n_otif_ok": 81775,
+        "ns_empresa_pct": 95.7,
+        "ns_courier_pct": 90.3,
+        "otif_total_pct": 89.2,
         "trend": [
           {
             "key": "2026-01",
@@ -3809,61 +3832,71 @@
             "ns_empresa_pct": 95.8,
             "ns_courier_pct": 92.1,
             "otif_total_pct": 91.2
+          },
+          {
+            "key": "2026-12",
+            "mes": 12,
+            "anio": 2026,
+            "label_corto": "12/26",
+            "n_ordenes": 4195,
+            "ns_empresa_pct": 85.4,
+            "ns_courier_pct": 81.1,
+            "otif_total_pct": 72.8
           }
         ],
         "por_courier": [
           {
             "CURIER": "RECIBELO",
-            "n_pedidos": 31824,
-            "pct_volumen": 36.4,
-            "ns_courier_pct": 89.8,
-            "otif_total_pct": 89.2,
-            "ns_empresa_pct": 96.8
+            "n_pedidos": 33461,
+            "pct_volumen": 36.5,
+            "ns_courier_pct": 89.2,
+            "otif_total_pct": 88.6,
+            "ns_empresa_pct": 96.6
           },
           {
             "CURIER": "BLUEXPRESS",
-            "n_pedidos": 20606,
-            "pct_volumen": 23.6,
-            "ns_courier_pct": 87.2,
-            "otif_total_pct": 85.2,
-            "ns_empresa_pct": 94.9
+            "n_pedidos": 21697,
+            "pct_volumen": 23.7,
+            "ns_courier_pct": 86.7,
+            "otif_total_pct": 83.5,
+            "ns_empresa_pct": 93.2
           },
           {
             "CURIER": "HOME DELIVERY CORP",
-            "n_pedidos": 13589,
+            "n_pedidos": 14226,
             "pct_volumen": 15.5,
-            "ns_courier_pct": 95.5,
-            "otif_total_pct": 95.4,
-            "ns_empresa_pct": 95.5
+            "ns_courier_pct": 95.1,
+            "otif_total_pct": 95.1,
+            "ns_empresa_pct": 95.4
           },
           {
             "CURIER": "COLECTA",
-            "n_pedidos": 10110,
-            "pct_volumen": 11.6,
-            "ns_courier_pct": 93.7,
-            "otif_total_pct": 93.7,
+            "n_pedidos": 10481,
+            "pct_volumen": 11.4,
+            "ns_courier_pct": 93.5,
+            "otif_total_pct": 93.5,
             "ns_empresa_pct": 96.7
           },
           {
             "CURIER": "STARKEN",
-            "n_pedidos": 5129,
+            "n_pedidos": 5360,
             "pct_volumen": 5.9,
             "ns_courier_pct": 99.3,
-            "otif_total_pct": 98.8,
-            "ns_empresa_pct": 98.8
+            "otif_total_pct": 98.6,
+            "ns_empresa_pct": 98.7
           },
           {
             "CURIER": "WELIVERY",
-            "n_pedidos": 4508,
+            "n_pedidos": 4731,
             "pct_volumen": 5.2,
-            "ns_courier_pct": 93.8,
-            "otif_total_pct": 92.6,
-            "ns_empresa_pct": 97.7
+            "ns_courier_pct": 93.0,
+            "otif_total_pct": 91.6,
+            "ns_empresa_pct": 97.5
           },
           {
             "CURIER": "RIPLEY",
             "n_pedidos": 1185,
-            "pct_volumen": 1.4,
+            "pct_volumen": 1.3,
             "ns_courier_pct": 57.3,
             "otif_total_pct": 55.6,
             "ns_empresa_pct": 92.8
@@ -3902,82 +3935,82 @@
           },
           {
             "CURIER": "ACUERDO",
-            "n_pedidos": 23,
+            "n_pedidos": 26,
             "pct_volumen": 0.0,
-            "ns_courier_pct": 69.6,
-            "otif_total_pct": 21.7,
-            "ns_empresa_pct": 21.7
+            "ns_courier_pct": 73.1,
+            "otif_total_pct": 19.2,
+            "ns_empresa_pct": 19.2
           }
         ],
         "por_canal": [
           {
             "CANAL": "MERCADO LIBRE F",
-            "n_pedidos": 18806,
-            "pct_volumen": 21.5,
-            "ns_empresa_pct": 97.1,
-            "ns_courier_pct": 92.8,
-            "otif_total_pct": 92.7
+            "n_pedidos": 19583,
+            "pct_volumen": 21.4,
+            "ns_empresa_pct": 97.0,
+            "ns_courier_pct": 92.0,
+            "otif_total_pct": 91.8
           },
           {
             "CANAL": "FALABELLA HDC",
-            "n_pedidos": 13551,
+            "n_pedidos": 14188,
             "pct_volumen": 15.5,
-            "ns_empresa_pct": 95.5,
-            "ns_courier_pct": 95.4,
-            "otif_total_pct": 95.4
+            "ns_empresa_pct": 95.3,
+            "ns_courier_pct": 95.1,
+            "otif_total_pct": 95.1
           },
           {
             "CANAL": "PAGINAS",
-            "n_pedidos": 10781,
-            "pct_volumen": 12.3,
-            "ns_empresa_pct": 95.8,
-            "ns_courier_pct": 87.0,
-            "otif_total_pct": 84.0
+            "n_pedidos": 11360,
+            "pct_volumen": 12.4,
+            "ns_empresa_pct": 93.5,
+            "ns_courier_pct": 86.9,
+            "otif_total_pct": 81.8
           },
           {
             "CANAL": "MERCADO LIBRE C",
-            "n_pedidos": 9860,
-            "pct_volumen": 11.3,
-            "ns_empresa_pct": 96.4,
-            "ns_courier_pct": 96.6,
-            "otif_total_pct": 96.3
+            "n_pedidos": 10246,
+            "pct_volumen": 11.2,
+            "ns_empresa_pct": 96.2,
+            "ns_courier_pct": 96.2,
+            "otif_total_pct": 95.9
+          },
+          {
+            "CANAL": "FALABELLA F",
+            "n_pedidos": 6031,
+            "pct_volumen": 6.6,
+            "ns_empresa_pct": 96.5,
+            "ns_courier_pct": 89.4,
+            "otif_total_pct": 88.8
           },
           {
             "CANAL": "KITCHEN CENTER",
             "n_pedidos": 5895,
-            "pct_volumen": 6.7,
+            "pct_volumen": 6.4,
             "ns_empresa_pct": 97.9,
             "ns_courier_pct": 94.9,
             "otif_total_pct": 93.7
           },
           {
-            "CANAL": "FALABELLA F",
-            "n_pedidos": 5706,
-            "pct_volumen": 6.5,
-            "ns_empresa_pct": 96.8,
-            "ns_courier_pct": 89.8,
-            "otif_total_pct": 89.3
-          },
-          {
             "CANAL": "PARIS",
             "n_pedidos": 5703,
-            "pct_volumen": 6.5,
+            "pct_volumen": 6.2,
             "ns_empresa_pct": 94.6,
             "ns_courier_pct": 90.2,
             "otif_total_pct": 89.2
           },
           {
             "CANAL": "WALMART",
-            "n_pedidos": 3682,
-            "pct_volumen": 4.2,
-            "ns_empresa_pct": 97.4,
+            "n_pedidos": 3781,
+            "pct_volumen": 4.1,
+            "ns_empresa_pct": 97.2,
             "ns_courier_pct": 92.8,
-            "otif_total_pct": 91.9
+            "otif_total_pct": 91.8
           },
           {
             "CANAL": "RIPLEY",
             "n_pedidos": 3665,
-            "pct_volumen": 4.2,
+            "pct_volumen": 4.0,
             "ns_empresa_pct": 91.2,
             "ns_courier_pct": 47.8,
             "otif_total_pct": 46.5
@@ -3985,74 +4018,82 @@
           {
             "CANAL": "DUTY TRAVEL",
             "n_pedidos": 3655,
-            "pct_volumen": 4.2,
+            "pct_volumen": 4.0,
             "ns_empresa_pct": 99.1,
             "ns_courier_pct": 99.6,
             "otif_total_pct": 99.1
           },
           {
             "CANAL": "LATAM PASS",
-            "n_pedidos": 2048,
-            "pct_volumen": 2.3,
-            "ns_empresa_pct": 91.5,
-            "ns_courier_pct": 89.2,
-            "otif_total_pct": 87.8
+            "n_pedidos": 2211,
+            "pct_volumen": 2.4,
+            "ns_empresa_pct": 91.0,
+            "ns_courier_pct": 89.4,
+            "otif_total_pct": 87.3
           },
           {
             "CANAL": "TRAVEL DUTY",
-            "n_pedidos": 1414,
-            "pct_volumen": 1.6,
-            "ns_empresa_pct": 99.0,
-            "ns_courier_pct": 99.0,
-            "otif_total_pct": 99.0
+            "n_pedidos": 1636,
+            "pct_volumen": 1.8,
+            "ns_empresa_pct": 99.1,
+            "ns_courier_pct": 99.1,
+            "otif_total_pct": 99.1
           },
           {
             "CANAL": "KITCHEN",
-            "n_pedidos": 877,
-            "pct_volumen": 1.0,
-            "ns_empresa_pct": 98.1,
-            "ns_courier_pct": 93.5,
-            "otif_total_pct": 92.9
+            "n_pedidos": 1163,
+            "pct_volumen": 1.3,
+            "ns_empresa_pct": 94.5,
+            "ns_courier_pct": 90.0,
+            "otif_total_pct": 86.5
           },
           {
             "CANAL": "RIPLEY RT",
-            "n_pedidos": 476,
-            "pct_volumen": 0.5,
-            "ns_empresa_pct": 94.7,
-            "ns_courier_pct": 38.7,
-            "otif_total_pct": 38.7
-          },
-          {
-            "CANAL": "GRS",
-            "n_pedidos": 438,
-            "pct_volumen": 0.5,
-            "ns_empresa_pct": 94.5,
-            "ns_courier_pct": 94.5,
-            "otif_total_pct": 92.2
+            "n_pedidos": 660,
+            "pct_volumen": 0.7,
+            "ns_empresa_pct": 85.3,
+            "ns_courier_pct": 31.7,
+            "otif_total_pct": 31.1
           },
           {
             "CANAL": "PARIS C",
-            "n_pedidos": 323,
-            "pct_volumen": 0.4,
-            "ns_empresa_pct": 92.9,
-            "ns_courier_pct": 86.4,
-            "otif_total_pct": 85.1
+            "n_pedidos": 590,
+            "pct_volumen": 0.6,
+            "ns_empresa_pct": 94.1,
+            "ns_courier_pct": 86.8,
+            "otif_total_pct": 85.8
+          },
+          {
+            "CANAL": "GRS",
+            "n_pedidos": 453,
+            "pct_volumen": 0.5,
+            "ns_empresa_pct": 94.7,
+            "ns_courier_pct": 94.7,
+            "otif_total_pct": 92.5
           },
           {
             "CANAL": "RIPLEY FP",
-            "n_pedidos": 283,
-            "pct_volumen": 0.3,
-            "ns_empresa_pct": 90.8,
-            "ns_courier_pct": 77.4,
-            "otif_total_pct": 75.3
+            "n_pedidos": 331,
+            "pct_volumen": 0.4,
+            "ns_empresa_pct": 89.1,
+            "ns_courier_pct": 79.5,
+            "otif_total_pct": 75.5
           },
           {
             "CANAL": "BICE",
-            "n_pedidos": 241,
+            "n_pedidos": 293,
             "pct_volumen": 0.3,
-            "ns_empresa_pct": 93.8,
-            "ns_courier_pct": 96.3,
-            "otif_total_pct": 90.9
+            "ns_empresa_pct": 90.4,
+            "ns_courier_pct": 94.2,
+            "otif_total_pct": 87.0
+          },
+          {
+            "CANAL": "PARIS F",
+            "n_pedidos": 149,
+            "pct_volumen": 0.2,
+            "ns_empresa_pct": 97.3,
+            "ns_courier_pct": 94.0,
+            "otif_total_pct": 93.3
           },
           {
             "CANAL": "FALABELLA",
@@ -4064,11 +4105,11 @@
           },
           {
             "CANAL": "RIPLEY FT",
-            "n_pedidos": 29,
+            "n_pedidos": 36,
             "pct_volumen": 0.0,
-            "ns_empresa_pct": 93.1,
-            "ns_courier_pct": 93.1,
-            "otif_total_pct": 93.1
+            "ns_empresa_pct": 88.9,
+            "ns_courier_pct": 91.7,
+            "otif_total_pct": 88.9
           }
         ],
         "opciones": {
@@ -4103,6 +4144,7 @@
             "PAGINAS",
             "PARIS",
             "PARIS C",
+            "PARIS F",
             "RIPLEY",
             "RIPLEY FP",
             "RIPLEY FT",
@@ -8733,39 +8775,39 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.03865,
+      "valor": 0.0385,
       "total_pickings": 20000,
-      "on_time": 776,
-      "on_time_pct": 0.0388,
+      "on_time": 773,
+      "on_time_pct": 0.03865,
       "in_full": 19988,
       "in_full_pct": 0.9994,
-      "both": 773,
+      "both": 770,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.04337899543378995,
-      "total_pickings": 438,
-      "on_time": 21,
-      "on_time_pct": 0.04794520547945205,
-      "in_full": 430,
-      "in_full_pct": 0.9817351598173516,
-      "both": 19,
+      "valor": 0.036855036855036855,
+      "total_pickings": 407,
+      "on_time": 17,
+      "on_time_pct": 0.04176904176904177,
+      "in_full": 399,
+      "in_full_pct": 0.9803439803439803,
+      "both": 15,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993843162670123,
-      "ok": 30841,
-      "total": 30860,
+      "valor": 0.9993624802872194,
+      "ok": 29784,
+      "total": 29803,
       "errores": 19,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 2.014890028040659,
-      "n_recepciones": 1268,
+      "valor": 2.016416951679383,
+      "n_recepciones": 1267,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
