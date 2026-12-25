@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-25T09:41:29.965502",
+  "generado_en": "2026-12-25T19:14:20.741670",
   "horizonte_dias": 90,
   "ratios_equipo": {
     "uds_por_pedido": 3.5,
@@ -9,87 +9,87 @@
   },
   "capacidad_pedidos_dia": 525.0,
   "totales_horizonte": {
-    "pedidos_proyectados": 12520,
-    "lineas_proyectadas": 16278,
-    "unidades_demanda": 43815,
-    "dias_sobrecarga": 6,
+    "pedidos_proyectados": 11935,
+    "lineas_proyectadas": 15517,
+    "unidades_demanda": 41770,
+    "dias_sobrecarga": 5,
     "dias_atencion": 1
   },
   "pico": {
     "fecha": "2026-12-28",
-    "pedidos_a_procesar": 2154.0,
-    "lineas_a_procesar": 2801.0,
-    "pct_carga_equipo": 410.3,
+    "pedidos_a_procesar": 2161.0,
+    "lineas_a_procesar": 2809.0,
+    "pct_carga_equipo": 411.6,
     "alerta": "🔴 SOBRECARGA"
   },
   "primer_sobrecarga": {
-    "fecha": "2026-12-25",
-    "pedidos_a_procesar": 826.0,
-    "pct_carga_equipo": 157.3,
+    "fecha": "2026-12-28",
+    "pedidos_a_procesar": 2161.0,
+    "pct_carga_equipo": 411.6,
     "alerta": "🔴 SOBRECARGA"
   },
   "top_semanas_volumen": [
     {
       "semana": "2026-W53",
-      "pedidos": 4320,
-      "lineas": 5617,
-      "unidades": 15115,
+      "pedidos": 4335,
+      "lineas": 5635,
+      "unidades": 15170,
       "dias_sobrecarga": 3,
       "dias_atencion": 1
     },
     {
       "semana": "2027-W01",
-      "pedidos": 2023,
-      "lineas": 2630,
-      "unidades": 7087,
+      "pedidos": 2052,
+      "lineas": 2668,
+      "unidades": 7179,
       "dias_sobrecarga": 1,
       "dias_atencion": 0
     },
     {
       "semana": "2027-W03",
-      "pedidos": 972,
-      "lineas": 1264,
-      "unidades": 3402,
+      "pedidos": 1001,
+      "lineas": 1301,
+      "unidades": 3500,
       "dias_sobrecarga": 0,
       "dias_atencion": 0
     },
     {
       "semana": "2027-W02",
-      "pedidos": 968,
-      "lineas": 1259,
-      "unidades": 3388,
+      "pedidos": 993,
+      "lineas": 1292,
+      "unidades": 3477,
       "dias_sobrecarga": 0,
-      "dias_atencion": 0
-    },
-    {
-      "semana": "2026-W52",
-      "pedidos": 826,
-      "lineas": 1074,
-      "unidades": 2892,
-      "dias_sobrecarga": 1,
-      "dias_atencion": 0
-    },
-    {
-      "semana": "2027-W53",
-      "pedidos": 769,
-      "lineas": 1000,
-      "unidades": 2691,
-      "dias_sobrecarga": 1,
       "dias_atencion": 0
     },
     {
       "semana": "2027-W04",
-      "pedidos": 768,
-      "lineas": 998,
-      "unidades": 2686,
+      "pedidos": 781,
+      "lineas": 1015,
+      "unidades": 2735,
       "dias_sobrecarga": 0,
       "dias_atencion": 0
     },
     {
+      "semana": "2027-W53",
+      "pedidos": 775,
+      "lineas": 1008,
+      "unidades": 2711,
+      "dias_sobrecarga": 1,
+      "dias_atencion": 0
+    },
+    {
       "semana": "2027-W05",
-      "pedidos": 617,
-      "lineas": 802,
-      "unidades": 2161,
+      "pedidos": 625,
+      "lineas": 813,
+      "unidades": 2188,
+      "dias_sobrecarga": 0,
+      "dias_atencion": 0
+    },
+    {
+      "semana": "2027-W06",
+      "pedidos": 607,
+      "lineas": 790,
+      "unidades": 2126,
       "dias_sobrecarga": 0,
       "dias_atencion": 0
     }

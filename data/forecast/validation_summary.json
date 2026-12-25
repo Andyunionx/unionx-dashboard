@@ -1,20 +1,20 @@
 {
-  "generado_en": "2026-12-24T19:29:43.174512",
-  "pares_validados": 156,
-  "pares_con_mape": 156,
-  "mape_pct_p50": 57.6957310138373,
-  "mape_pct_p75": 86.59213431276577,
-  "mape_pct_promedio": 126.75447121801324,
-  "mae_rel_pct_p50": 57.92948413726691,
-  "sesgo_promedio": 11.537435979882387,
-  "venta_real_total_test": 10396.0,
-  "venta_pred_total_test": 9401.24592029431,
-  "sesgo_global_pct": -9.56862331382926,
+  "generado_en": "2026-12-25T19:14:10.227717",
+  "pares_validados": 155,
+  "pares_con_mape": 155,
+  "mape_pct_p50": 56.6679664705151,
+  "mape_pct_p75": 86.35807287955723,
+  "mape_pct_promedio": 124.65359117941424,
+  "mae_rel_pct_p50": 56.853915682574275,
+  "sesgo_promedio": 11.57546703399656,
+  "venta_real_total_test": 10191.0,
+  "venta_pred_total_test": 9188.584181118265,
+  "sesgo_global_pct": -9.836285142593804,
   "prophet_total_backtest": {
-    "venta_real_total": 45811.0,
-    "venta_pred_total": 90514.98027652125,
-    "sesgo_total_pct": 97.58350674842559,
-    "mape_total_pct": 197.8989651327354,
-    "n_dias": 36
+    "venta_real_total": 44865.0,
+    "venta_pred_total": 81502.86990594504,
+    "sesgo_total_pct": 81.66247610820248,
+    "mape_total_pct": 176.97682220525527,
+    "n_dias": 35
   }
 }
