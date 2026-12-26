@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-26T00:57:09.026265",
+  "generado_en": "2026-12-26T09:29:13.683524",
   "total_skus": 1765,
   "total_quants": 4383,
   "total_locations": 1439,
@@ -8,8 +8,8 @@
     "valor_total": 945767987.65,
     "unidades_total": 149074.0,
     "costo_promedio_sku": 535845.89,
-    "n_quiebre_critico": 186,
-    "n_bajo": 200,
+    "n_quiebre_critico": 187,
+    "n_bajo": 199,
     "n_optimo": 124,
     "n_sobrestock": 181,
     "n_sin_venta": 1074,
@@ -8299,11 +8299,11 @@
     },
     {
       "Categoria": "BAJO",
-      "SKUs": 200
+      "SKUs": 199
     },
     {
       "Categoria": "CRITICO",
-      "SKUs": 186
+      "SKUs": 187
     },
     {
       "Categoria": "SOBRESTOCK",
