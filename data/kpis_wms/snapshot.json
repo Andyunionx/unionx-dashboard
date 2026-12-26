@@ -1,31 +1,31 @@
 {
-  "generado_en": "2026-12-25T20:26:37.928176",
+  "generado_en": "2026-12-26T09:30:59.165087",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0385,
+      "valor": 0.0381,
       "total_pickings": 20000,
-      "on_time": 773,
-      "on_time_pct": 0.03865,
+      "on_time": 765,
+      "on_time_pct": 0.03825,
       "in_full": 19988,
       "in_full_pct": 0.9994,
-      "both": 770,
+      "both": 762,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.036855036855036855,
-      "total_pickings": 407,
+      "valor": 0.03787878787878788,
+      "total_pickings": 396,
       "on_time": 17,
-      "on_time_pct": 0.04176904176904177,
-      "in_full": 399,
-      "in_full_pct": 0.9803439803439803,
+      "on_time_pct": 0.04292929292929293,
+      "in_full": 388,
+      "in_full_pct": 0.9797979797979798,
       "both": 15,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993624802872194,
-      "ok": 29784,
-      "total": 29803,
+      "valor": 0.9993498049414824,
+      "ok": 29203,
+      "total": 29222,
       "errores": 19,
       "error": null
     },
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.8131328320802005,
+      "valor": 0.8056446761580108,
       "total_so": 20000,
-      "total_con_pickings": 19950,
-      "cumplidos": 16222,
+      "total_con_pickings": 19948,
+      "cumplidos": 16071,
       "parciales": 23,
-      "sin_iniciar": 3705,
+      "sin_iniciar": 3854,
       "error": null
     },
     "oct_30d": {
-      "valor": 29.734886420557,
-      "n_orders": 19964,
+      "valor": 29.88930705122854,
+      "n_orders": 19965,
       "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 19.55638888888889,
+      "mediana_h": 19.630555555555556,
       "detalle": [
         {
           "so": "S314045",
@@ -360,18 +360,6 @@
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "Sawa SPA",
-          "total": 139,
-          "tarde": 139,
-          "on_time_pct": 0.0
-        },
-        {
-          "cliente": "abc S.A.",
-          "total": 61,
-          "tarde": 61,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "SOCIEDAD DE MARKETING Y FIDELIZACION SPA",
           "total": 4,
           "tarde": 4,
@@ -402,6 +390,18 @@
           "on_time_pct": 0.0
         },
         {
+          "cliente": "Sawa SPA",
+          "total": 137,
+          "tarde": 137,
+          "on_time_pct": 0.0
+        },
+        {
+          "cliente": "abc S.A.",
+          "total": 55,
+          "tarde": 55,
+          "on_time_pct": 0.0
+        },
+        {
           "cliente": "Relacional Consultoría Estratégica LTDA.",
           "total": 9,
           "tarde": 9,
@@ -421,9 +421,9 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 28,
-          "tarde": 26,
-          "on_time_pct": 0.07142857142857142
+          "total": 27,
+          "tarde": 25,
+          "on_time_pct": 0.07407407407407407
         },
         {
           "cliente": "COMERCIAL SMOKE SPA",
@@ -8775,31 +8775,31 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0385,
+      "valor": 0.0381,
       "total_pickings": 20000,
-      "on_time": 773,
-      "on_time_pct": 0.03865,
+      "on_time": 765,
+      "on_time_pct": 0.03825,
       "in_full": 19988,
       "in_full_pct": 0.9994,
-      "both": 770,
+      "both": 762,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.036855036855036855,
-      "total_pickings": 407,
+      "valor": 0.03787878787878788,
+      "total_pickings": 396,
       "on_time": 17,
-      "on_time_pct": 0.04176904176904177,
-      "in_full": 399,
-      "in_full_pct": 0.9803439803439803,
+      "on_time_pct": 0.04292929292929293,
+      "in_full": 388,
+      "in_full_pct": 0.9797979797979798,
       "both": 15,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993624802872194,
-      "ok": 29784,
-      "total": 29803,
+      "valor": 0.9993498049414824,
+      "ok": 29203,
+      "total": 29222,
       "errores": 19,
       "error": null
     }
