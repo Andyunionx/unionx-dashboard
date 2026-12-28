@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-28T03:45:33.175752",
+  "generado_en": "2026-12-28T15:00:28.377271",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15122,
-  "total_monto_pendiente_clp": 738864023.0,
+  "total_documentos_pendientes": 15185,
+  "total_monto_pendiente_clp": 739467763.0,
   "monto_por_aging": {
     "+90 días": 84448792.0,
-    "1-30 días": 449424028.0,
-    "31-60 días": 85235077.0,
+    "1-30 días": 449355891.0,
+    "31-60 días": 84989983.0,
     "61-90 días": 20602792.0,
-    "Vigente": 99153334.0
+    "Vigente": 100070305.0
   },
   "monto_por_tipo": {
-    "BOLETA": 625758242.0,
+    "BOLETA": 626361982.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 122625541.0
+      "monto": 124697851.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 105675715.0
+      "monto": 106000394.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -38,7 +38,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45171559.0
+      "monto": 45195529.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -50,15 +50,15 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 19314662.0
+      "monto": 19341632.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 18320297.0
+      "monto": 18344287.0
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 17953021.0
+      "monto": 18088882.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -66,15 +66,15 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 15436964.0
+      "monto": 15581546.0
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 11686011.0
+      "monto": 11802200.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
-      "monto": 10358314.0
+      "monto": 9764346.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -86,7 +86,7 @@
     },
     {
       "partner": "Global Reward Solutions",
-      "monto": 7389781.0
+      "monto": 7719202.0
     },
     {
       "partner": "INVERSIONES BAUM LTDA.",
@@ -97,6 +97,6 @@
       "monto": 6204806.0
     }
   ],
-  "notas_credito_count": 833,
+  "notas_credito_count": 834,
   "pedidos_venta_count": 10000
 }
