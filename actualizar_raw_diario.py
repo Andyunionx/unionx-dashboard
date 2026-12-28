@@ -6,19 +6,21 @@ jerarquía Mes>Week>Tipo Negocio>Canal>Marca>Cat.padre>Cat.hijo>Producto>SKU,
 20 medidas y 14 campos calculados en %) y "Raw" (la fuente). Todo el diseño
 del pivot vive en la propia plantilla, así que acá solo:
   1. Cargamos la plantilla como solo-lectura (no se modifica).
-  2. Reemplazamos la hoja Raw (sheet2) con datos frescos del parquet (2025-2026).
+  2. Reemplazamos la hoja Raw (sheet2) con datos frescos del parquet (año en
+     curso = TY y año anterior = LY; el año cambia solo el 1-ene).
   3. Vaciamos pivotCacheRecords1 + refreshOnLoad=1 -> Excel refresca al abrir.
   4. Ajustamos el ref del worksheetSource al total real de filas.
 El resto de las partes se copian byte-a-byte.
 
 Salida: data/outputs/Reporte Ventas Empresa LIVE.xlsx
+Prueba con otra fecha: python actualizar_raw_diario.py --hoy AAAA-MM-DD
 """
 import os
 import re
 import sys
 import tempfile
 import zipfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -43,7 +45,26 @@ NOMBRE_LIVE = 'Reporte Ventas Empresa LIVE.xlsx'
 # Plantilla dinámica en Drive. Gitignored por tamano (124 MB) -> en GitHub
 # Actions no existe en el checkout, se baja de aca. file_id permanente.
 PLANTILLA_DRIVE_ID = '1V7c-IFbqBqGmVHc4qkkmAbccqMQDpNqB'
-ANIO_TY = 2026  # Ano TY (This Year). LY = ANIO_TY - 1.
+
+
+def _hoy_chile() -> date:
+    """Fecha de hoy en Chile. `--hoy AAAA-MM-DD` la fija (para probar)."""
+    if '--hoy' in sys.argv:
+        return date.fromisoformat(sys.argv[sys.argv.index('--hoy') + 1])
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo('America/Santiago')).date()
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=3)).date()
+
+
+# Año TY (This Year) = año de hoy en Chile: el 1-ene pasa solo al año nuevo.
+# LY = ANIO_TY - 1. Cada venta LY se compara con su fecha + 364 días (mismo día
+# de la semana) y cae en la semana ISO de esa fecha: así la semana 53 de 2026
+# se compara con 29-dic-2025 a 4-ene-2026, y en 2027 cada semana con la de
+# igual fecha de 2026. El mes sigue siendo calendario (igual que el Pulso).
+ANIO_TY = _hoy_chile().year
+DIAS_LY = 364
 # Output local: en GH Actions usa /tmp, local usa data/outputs/
 if os.environ.get('GITHUB_ACTIONS') == 'true':
     OUTPUT = Path('/tmp') / NOMBRE_LIVE
@@ -95,7 +116,7 @@ PARQUET_MAP = {
 
 
 def cargar_raw_parquet() -> pd.DataFrame:
-    """Lee parquet (hist + mes_actual), filtra a 2025-2026, prepara 56 cols.
+    """Lee parquet (hist + mes_actual), filtra a LY y TY, prepara 56 cols.
 
     CRITICAL: mes_actual se filtra a >= CUTOFF_HISTORICO. El historico tiene
     foto fija que ya incluye 31-may y 1-jun; sin el filtro esos dias se
@@ -123,17 +144,17 @@ def cargar_raw_parquet() -> pd.DataFrame:
 
     df['fv'] = pd.to_datetime(df['fecha_venta'], errors='coerce')
     df['anio'] = df['fv'].dt.year
-    df = df[df['anio'].isin([2025, 2026])].copy()
+    df = df[df['anio'].isin([ANIO_TY - 1, ANIO_TY])].copy()
 
     # Construir DataFrame con las 56 columnas del Excel
     out = pd.DataFrame(index=df.index)
 
     # Columna 1: Fecha Comp para alinear LY a TY (sin meter fechas en TY+1)
-    # - Filas LY (2025): fecha_venta + 364 dias -> 2026 (alinea con TY)
-    # - Filas TY (2026): fecha_venta misma (sin alterar, ya esta en TY)
+    # - Filas LY: fecha_venta + 364 dias (mismo día de la semana en TY)
+    # - Filas TY: fecha_venta misma (sin alterar, ya esta en TY)
     fc = df['fv'].copy()
     es_ly = df['anio'] < ANIO_TY
-    fc.loc[es_ly] = fc.loc[es_ly] + pd.Timedelta(days=364)
+    fc.loc[es_ly] = fc.loc[es_ly] + pd.Timedelta(days=DIAS_LY)
     out['Fecha Comp'] = fc.dt.strftime('%Y-%m-%d')
 
     # Columnas mapeadas directo del parquet
@@ -158,8 +179,8 @@ def cargar_raw_parquet() -> pd.DataFrame:
     out['Día semana'] = df['fv'].dt.weekday + 1  # lunes=1 ... domingo=7
     out['Hora venta'] = df.get('hora_venta_num', pd.Series([0]*len(df))).fillna(0)
 
-    # Metricas TY (solo 2026) y LY (solo 2025)
-    es_ty = df['anio'] == 2026
+    # Metricas TY (año ANIO_TY) y LY (año anterior)
+    es_ty = df['anio'] == ANIO_TY
     for col_xlsx, col_parq, suf in [
         ('Cantidad', 'cantidad', None),
         ('Venta bruta', 'venta_bruta', None),
@@ -178,9 +199,12 @@ def cargar_raw_parquet() -> pd.DataFrame:
     # Columnas 50-54: Año, Mes, Semana, Fecha Compara, Week, Obs
     out['Año'] = df['fv'].dt.year.astype('Int64')
     out['Mes'] = df['fv'].dt.month.astype('Int64')
-    out['Semana'] = df['fv'].dt.isocalendar().week.astype('Int64')
+    # Semana y Week = semana ISO de Fecha Comp (la dinámica agrupa por Week):
+    # TY y LY de la misma semana caen en la misma fila, también en años de 53
+    # semanas. Semana venta (arriba) sigue siendo la de la fecha real.
+    out['Semana'] = fc.dt.isocalendar().week.astype('Int64')
     out['Fecha Compara'] = out['Fecha Comp']  # mismo valor
-    out['Week'] = df['fv'].dt.isocalendar().week.astype('Int64')
+    out['Week'] = fc.dt.isocalendar().week.astype('Int64')
     out['Obs'] = ''
 
     # Asegurar orden y agregar columna 56 None
