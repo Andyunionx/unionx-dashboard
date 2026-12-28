@@ -117,6 +117,10 @@ REFRESCAR_ODOO = os.environ.get("ROI_REFRESCAR_ODOO", "1").strip() != "0"
 # 23-dic: el campo volume de Odoo mezcla m³, litros y cm³. Implausible = más de M3_UNIT_MAX por unidad, o más de V_MIN_DENS
 # con menos de DENS_MIN kg/m³ (peso ÷ volumen). Se trata como sin medida (mediana de la categoría con datos válidos).
 M3_UNIT_MAX, DENS_MIN, V_MIN_DENS = 1.5, 15.0, 0.01
+# 23-dic (2): la mediana de una categoría solo vale con una categoría real del RAW y al menos MIN_MED_CAT medidas propias;
+# si no, mediana global. La categoría vacía del RAW ("", "0") no es un grupo: con 5 medidas sueltas (bicicleta, 2 canastas
+# de disc golf, 2 de 1 cm³) le heredaba 0,0815 m³ a 25 SKU sin medida propia = 15 % del pool de almacenaje.
+MIN_MED_CAT = 3
 
 SHEET_MAESTRA_PRODUCTOS = "1LskgqxkQXRza4gpRtOWWeeMh0uzkUTcg9JuN9xSMOh0"
 FILE_MAESTRA_PRICING = "1gVJmFCR19KbYkZfds7fH-62rJ0Zpt32P"
@@ -742,7 +746,10 @@ def calcular(refresh=False):
     if malos.any():
         print(f"[medidas][WARN] {int(malos.sum())} SKU con volumen de Odoo implausible (se usa la mediana de su categoría; "
               f"corregir en Odoo): " + ", ".join(f"{k}={m3_implausible[k]:g}" for k in idx[malos].head(40)))
-    s.loc[falta, "m3_unit"] = s["categoria_padre"].map(s.groupby("categoria_padre")["m3_unit"].median())
+    cat_m = s["categoria_padre"].fillna("").astype(str).str.strip().replace({"": np.nan, "0": np.nan, "nan": np.nan})
+    g_m = s.loc[~falta, "m3_unit"].groupby(cat_m[~falta])
+    med_cat = g_m.median()[g_m.count() >= MIN_MED_CAT]
+    s.loc[falta, "m3_unit"] = cat_m[falta].map(med_cat)
     s["m3_unit"] = s["m3_unit"].fillna(s["m3_unit"].median())
     s.loc[falta, "m3_fuente"] = "FALTA — mediana de la categoría"
     s.loc[malos, "m3_fuente"] = "FALTA — volumen de Odoo implausible (mediana de la categoría)"
