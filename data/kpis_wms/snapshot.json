@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-29T00:06:36.207868",
+  "generado_en": "2026-12-29T10:33:08.771833",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
@@ -179,12 +179,12 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.7905961461260538,
+      "valor": 0.7830974606042357,
       "total_so": 20000,
-      "total_con_pickings": 19928,
-      "cumplidos": 15755,
+      "total_con_pickings": 19926,
+      "cumplidos": 15604,
       "parciales": 22,
-      "sin_iniciar": 4151,
+      "sin_iniciar": 4300,
       "error": null
     },
     "oct_30d": {
@@ -638,10 +638,10 @@
           "quiebre_clp": 2691009.39501,
           "n_canceladas": 149,
           "n_quiebres": 21,
-          "n_medidos": 4022,
-          "ns_empresa_pct": 0.9748881153654898,
-          "ns_courier_pct": 0.8453505718547986,
-          "otif_total_pct": 0.8232222774738935,
+          "n_medidos": 4024,
+          "ns_empresa_pct": 0.9744035785288271,
+          "ns_courier_pct": 0.8449304174950298,
+          "otif_total_pct": 0.8228131212723658,
           "n_empresa_ok": 3921,
           "n_courier_ok": 3400,
           "n_otif_ok": 3311
@@ -3128,9 +3128,9 @@
         {
           "CURIER": "HOME DELIVERY CORP",
           "n_pedidos": 637,
-          "ns_courier_pct": 94.1,
-          "ns_empresa_pct": 99.3,
-          "otif_total_pct": 94.1
+          "ns_courier_pct": 93.8,
+          "ns_empresa_pct": 99.0,
+          "otif_total_pct": 93.8
         },
         {
           "CURIER": "COLECTA",
@@ -4806,14 +4806,14 @@
       {
         "MES": "2026-11",
         "n_pedidos": 9095,
-        "n_medidos": 8761,
+        "n_medidos": 8763,
         "emp_ok": 8629,
         "cou_ok": 7896,
         "tot_ok": 7779,
-        "n_med_cou": 8761,
-        "otif_empresa": 0.9849332268005936,
-        "otif_courier": 0.9012669786554046,
-        "otif_total": 0.8879123387741126,
+        "n_med_cou": 8763,
+        "otif_empresa": 0.9847084331849824,
+        "otif_courier": 0.9010612803834304,
+        "otif_total": 0.8877096884628551,
         "otif_empresa_pct": 98.5,
         "otif_courier_pct": 90.1,
         "otif_total_pct": 88.8
@@ -4851,10 +4851,10 @@
       },
       "2026-11": {
         "n_pedidos": 9095,
-        "n_medidos": 8761,
-        "otif_empresa_pct": 0.9849332268005936,
-        "otif_courier_pct": 0.9012669786554046,
-        "otif_total_pct": 0.8879123387741126,
+        "n_medidos": 8763,
+        "otif_empresa_pct": 0.9847084331849824,
+        "otif_courier_pct": 0.9010612803834304,
+        "otif_total_pct": 0.8877096884628551,
         "n_empresa_ok": 8629,
         "n_courier_ok": 7896,
         "n_otif_ok": 7779,
@@ -4983,16 +4983,16 @@
         {
           "CLIENTE": "FALABELLA HDC",
           "n_pedidos": 1056,
-          "n_medidos": 992,
+          "n_medidos": 994,
           "emp_ok": 988,
           "cou_ok": 957,
           "tot_ok": 957,
-          "otif_empresa": 0.9959677419354839,
-          "otif_courier": 0.9647177419354839,
-          "otif_total": 0.9647177419354839,
-          "otif_empresa_pct": 99.6,
-          "otif_courier_pct": 96.5,
-          "otif_total_pct": 96.5
+          "otif_empresa": 0.993963782696177,
+          "otif_courier": 0.9627766599597586,
+          "otif_total": 0.9627766599597586,
+          "otif_empresa_pct": 99.4,
+          "otif_courier_pct": 96.3,
+          "otif_total_pct": 96.3
         },
         {
           "CLIENTE": "KITCHEN",
