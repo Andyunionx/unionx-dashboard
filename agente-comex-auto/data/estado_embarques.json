@@ -3546,7 +3546,7 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-11-17 20:16:59Z",
-    "ts_actualizado": "2026-12-29 19:28:08Z",
+    "ts_actualizado": "2026-12-30 18:55:14Z",
     "log": [
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-B Dinasty SZ 40HQ.xlsx · descargado",
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-A Innovatek SZ 40HQ .xlsx · descargado",
@@ -3652,7 +3652,10 @@
       "2026-12-28 21:51:52Z · PO NO creada: sin líneas resolubles",
       "2026-12-29 19:28:03Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
       "2026-12-29 19:28:04Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-29 19:28:08Z · PO NO creada: sin líneas resolubles"
+      "2026-12-29 19:28:08Z · PO NO creada: sin líneas resolubles",
+      "2026-12-30 18:55:09Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
+      "2026-12-30 18:55:09Z · correo ya enviado con estos pendientes → no re-envío",
+      "2026-12-30 18:55:14Z · PO NO creada: sin líneas resolubles"
     ],
     "productos_sin_sku": [
       "PJ-1200W",
@@ -3847,8 +3850,15 @@
   },
   "26TP1225": {
     "embarque": "26TP1225",
-    "fase": 1,
-    "pi": null,
+    "fase": 2,
+    "pi": {
+      "msg_id": "1a2c62b72cdf0b81",
+      "filename": "26TP1225PI AIR.xlsx",
+      "attachment_id": "ANGjdJ9xL4WLh5532emblHPYT7eBUPb0JkE38LWvxDR2uuSOqSEffRo6J3eSMrp1vlrS3CQHR3VUoQLDedouhpt_UNlyHB3YKfQnpmvxXFz8d8hKNrMo0paEraVWuhyxy7EdTaNWfJNcf-S3lBY4LlcH7bZm-Kx533mnm-RUmDOe02FukNMc0BfHrYqNsdvmfX8qZr24zy20HMnE2DfrE7ualoHr0tmFfBOT1XAK-9e74igvDRXJnePtcJ_UZKt4GeS45qI0leAT--PUPxADHtZ18SVEDzAbTjUJvVYzdkZ5VkH37Wn96Wy_GExMwNJBDZ4sgrA7bVxgkYLe6ANzuYNIn1PAtQgyCNEZBJoEFNtb6_6aGvpZK9uSZNY7RAtdOifiSQeugdjAayTC_2He0mYE8elFGINQA7hFCQ4_gw",
+      "subject": "26TP1225PI files",
+      "date": "Wed, 30 Dec 2026 16:55:14 +0800 (GMT+08:00)",
+      "path": "/home/runner/work/unionx-dashboard/unionx-dashboard/agente-comex-auto/data/inbox/26TP1225/26TP1225PI AIR.xlsx"
+    },
     "pl": {
       "msg_id": "1a2bbcdd2039e50b",
       "filename": "26TP1225PI PL.xlsx",
@@ -3857,7 +3867,16 @@
       "date": "Mon, 28 Dec 2026 16:34:53 +0800 (GMT+08:00)",
       "path": "/home/runner/work/unionx-dashboard/unionx-dashboard/agente-comex-auto/data/inbox/26TP1225/26TP1225PI PL.xlsx"
     },
-    "pi_candidatos": [],
+    "pi_candidatos": [
+      {
+        "msg_id": "1a2c62b72cdf0b81",
+        "filename": "26TP1225PI AIR.xlsx",
+        "attachment_id": "ANGjdJ9xL4WLh5532emblHPYT7eBUPb0JkE38LWvxDR2uuSOqSEffRo6J3eSMrp1vlrS3CQHR3VUoQLDedouhpt_UNlyHB3YKfQnpmvxXFz8d8hKNrMo0paEraVWuhyxy7EdTaNWfJNcf-S3lBY4LlcH7bZm-Kx533mnm-RUmDOe02FukNMc0BfHrYqNsdvmfX8qZr24zy20HMnE2DfrE7ualoHr0tmFfBOT1XAK-9e74igvDRXJnePtcJ_UZKt4GeS45qI0leAT--PUPxADHtZ18SVEDzAbTjUJvVYzdkZ5VkH37Wn96Wy_GExMwNJBDZ4sgrA7bVxgkYLe6ANzuYNIn1PAtQgyCNEZBJoEFNtb6_6aGvpZK9uSZNY7RAtdOifiSQeugdjAayTC_2He0mYE8elFGINQA7hFCQ4_gw",
+        "subject": "26TP1225PI files",
+        "date": "Wed, 30 Dec 2026 16:55:14 +0800 (GMT+08:00)",
+        "path": "/home/runner/work/unionx-dashboard/unionx-dashboard/agente-comex-auto/data/inbox/26TP1225/26TP1225PI AIR.xlsx"
+      }
+    ],
     "pl_candidatos": [
       {
         "msg_id": "1a2bbcdd2039e50b",
@@ -3879,9 +3898,12 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-12-28 21:51:34Z",
-    "ts_actualizado": "2026-12-28 21:51:35Z",
+    "ts_actualizado": "2026-12-30 18:54:49Z",
     "log": [
-      "2026-12-28 21:51:35Z · PL detectado: 26TP1225PI PL.xlsx · descargado"
+      "2026-12-28 21:51:35Z · PL detectado: 26TP1225PI PL.xlsx · descargado",
+      "2026-12-30 18:54:46Z · PI detectado: 26TP1225PI AIR.xlsx · descargado",
+      "2026-12-30 18:54:46Z · fase 1 (ESPERANDO_DOCS) → 2 (ESPERANDO_FLETE) PI+PL completos (PI elegido: 26TP1225PI AIR.xlsx) → esperando flete Seimex",
+      "2026-12-30 18:54:49Z · aún no aparece en Seimex (busqué PI1225 / 1225PI) → reintenta mañana"
     ]
   }
 }
