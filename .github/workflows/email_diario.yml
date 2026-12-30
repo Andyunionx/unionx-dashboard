@@ -143,6 +143,9 @@ jobs:
           GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
           EMAIL_TO: ${{ vars.PULSO_DIARIO_EMAIL_TO || 'andres@unionx.cl,nicolas@unionx.cl,nicole@grupoeter.cl,martin@grupoeter.cl,sguzman@grupoeter.cl,trinidad@unionx.cl,claudia@unionx.cl,ignacia@unionx.cl,michela@unionx.cl,felipe@unionx.cl,maximiliano@unionx.cl,gabriela@grupoeter.cl' }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM || 'onboarding@resend.dev' }}
+          # Metas de los años sin JSON en el repo: archivo privado en Drive (no se publican).
+          DRIVE_OAUTH_TOKEN_JSON: ${{ secrets.DRIVE_OAUTH_TOKEN_JSON }}
+          METAS_DRIVE_ID: ${{ secrets.METAS_DRIVE_ID }}
           PYTHONIOENCODING: utf-8
         run: python enviar_pulso_diario.py
 

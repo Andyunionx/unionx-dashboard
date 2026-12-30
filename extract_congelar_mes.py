@@ -48,6 +48,13 @@ def _rango_mes(yyyymm: str) -> tuple[str, str]:
     return desde, hasta
 
 
+def _cutoff_actual() -> str | None:
+    """CUTOFF_HISTORICO vigente en views/shared.py (AAAA-MM-DD) o None si no se encuentra."""
+    m = re.search(r"CUTOFF_HISTORICO\s*=\s*['\"](\d{4}-\d{2}-\d{2})['\"]",
+                  SHARED_PATH.read_text(encoding='utf-8'))
+    return m.group(1) if m else None
+
+
 def _actualizar_cutoff_shared(nuevo_cutoff: str) -> bool:
     txt = SHARED_PATH.read_text(encoding='utf-8')
     nuevo = re.sub(r"CUTOFF_HISTORICO\s*=\s*['\"]\d{4}-\d{2}-\d{2}['\"]",
@@ -78,6 +85,19 @@ def main():
         sys.exit(1)
     if not PARQUET_PATH.exists():
         print(f"[ERROR] No existe {PARQUET_PATH}"); sys.exit(1)
+
+    # Continuidad: el histórico tiene que llegar hasta el día anterior a `desde`. Si el
+    # CUTOFF quedó atrás (un freeze anterior no llegó a origin), congelar este mes movería
+    # el CUTOFF por encima del mes que falta y ese mes se perdería: se detiene en rojo.
+    cutoff = _cutoff_actual()
+    if cutoff is None:
+        print(f"[ERROR] No se pudo leer CUTOFF_HISTORICO en {SHARED_PATH.name}"); sys.exit(1)
+    if cutoff < desde:
+        falta = cutoff[:7]
+        print(f"[ERROR] El histórico llega solo hasta antes de {cutoff} y este freeze es de {mes}: "
+              f"falta congelar {falta} primero (python extract_congelar_mes.py {falta}, "
+              f"o el workflow con mes={falta}) y después {mes}.")
+        sys.exit(1)
 
     # 1. Re-extraer el mes desde Odoo con el pipeline completo
     tmp = Path(tempfile.gettempdir()) / f"_congelar_{mes}.parquet"
@@ -189,8 +209,12 @@ def main():
     h_new.to_parquet(PARQUET_PATH, index=False, compression='zstd')
     vneta_mes = float(pd.to_numeric(nu_mes['venta_neta'], errors='coerce').sum())
     print(f"[4/4] Guardado ({len(h_new):,} filas). {mes} neto ${vneta_mes:,.0f}. Backup {bak.name}")
-    if _actualizar_cutoff_shared(hasta):
-        print(f"   CUTOFF_HISTORICO → '{hasta}'")
+    # El CUTOFF solo avanza: volver a congelar un mes anterior no lo puede mover hacia atrás.
+    if hasta > cutoff:
+        if _actualizar_cutoff_shared(hasta):
+            print(f"   CUTOFF_HISTORICO → '{hasta}'")
+    else:
+        print(f"   CUTOFF_HISTORICO se mantiene en '{cutoff}' (mes anterior vuelto a congelar)")
     try:
         tmp.unlink()
     except OSError:

@@ -86,11 +86,12 @@ def main():
             break
     print(f"  {len(so)} órdenes")
 
-    # 2) tokens de pedido en el RAW (año completo)
+    # 2) tokens de pedido en el RAW: años de la ventana más el anterior (cruce de año)
+    anios = ",".join(str(y) for y in range(int(a.desde[:4]) - 1, int(a.hasta[:4]) + 1))
     con = duckdb.connect()
     def toks(P):
         s = con.execute(f"SELECT string_agg(CAST(pedido AS VARCHAR),'|') FROM read_parquet('{P.as_posix()}') "
-                        f"WHERE CAST(anio_venta AS INT)=2026").fetchone()[0] or ""
+                        f"WHERE CAST(anio_venta AS INT) IN ({anios})").fetchone()[0] or ""
         return set(re.split(r"[|,;\s]+", s))
     pedset = toks(HIST) | toks(MES)
 
@@ -188,7 +189,14 @@ def main():
     if len(revisar):
         print(f"  ⚠️  {len(revisar)} líneas '(REVISAR)' NO se overlayan (quedan en el Excel): {fmt(revisar['venta_bruta'].sum())}")
     add_ok = add[~add["canal"].astype(str).str.startswith("(REVISAR")]
-    to_hist = add_ok[add_ok["mes_venta"] <= a.freeze]
+    # Al histórico solo va lo que ya está congelado (fecha < CUTOFF_HISTORICO); el número de
+    # mes solo no basta cuando la ventana cruza de año (dic con --freeze 12 dejaba pasar enero).
+    _cut = "9999-12-31"
+    for _l in (ROOT / "views" / "shared.py").read_text(encoding="utf-8").splitlines():
+        if _l.strip().startswith("CUTOFF_HISTORICO"):
+            _cut = _l.split("=", 1)[1].strip().split("#")[0].strip().strip("'\"")
+            break
+    to_hist = add_ok[(add_ok["mes_venta"] <= a.freeze) & (add_ok["fecha_venta"].astype(str).str[:10] < _cut)]
     print(f"\n  líneas nuevas: {len(add)} · a histórico (mes<={a.freeze}): {len(to_hist)} · {fmt(to_hist['venta_bruta'].sum())}")
     out = ROOT / "data" / "outputs" / f"reconciliacion_ventas_{a.desde}_{a.hasta}.xlsx"
     out.parent.mkdir(parents=True, exist_ok=True)

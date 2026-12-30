@@ -14,6 +14,8 @@ Requiere: credentials.json (service account con acceso al Sheet).
 """
 import re
 import shutil
+import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -27,6 +29,7 @@ ROOT = Path(__file__).resolve().parent
 HIST = ROOT / "data" / "historico" / "ventas_historico.parquet"
 SHEET_ID = "1CvfW5x0-QWEuPIiJzg7wHJUTH50HuCUtE5fL8ADN-HQ"   # "Raw extras" (Nicole)
 CANALES = ("Falabella", "Mercado Libre")
+ANIO = 2026   # el Sheet de Nicole es de 2026: no integra otros años
 DIAS = {0: "Lunes", 1: "Martes", 2: "Miércoles", 3: "Jueves", 4: "Viernes", 5: "Sábado", 6: "Domingo"}
 NUM_COLS = ["cantidad", "venta_bruta", "costo_unitario", "costo_total", "margen_front",
             "comision_pct", "comision", "logistica", "marketing", "margen_final"]
@@ -55,6 +58,24 @@ def _fix_fecha(s):
     return s
 
 
+def _ultimo_mes_congelado(cutoff_txt=None) -> int:
+    """Último mes de ANIO ya congelado en el histórico, según CUTOFF_HISTORICO (views/shared.py).
+    Desde que el CUTOFF pasa a ANIO+1 son los 12 meses (antes daba 0 con '2027-01-01' y el
+    script borraba todos los costos extra de 2026 sin reponerlos)."""
+    try:
+        if cutoff_txt is None:
+            for _l in (ROOT / "views" / "shared.py").read_text(encoding="utf-8").splitlines():
+                if _l.strip().startswith("CUTOFF_HISTORICO"):
+                    cutoff_txt = _l.split("=", 1)[1].strip().split("#")[0].strip().strip("'\"")
+                    break
+        ult = date.fromisoformat(cutoff_txt) - timedelta(days=1)   # último día congelado
+    except Exception:
+        return 6
+    if ult.year > ANIO:
+        return 12
+    return ult.month if ult.year == ANIO else 0
+
+
 def cargar_extras():
     scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly",
               "https://www.googleapis.com/auth/drive.readonly"]
@@ -76,25 +97,20 @@ def cargar_extras():
     nd["dia_semana"] = fv.dt.dayofweek.map(DIAS).fillna("")
     nd["hora_venta_num"] = 0
     nd["tipo_movimiento"] = "Otros costos"
-    # Meses CONGELADOS = hasta el mes anterior al CUTOFF_HISTORICO (views/shared.py).
+    # Meses CONGELADOS de 2026 = hasta el mes anterior al CUTOFF_HISTORICO (views/shared.py).
     # Dinámico para no editar el rango cada cierre (antes hardcodeado a H1 → julio quedó fuera).
-    import datetime as _dt
-    _max_mes = 6
-    try:
-        for _l in (ROOT / "views" / "shared.py").read_text(encoding="utf-8").splitlines():
-            if _l.strip().startswith("CUTOFF_HISTORICO"):
-                _cut = _dt.date.fromisoformat(_l.split("=", 1)[1].strip().split("#")[0].strip().strip("'\""))
-                _max_mes = (_cut.month - 1) if _cut.day == 1 else _cut.month
-                break
-    except Exception:
-        pass
-    nd = nd[nd["canal"].isin(CANALES) & (nd["anio_venta"] == 2026) & nd["mes_venta"].between(1, _max_mes)].copy()
-    print(f"   (meses congelados a integrar: 1..{_max_mes})")
+    _max_mes = _ultimo_mes_congelado()
+    nd = nd[nd["canal"].isin(CANALES) & (nd["anio_venta"] == ANIO) & nd["mes_venta"].between(1, _max_mes)].copy()
+    print(f"   (meses congelados a integrar: 1..{_max_mes} de {ANIO})")
     return nd
 
 
 def main():
     nd = cargar_extras()
+    if nd.empty:
+        print("[ERROR] No hay filas de 2026 para integrar: no se toca el histórico.")
+        sys.exit(1)
+    _max_mes = _ultimo_mes_congelado()
     print(f"[1] Nicole (Fala+ML, H1-2026): {len(nd):,} filas | "
           f"com ${nd['comision'].sum()/1e6:.1f}M log ${nd['logistica'].sum()/1e6:.1f}M mkt ${nd['marketing'].sum()/1e6:.1f}M")
 
@@ -115,8 +131,11 @@ def main():
             nd[c] = nd[c].astype(str).replace("nan", "")
 
     fvh = h["fecha_venta"].astype(str)
-    rm = (h["tipo_movimiento"] == "Otros costos") & h["canal"].isin(CANALES) & (fvh.str[:4] == "2026")
-    print(f"[2] Quitando {int(rm.sum()):,} filas Otros costos Fala+ML 2026 (extract viejo)")
+    # Solo se quitan los meses que se reponen (2026, 1.._max_mes): nada de otros años.
+    _mes_h = pd.to_numeric(fvh.str[5:7], errors="coerce")
+    rm = ((h["tipo_movimiento"] == "Otros costos") & h["canal"].isin(CANALES)
+          & (fvh.str[:4] == str(ANIO)) & _mes_h.between(1, _max_mes))
+    print(f"[2] Quitando {int(rm.sum()):,} filas Otros costos Fala+ML {ANIO} meses 1..{_max_mes} (extract viejo)")
     h_new = pd.concat([h[~rm], nd], ignore_index=True)
 
     # P1d — homologar descripción por SKU: las filas de extras traen el nombre

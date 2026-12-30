@@ -35,19 +35,58 @@ EMAIL_FROM = os.environ.get('EMAIL_FROM','onboarding@resend.dev')
 FACTOR_IVA_BRUTA = 1.19
 
 
-def cargar_metas_v06():
-    """Lee metas canal × mes desde data/planificacion/metas_canal_mensuales_2026.json
-    (extraído de Análisis Contribución V06, pestaña 'Resultado vs Presupuesto').
-    La meta del JSON está en NETA y se devuelve en BRUTA (× FACTOR_IVA_BRUTA)
-    para comparar contra la venta bruta del pulso. Devuelve {(año, mes, canal): meta_bruta}.
-    Refrescar JSON cuando Gabriela actualice V06."""
+_FILAS_METAS = None
+
+
+def _filas_metas():
+    """Filas de metas (venta NETA) de todos los años disponibles.
+
+    - 2026: data/planificacion/metas_canal_mensuales_2026.json (repo).
+    - Años siguientes: archivo privado, fuera del repo público (son cifras de presupuesto).
+      Se baja de Drive con METAS_DRIVE_ID (ids separados por coma) y el token
+      DRIVE_OAUTH_TOKEN_JSON; METAS_JSON_LOCAL lee un archivo local (pruebas).
+      Si un año viene en el archivo privado, reemplaza al del repo.
+    Si no hay meta para el mes, el pulso muestra «por definir» (no $0 en rojo).
+    No imprime cifras: el log de Actions de un repo público es público."""
+    global _FILAS_METAS
+    if _FILAS_METAS is not None:
+        return _FILAS_METAS
     import json
+    filas = []
     path = PROJECT_ROOT / 'data' / 'planificacion' / 'metas_canal_mensuales_2026.json'
-    if not path.exists():
-        return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    if path.exists():
+        filas = json.loads(path.read_text(encoding='utf-8')).get('metas', [])
+    privadas = []
+    for p in [x.strip() for x in os.environ.get('METAS_JSON_LOCAL', '').split(',') if x.strip()]:
+        try:
+            privadas += json.loads(Path(p).read_text(encoding='utf-8')).get('metas', [])
+        except Exception as e:
+            print(f'[metas] no se pudo leer el archivo local de metas: {type(e).__name__}')
+    ids = [x.strip() for x in os.environ.get('METAS_DRIVE_ID', '').split(',') if x.strip()]
+    if ids:
+        try:
+            import tempfile
+            from drive_user_helpers import descargar_archivo
+            for fid in ids:
+                with tempfile.TemporaryDirectory() as td:
+                    dst = descargar_archivo(fid, Path(td) / 'metas.json')
+                    privadas += json.loads(Path(dst).read_text(encoding='utf-8')).get('metas', [])
+        except Exception as e:
+            print(f'[metas] archivo privado de metas no disponible ({type(e).__name__}): ese año sale «por definir»')
+    if privadas:
+        anios = {int(r['ano']) for r in privadas}
+        filas = [r for r in filas if int(r['ano']) not in anios] + privadas
+        print(f'[metas] archivo privado: {len(privadas)} filas, años {sorted(anios)}')
+    _FILAS_METAS = filas
+    return filas
+
+
+def cargar_metas_v06():
+    """Metas canal × mes (ver _filas_metas: 2026 del repo, años siguientes del archivo privado).
+    La meta está en NETA y se devuelve en BRUTA (× FACTOR_IVA_BRUTA) para comparar
+    contra la venta bruta del pulso. Devuelve {(año, mes, canal): meta_bruta}."""
     metas = {}
-    for r in data.get('metas', []):
+    for r in _filas_metas():
         # oct-dic 2026: metas por línea sin canal (FCST VENTAS) → suman al total, no a un canal
         k = (int(r['ano']), int(r['mes']), str(r.get('canal') or '').strip() or '__linea__')
         metas[k] = metas.get(k, 0) + float(r.get('meta_venta', 0)) * FACTOR_IVA_BRUTA
@@ -63,13 +102,8 @@ def _norm_neg(s):
 def cargar_metas_negocio():
     """Meta de venta por (año, mes, línea de negocio) en BRUTA (× IVA), normalizada.
     Devuelve {(año, mes, negocio_norm): meta_bruta}."""
-    import json
-    path = PROJECT_ROOT / 'data' / 'planificacion' / 'metas_canal_mensuales_2026.json'
-    if not path.exists():
-        return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
     metas = {}
-    for r in data.get('metas', []):
+    for r in _filas_metas():
         k = (int(r['ano']), int(r['mes']), _norm_neg(r.get('negocio', '')))
         metas[k] = metas.get(k, 0) + float(r.get('meta_venta', 0)) * FACTOR_IVA_BRUTA
     return metas
@@ -262,7 +296,8 @@ def render_html(df):
         neg_rows += (f'<tr><td>{neg}</td><td align="right">{int(r["sos"]):,}</td>'
                      f'<td align="right">{fmt_m(r["bruta"])}</td><td align="right">{fmt_m(r["margen"])}</td>'
                      f'<td align="right">{pm:.1f}%</td><td align="right">{fmt_m(meta_n) if meta_n else "—"}</td>'
-                     f'<td align="right" style="color:{color}">{pmeta:.1f}%</td>'
+                     + (f'<td align="right" style="color:{color}">{pmeta:.1f}%</td>' if meta_n
+                        else '<td align="right" style="color:#94A3B8">—</td>') +
                      f'{_yoy_cell(r["bruta"], ly_neg.get(r["_neg"], 0))}'
                      f'{_yoy_cell(r["margen"], ly_neg_m.get(r["_neg"], 0))}</tr>')
     # fila total — meta oficial $577M (canal V06), consistente con el headline; las
@@ -270,8 +305,8 @@ def render_html(df):
     pmeta_t = b_ty / meta_mes * 100 if meta_mes else 0
     neg_rows += (f'<tr style="font-weight:700;background:#F8FAFC"><td>TOTAL</td><td align="right">{s_ty:,}</td>'
                  f'<td align="right">{fmt_m(b_ty)}</td><td align="right">{fmt_m(m_ty)}</td>'
-                 f'<td align="right">{pm_ty:.1f}%</td><td align="right">{fmt_m(meta_mes)}</td>'
-                 f'<td align="right">{pmeta_t:.1f}%</td>{_yoy_cell(b_ty, b_ly)}{_yoy_cell(m_ty, m_ly)}</tr>')
+                 f'<td align="right">{pm_ty:.1f}%</td><td align="right">{fmt_m(meta_mes) if meta_mes else "—"}</td>'
+                 f'<td align="right">{f"{pmeta_t:.1f}%" if meta_mes else "—"}</td>{_yoy_cell(b_ty, b_ly)}{_yoy_cell(m_ty, m_ly)}</tr>')
 
     # Top marcas
     g_mar = df_mes.groupby('marca').agg(
@@ -368,7 +403,7 @@ def render_html(df):
   <div style="font-size:0.75rem;color:#64748B;text-transform:uppercase;letter-spacing:0.05em">Acumulado mes (al {ayer.strftime("%d-%b")})</div>
   <div style="font-size:1.7rem;font-weight:700;color:#1E40AF;margin:2px 0">{fmt_m(b_ty)} <span style="font-size:0.95rem;font-weight:600;color:#64748B">bruta · {fmt_m(n_ty)} neta</span></div>
   <div style="font-size:0.88rem;color:#64748B">
-    Meta {mes_nom}: {fmt_m(meta_mes)} · <b style="color:{color_av}">{pct_meta:.1f}%</b> · gap {fmt_m(gap_meta)} ·
+    {f'Meta {mes_nom}: {fmt_m(meta_mes)} · <b style="color:{color_av}">{pct_meta:.1f}%</b> · gap {fmt_m(gap_meta)} ·' if meta_mes else f'Meta {mes_nom}: <span style="color:#94A3B8">por definir</span> ·'}
     Margen Front {fmt_m(m_ty)} ({pm_ty:.1f}%) · {u_ty:,} uds · {s_ty:,} pedidos<br>
     Venta bruta {fmt_m(venta_gross_ty)} · Devoluciones {fmt_m(dev_ty)} · = <b>{fmt_m(b_ty)}</b> neto de devoluciones
     {f'<br>💰 <b style="color:#15803D">Margen Final {fmt_m(mfin_ty)} ({pm_final:.1f}%)</b> — tras comisión {fmt_m(com_ty)} + logística {fmt_m(log_ty)} (marketing fuera)' if tiene_mfinal else ''}
@@ -414,7 +449,7 @@ def render_html(df):
 <hr style="border:none;border-top:1px solid #E2E8F0;margin:24px 0">
 <p style="font-size:0.85rem;color:#64748B">
 🔗 Dashboard live: <a href="https://unionx-ventas.streamlit.app">unionx-ventas.streamlit.app</a><br>
-📊 Reporte Ventas Empresa 2026 vs 2025 (pivot viva): <a href="https://drive.google.com/file/d/1jcLmmLn4oHoen9FpL-UuWnYTxaYACQHL/view?usp=sharing">abrir en Drive</a><br>
+📊 Reporte Ventas Empresa {hoy.year} vs {hoy.year - 1} (pivot viva): <a href="https://drive.google.com/file/d/1jcLmmLn4oHoen9FpL-UuWnYTxaYACQHL/view?usp=sharing">abrir en Drive</a><br>
 📎 Adjunto: Excel RAW {mes_nom} acumulado al {ayer.strftime("%d-%b")} (sin venta_neta).<br>
 Fuente: parquet local (Odoo + CMR + manuales) · Sin Delivery_*.
 </p>

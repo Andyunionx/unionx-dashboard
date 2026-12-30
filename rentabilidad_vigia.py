@@ -33,7 +33,17 @@ ESTADO = ROOT / 'data' / 'rentabilidad' / 'vigia_estado.json'
 TO = [x.strip() for x in os.environ.get('RENTABILIDAD_TO', 'gabriela@unionx.cl').split(',') if x.strip()]
 CC = [x.strip() for x in os.environ.get('RENTABILIDAD_CC', 'andres@unionx.cl').split(',') if x.strip()]
 MESES = R.MESES_ES
-ANIO = int(os.environ.get('RENTABILIDAD_ANIO', '2026'))
+_ANIO_FIJO = os.environ.get('RENTABILIDAD_ANIO', '').strip()
+
+
+def anio_de_mes(mes: int, hoy: datetime | None = None) -> int:
+    """Año de una carpeta de liquidaciones (las carpetas no traen año): el mes más reciente
+    que ya pasó o está en curso. Ej.: en enero 2027, DICIEMBRE = 2026 y ENERO = 2027.
+    RENTABILIDAD_ANIO lo fija a mano."""
+    if _ANIO_FIJO:
+        return int(_ANIO_FIJO)
+    hoy = hoy or datetime.now()
+    return hoy.year if mes <= hoy.month else hoy.year - 1
 CARPETA_CANAL = {'FALABELLA': 'Falabella', 'MELI': 'Mercado Libre', 'PARIS': 'Paris', 'RIPLEY': 'Ripley', 'WALMART': 'Walmart'}
 
 
@@ -165,7 +175,7 @@ def main():
         carpetas = {c for c, m, _, _ in nuevos + modif if m == mes}
         liq = leer_mes(drv, arbol, mes)
         mks = [CARPETA_CANAL[c] for c in carpetas if c in CARPETA_CANAL]
-        q = cuadre(liq, gab, f'{ANIO}-{mes:02d}', mks) if mks else pd.DataFrame(columns=['lectura', 'carga', 'dif'])
+        q = cuadre(liq, gab, f'{anio_de_mes(mes)}-{mes:02d}', mks) if mks else pd.DataFrame(columns=['lectura', 'carga', 'dif'])
         cour = (liq[liq['cuenta'].isin(['Recíbelo', 'BlueX'])].groupby(['cuenta', 'canal'])['monto_neto'].sum()
                 if any(c not in CARPETA_CANAL for c in carpetas) else pd.Series(dtype=float))
         sr = liq[liq['estado_regla'].astype(str) != 'ok'].groupby(['canal', 'glosa'])['monto_neto'].sum()

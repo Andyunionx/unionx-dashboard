@@ -63,8 +63,20 @@ jobs:
           git add data/historico/ventas_historico.parquet views/shared.py
           if git diff --staged --quiet; then
             echo "Sin cambios (mes ya congelado)"
-          else
-            git commit -m "Freeze mes: histórico + CUTOFF (Odoo) $(date -u +'%Y-%m-%d')"
-            git pull --rebase origin main || true
-            git push || echo "Push falló (no crítico)"
+            exit 0
           fi
+          git commit -m "Freeze mes: histórico + CUTOFF (Odoo) $(date -u +'%Y-%m-%d')"
+          # Si el push no llega a origin, el mes NO quedó congelado y el freeze siguiente
+          # lo perdería: el job tiene que quedar en ROJO. Volver a correrlo es seguro
+          # (el freeze es idempotente).
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "Push OK"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "[WARN] push intento $i falló; reintento en 30 s"
+            sleep 30
+          done
+          echo "::error::El push del freeze falló 3 veces: el mes NO quedó congelado en origin. Volver a correr este workflow (es idempotente)."
+          exit 1
