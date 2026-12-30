@@ -52,6 +52,12 @@ MESES_ES = {1: 'Enero', 2: 'Febrero', 3: 'Marzo', 4: 'Abril', 5: 'Mayo', 6: 'Jun
 ESPERADO = {'FALABELLA': 'Liquidación (InvoiceReport)', 'MELI': 'ML 1 y ML 2: facturación, NC, NC Flex, ND Flex',
             'PARIS': 'FF y Seller (transactions_report)', 'RIPLEY': 'Liquidaciones semanales Mirakl',
             'WALMART': 'Liquidaciones quincenales', 'Recibelo-Blue': 'Costeo Recíbelo + detalle BlueX'}
+# Subcarpeta de la carpeta de liquidaciones de cada marketplace
+CARPETA_MK = {'Mercado Libre': 'MELI', 'Falabella': 'FALABELLA', 'Walmart': 'WALMART', 'Paris': 'PARIS', 'Ripley': 'RIPLEY'}
+# Calendario de control de gestión (reunión de Andrés con Gabriela, 22-dic-2026; aprobado por Andrés): cargas del mes
+# anterior del día 1 al 7, rentabilidad cerrada antes del día 10, contribución después del 10, informe los lunes y
+# reunión cada 15 días. El día 8 sale la alerta de carga (--alerta-carga) si falta algún marketplace.
+DIA_CARGA, DIA_CIERRE = 7, 10
 MES_CARPETA = {v.upper(): k for k, v in MESES_ES.items()}
 MES_ABREV = {'ENE': 1, 'FEB': 2, 'MAR': 3, 'ABR': 4, 'MAY': 5, 'JUN': 6, 'JUL': 7, 'AGO': 8, 'SEP': 9, 'SEPT': 9,
              'SET': 9, 'OCT': 10, 'NOV': 11, 'DIC': 12}
@@ -282,6 +288,27 @@ def bajar_mes(drv, arbol, mes_num, destino: Path):
 
 
 # ───────────────────────── métricas ─────────────────────────
+def cargados(ING, costo, m) -> set:
+    """Marketplaces con el mes m cargado: costo comercial ≥ 10% del ingreso. Misma regla para el cierre y la alerta."""
+    return {c for c in MK if ING.get((c, m), 0) > 0 and costo.get((c, m), 0) / ING.get((c, m), 0) >= 0.10}
+
+
+def mes_anterior(hoy: dt.date) -> str:
+    return (hoy.replace(day=1) - dt.timedelta(days=1)).strftime('%Y-%m')
+
+
+def plazo_carga(m: str, hoy: dt.date) -> str:
+    """Dónde está la carga del mes m frente al calendario (cargas del 1 al 7, cierre antes del 10)."""
+    ma = mes_anterior(hoy)
+    if m > ma:
+        return ''
+    if m == ma and hoy.day <= DIA_CARGA:
+        return f'plazo de carga: día {DIA_CARGA}'
+    if m == ma and hoy.day < DIA_CIERRE:
+        return f'plazo de carga vencido (día {DIA_CARGA}); el cierre debe salir antes del día {DIA_CIERRE}'
+    return f'atrasado: el cierre debía salir antes del día {DIA_CIERRE}'
+
+
 def metricas(base, gab):
     # Mes de cierre = último mes con los cinco marketplaces CARGADOS (costo comercial ≥ 10% del ingreso,
     # sea de la carga de Gabriela o de la lectura de sus liquidaciones). Uno a medio cargar no se compara:
@@ -289,9 +316,8 @@ def metricas(base, gab):
     raw = base[base['Fuente'] == 'RAW ventas']
     ING = raw[raw['Centro de costo'] == 'Ingreso venta'].groupby(['Canal', 'Mes'])['Monto'].sum()
     costo = gab.groupby(['Canal', 'Mes'])['Valor'].sum()
-    cargado = lambda c, m: ING.get((c, m), 0) > 0 and costo.get((c, m), 0) / ING.get((c, m), 0) >= 0.10  # noqa: E731
     meses = sorted(gab['Mes'].unique())
-    por_mes = {m: {c for c in MK if cargado(c, m)} for m in meses}
+    por_mes = {m: cargados(ING, costo, m) for m in meses}
     completos = [m for m in meses if set(MK) <= por_mes[m]]
     M1 = completos[-1] if completos else meses[-1]
     M0 = completos[-2] if len(completos) > 1 else None
@@ -896,7 +922,12 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
                       f'<tr>{th("Canal")}{th("Automática", "right")}{th("Carga manual", "right")}{th("Estado")}{th("Qué explica la diferencia")}</tr>'
                       + ''.join(f'<tr><td style="{tdl};font-weight:600">{c}</td><td style="{tdl};text-align:right">{mm(r.agente) if r.agente else "—"}</td>'
                                 f'<td style="{tdl};text-align:right">{mm(r.carga) if r.carga else "—"}</td><td style="{tdl}">{estado_cuadre(r)[0]}</td><td style="{tdl}">{H.escape(explica_cuadre(r)) or "—"}</td></tr>' for c, r in q.iterrows()) + '</table>')
-    encurso = ''.join(f'<p style="margin:10px 0 0">Carga manual de <b>{nom(m).lower()}</b> en curso: faltan {", ".join(c for c in MK if c not in cs) or "ninguno"}.</p>' for m, cs in X['en_curso'].items())
+    # Meses en curso + el mes anterior aunque todavía no tenga ninguna carga (calendario: cargas del 1 al 7)
+    en_curso = dict(X['en_curso'])
+    if mes_anterior(hoy) > M1:
+        en_curso.setdefault(mes_anterior(hoy), [])
+    _pl = lambda m: (f' · <b>{plazo_carga(m, hoy)}</b>' if plazo_carga(m, hoy) else '')  # noqa: E731
+    encurso = ''.join(f'<p style="margin:10px 0 0">Carga manual de <b>{nom(m).lower()}</b> en curso: faltan {", ".join(c for c in MK if c not in cs) or "ninguno"}{_pl(m)}.</p>' for m, cs in sorted(en_curso.items()))
     h3 = 'style="color:#1E3A5F;margin:18px 0 6px"'
     body = f"""<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;line-height:1.5;max-width:960px">
 <h2 style="color:#1E3A5F;margin:0 0 2px;font-size:19px">Rentabilidad por canal — cierre de {l1.lower()} · {hoy.strftime('%d-%m-%Y')}</h2>
@@ -918,9 +949,9 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
 </div>"""
     if modo == 'seguimiento':
         sig = ''
-        for m, cs in sorted(X['en_curso'].items()):
+        for m, cs in sorted(en_curso.items()):
             falt = [c for c in MK if c not in cs]
-            sig += (f'<li><b>{nom(m)}</b>: {len(cs)} de 5 marketplaces cargados' + (f' · falta {", ".join(falt)}' if falt else '')
+            sig += (f'<li><b>{nom(m)}</b>: {len(cs)} de 5 marketplaces cargados' + (f' · falta {", ".join(falt)}' if falt else '') + _pl(m)
                     + f'. Con los cinco llega el reporte de cierre de {nom(m).lower()}.</li>')
         sig = sig or f'<li>Todavía no hay carga del mes siguiente a {l1.lower()}.</li>'
         pend = ('<ul style="margin:0 0 10px 18px;padding:0;font-size:13px">' + alert_html + '</ul>') if alert_html else ''
@@ -942,6 +973,83 @@ def construir(hoy=None, cuadrar=True, modo='auto'):
     return body, dash, dict(M0=M0, M1=M1, alertas=len(alert), plan=len(plan), cuadre=cuadre, en_curso=X['en_curso'], modo=modo)
 
 
+# ───────────────────────── alerta del día 8 ─────────────────────────
+def estado_carga(base, gab, com, mes: str) -> dict:
+    """Carga del mes por marketplace con la regla del cierre (costo comercial ≥ 10% del ingreso), en dos lecturas:
+    la carga manual de Gabriela (lo que pide el calendario) y lo que usa el cierre (su carga o, si no cargó, la
+    lectura automática de la carpeta; D.combinar)."""
+    raw = base[base['Fuente'] == 'RAW ventas']
+    ING = raw[raw['Centro de costo'] == 'Ingreso venta'].groupby(['Canal', 'Mes'])['Monto'].sum()
+    g = gab.copy()
+    g['Canal'] = D.canonizar(g['Canal'], raw['Canal'].unique())
+    cg, cc = g.groupby(['Canal', 'Mes'])['Valor'].sum(), com.groupby(['Canal', 'Mes'])['Valor'].sum()
+    en_gab, en_cierre = cargados(ING, cg, mes), cargados(ING, cc, mes)
+    filas = []
+    for c in MK:
+        i = float(ING.get((c, mes), 0))
+        filas.append(dict(canal=c, venta=i, pct_gab=(float(cg.get((c, mes), 0)) / i * 100) if i > 0 else None,
+                          gab=c in en_gab, cierre=c in en_cierre))
+    return dict(mes=mes, filas=filas,
+                sin_venta=[f['canal'] for f in filas if f['venta'] <= 0],
+                faltan_gab=[f['canal'] for f in filas if f['venta'] > 0 and not f['gab']],
+                faltan_cierre=[f['canal'] for f in filas if f['venta'] > 0 and not f['cierre']])
+
+
+def alerta_carga(hoy: dt.date):
+    """Alerta del día 8: si falta algún marketplace del mes anterior, devuelve (asunto, cuerpo HTML, estado).
+    Si los cinco están cargados devuelve (None, None, estado) y no se manda nada."""
+    mes = mes_anterior(hoy)
+    sh, base, gab, _ = cargar()
+    e = estado_carga(base, gab, comerciales(sh, base, gab), mes)
+    if not (e['faltan_gab'] or e['sin_venta']):
+        return None, None, e
+    arch = {}
+    try:
+        _, arbol = drive_carpeta()
+        arch = {c: len(arbol.get(k, {}).get(int(mes[5:7]), [])) for c, k in CARPETA_MK.items()}
+    except Exception as ex:
+        print(f'   [WARN] carpeta de liquidaciones: {type(ex).__name__}: {ex}')
+    nm = nom(mes).lower()
+    sig = (dt.date(int(mes[:4]) + (mes[5:] == '12'), 1 if mes[5:] == '12' else int(mes[5:]) + 1, DIA_CIERRE))
+    td = 'padding:5px 9px;border:1px solid #d5dbe5;font-size:12.5px;vertical-align:top'
+    th = lambda x, a='left': f'<th style="padding:6px 9px;border:1px solid #d5dbe5;background:#1E3A5F;color:#fff;text-align:{a};font-size:12.5px">{x}</th>'  # noqa: E731
+
+    def estado(f):
+        if f['venta'] <= 0:
+            return 'sin venta en la planilla: revisar que la macro haya corrido', '#B45309'
+        if f['gab']:
+            return 'cargado', '#1E7A45'
+        if f['cierre']:
+            return 'falta la carga manual (la lectura automática de la carpeta lo cubre)', '#B45309'
+        if f['canal'] in arch and not arch[f['canal']]:
+            return 'falta la carga y no hay archivos en la carpeta', '#B91C1C'
+        return 'falta la carga', '#B91C1C'
+    filas = ''.join(
+        f'<tr><td style="{td};font-weight:600">{f["canal"]}</td><td style="{td};text-align:right">{mm(f["venta"]) if f["venta"] > 0 else "—"}</td>'
+        f'<td style="{td};text-align:right">{(n(f["pct_gab"]) + "%") if f["pct_gab"] is not None else "—"}</td>'
+        f'<td style="{td};text-align:center">{arch.get(f["canal"], "—")}</td>'
+        f'<td style="{td};color:{estado(f)[1]};font-weight:600">{estado(f)[0]}</td></tr>' for f in e['filas'])
+    if e['faltan_cierre']:
+        lead = (f'Faltan {len(e["faltan_cierre"])} de 5 marketplaces de {nm} ({", ".join(e["faltan_cierre"])}). '
+                f'Sin ellos no sale el cierre de {nm}, y la rentabilidad debe quedar cerrada antes del {sig.day} de {nom(sig.strftime("%Y-%m")).lower()}.')
+    elif e['faltan_gab']:
+        lead = (f'Falta la carga manual de {", ".join(e["faltan_gab"])} de {nm}. La lectura automática de la carpeta ya lo cubre, '
+                f'así que el cierre puede salir, pero el calendario pide la carga del 1 al {DIA_CARGA}.')
+    else:
+        lead = f'La planilla no tiene la venta de {", ".join(e["sin_venta"])} en {nm}: no se puede medir la carga.'
+    asunto = f'Rentabilidad — carga de {nm}: ' + (f'faltan {len(e["faltan_gab"])} de 5 marketplaces (plazo día {DIA_CARGA})' if e['faltan_gab'] else 'revisar la planilla')
+    body = f"""<div style="font-family:Arial,sans-serif;font-size:14px;color:#222;line-height:1.5;max-width:820px">
+<h2 style="color:#1E3A5F;margin:0 0 6px;font-size:18px">{H.escape(asunto)}</h2>
+<p style="margin:0 0 10px;padding:8px 10px;background:#FDF3E7;border-left:3px solid #B45309;font-size:13.5px">{H.escape(lead)}</p>
+<table style="border-collapse:collapse"><tr>{th('Marketplace')}{th(f'Venta neta de {nm}', 'right')}{th('Carga manual (% de la venta)', 'right')}{th('Archivos en la carpeta', 'center')}{th('Estado')}</tr>{filas}</table>
+<p style="font-size:12.5px;color:#475569;margin:10px 0 0">Cargado = costo comercial cargado de al menos 10% de la venta del mes (la misma regla que decide si sale el cierre).
+<a href="{URL_SHEET}">Planilla macro</a> · <a href="{URL_CARPETA}">carpeta de liquidaciones</a>.</p>
+<p style="font-size:12px;color:#475569;margin:10px 0 0">Calendario de control de gestión: cargas del mes anterior del día 1 al {DIA_CARGA} · rentabilidad cerrada antes del día {DIA_CIERRE} ·
+contribución después del {DIA_CIERRE} · informe los lunes · reunión cada 15 días. Aviso automático del día 8: solo sale si falta algo.</p>
+</div>"""
+    return asunto, body, e
+
+
 def enviar(asunto, body, html_adj, to, cc=None, nombre_adj='Rentabilidad por canal - dashboard.html'):
     tok = os.environ.get('GMAIL_TOKEN_JSON', '').strip() or (ROOT / 'agente-comex/config/token.json').read_text()
     from google.oauth2.credentials import Credentials
@@ -958,7 +1066,8 @@ def enviar(asunto, body, html_adj, to, cc=None, nombre_adj='Rentabilidad por can
         m['Cc'] = ', '.join(cc)
     m['Subject'] = asunto
     m.add_alternative(body, subtype='html')
-    m.add_attachment(html_adj.encode('utf-8'), maintype='text', subtype='html', filename=nombre_adj)
+    if html_adj:                       # la alerta del día 8 va sin adjunto
+        m.add_attachment(html_adj.encode('utf-8'), maintype='text', subtype='html', filename=nombre_adj)
     r = build('gmail', 'v1', credentials=creds).users().messages().send(userId='me', body={'raw': base64.urlsafe_b64encode(m.as_bytes()).decode()}).execute()
     return r['id']
 
@@ -971,9 +1080,32 @@ if __name__ == '__main__':
     ap.add_argument('--out', default=str(Path(tempfile.gettempdir())))
     ap.add_argument('--modo', choices=['auto', 'cierre', 'seguimiento'], default='auto',
                     help='cierre = análisis del mes (una vez por mes cerrado); seguimiento = plan de acción')
+    ap.add_argument('--alerta-carga', action='store_true',
+                    help='alerta del día 8 (calendario): avisa solo si falta algún marketplace del mes anterior')
+    ap.add_argument('--hoy', help='AAAA-MM-DD, para probar (por defecto, hoy en Chile)')
     a = ap.parse_args()
     from zoneinfo import ZoneInfo
-    hoy = dt.datetime.now(ZoneInfo('America/Santiago')).date()   # fecha de Chile (el runner está en UTC)
+    hoy = (dt.date.fromisoformat(a.hoy) if a.hoy
+           else dt.datetime.now(ZoneInfo('America/Santiago')).date())   # fecha de Chile (el runner está en UTC)
+    if a.alerta_carga:
+        asunto, body, e = alerta_carga(hoy)
+        print(f"[alerta carga] {e['mes']}: faltan carga manual {e['faltan_gab'] or 'ninguno'} · faltan para el cierre "
+              f"{e['faltan_cierre'] or 'ninguno'} · sin venta en la planilla {e['sin_venta'] or 'ninguno'}")
+        if not asunto:
+            print('[alerta carga] los cinco marketplaces están cargados: no se manda nada')
+            sys.exit(0)
+        Path(a.out, 'alerta_carga.html').write_text(body, encoding='utf-8')
+        if a.no_mail:
+            sys.exit(0)
+        if a.enviar:
+            to = [x.strip() for x in os.environ.get('RENTABILIDAD_TO', 'gabriela@unionx.cl').split(',') if x.strip()]
+            cc = [x.strip() for x in os.environ.get('RENTABILIDAD_CC', 'andres@unionx.cl').split(',') if x.strip()]
+            if not e['faltan_gab']:          # solo falta la venta en la planilla: es la macro, no la carga → solo a Andrés
+                to, cc = (cc or to), None
+        else:
+            to, cc, asunto = ['andres@unionx.cl'], None, '[VISTA PREVIA] ' + asunto
+        print('ENVIADO', to, cc, enviar(asunto, body, None, to, cc))
+        sys.exit(0)
     body, dash, info = construir(hoy, cuadrar=not a.sin_cuadre, modo=a.modo)
     Path(a.out, 'rentabilidad_semanal.html').write_text(body, encoding='utf-8')
     Path(a.out, 'rentabilidad_semanal_dashboard.html').write_text(dash, encoding='utf-8')

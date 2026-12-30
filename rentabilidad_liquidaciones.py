@@ -471,6 +471,12 @@ def leer_carpeta(base: Path) -> pd.DataFrame:
     for f in sorted(base.rglob('*.xlsx')):
         p = str(f.relative_to(base)).upper().replace('\\', '/')
         try:
+            if p.startswith('MELI') and 'CARGOS_FULL' in f.name.upper():
+                # «Reporte de cargos Full» de ML: detalle por SKU de cargos que YA vienen en la facturación de ML (retiro,
+                # almacenamiento, colecta Full y stock antiguo; nov-2026 calza al peso por tipo). Leerlo los contaría dos
+                # veces; Gabriela lo sube para su análisis de stock antiguo. Antes daba KeyError 'Detalle' (otro formato).
+                print(f'   [info] {p}: detalle de cargos Full ya incluidos en la facturación de ML; no se lee')
+                continue
             if p.startswith('ENVIAME/') or (p.startswith('MELI') and '/ENVIAME/' in p):
                 partes.append(enviame(f))
                 continue
