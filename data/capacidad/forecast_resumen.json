@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-30T20:08:00.243510",
+  "generado_en": "2026-12-30T20:58:54.885691",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -11,20 +11,20 @@
   },
   "estado_actual": {
     "posiciones_total": 1378,
-    "posiciones_ocupadas_hoy": 518,
-    "posiciones_libres_hoy": 860,
-    "pct_ocupacion_hoy": 37.6,
+    "posiciones_ocupadas_hoy": 517,
+    "posiciones_libres_hoy": 861,
+    "pct_ocupacion_hoy": 37.5,
     "m3_stock_calculado": 756.4
   },
   "pico_proyectado": {
     "fecha": "2026-12-30",
-    "posiciones_ocupadas": 518.0,
-    "pct_ocupacion": 37.6
+    "posiciones_ocupadas": 517.0,
+    "pct_ocupacion": 37.5
   },
   "minimo_proyectado": {
     "fecha": "2027-02-28",
-    "posiciones_ocupadas": 366.0,
-    "pct_ocupacion": 26.6
+    "posiciones_ocupadas": 365.0,
+    "pct_ocupacion": 26.5
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -81,8 +81,8 @@
     "sku_fallback": 3,
     "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 24616.0,
-    "demanda_cumplida_unidades": 14623.0,
-    "demanda_no_cubierta_unidades_total": 9993.0,
+    "demanda_cumplida_unidades": 14634.0,
+    "demanda_no_cubierta_unidades_total": 9982.0,
     "pct_demanda_cumplida": 59.4,
     "sku_sin_match_stock_count": 44,
     "top_no_cubiertos": [
@@ -98,7 +98,7 @@
       },
       {
         "sku": "67933831843970",
-        "unid_no_cubiertas": 716.0,
+        "unid_no_cubiertas": 706.0,
         "sin_match_stock": true
       },
       {
