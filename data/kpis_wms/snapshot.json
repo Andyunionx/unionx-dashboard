@@ -1,40 +1,47 @@
 {
-  "generado_en": "2026-12-29T21:45:47.362455",
+  "generado_en": "2026-12-30T10:24:46.824370",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0375,
+      "valor": 0.0378,
       "total_pickings": 20000,
-      "on_time": 753,
-      "on_time_pct": 0.03765,
-      "in_full": 19987,
-      "in_full_pct": 0.99935,
-      "both": 750,
+      "on_time": 761,
+      "on_time_pct": 0.03805,
+      "in_full": 19985,
+      "in_full_pct": 0.99925,
+      "both": 756,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.03736263736263736,
-      "total_pickings": 455,
+      "valor": 0.037527593818984545,
+      "total_pickings": 453,
       "on_time": 18,
-      "on_time_pct": 0.03956043956043956,
-      "in_full": 448,
-      "in_full_pct": 0.9846153846153847,
+      "on_time_pct": 0.039735099337748346,
+      "in_full": 446,
+      "in_full_pct": 0.9845474613686535,
       "both": 17,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993559006655693,
-      "ok": 27928,
-      "total": 27946,
+      "valor": 0.9993409007689491,
+      "ok": 27292,
+      "total": 27310,
       "errores": 18,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 1.9624978665301247,
-      "n_recepciones": 1302,
+      "valor": 1.9639345802374242,
+      "n_recepciones": 1301,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02152",
+          "proveedor": "Cliente Paris, Manuela Torres onate",
+          "horas": 0.0,
+          "scheduled": "2026-12-30 01:21",
+          "done": "2026-12-30 01:21"
+        },
         {
           "picking": "CA1/RET/02149",
           "proveedor": "Cliente Kitchen Center",
@@ -167,32 +174,25 @@
           "horas": 0.0,
           "scheduled": "2026-12-28 19:09",
           "done": "2026-12-28 19:09"
-        },
-        {
-          "picking": "BFP/RET/00038",
-          "proveedor": "Cliente Paris, Patricia Panta",
-          "horas": 0.0,
-          "scheduled": "2026-12-28 17:38",
-          "done": "2026-12-28 17:38"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.785753727222529,
+      "valor": 0.7760152602780985,
       "total_so": 20000,
       "total_con_pickings": 19921,
-      "cumplidos": 15653,
+      "cumplidos": 15459,
       "parciales": 25,
-      "sin_iniciar": 4243,
+      "sin_iniciar": 4437,
       "error": null
     },
     "oct_30d": {
-      "valor": 30.84238711885917,
-      "n_orders": 19962,
+      "valor": 31.79468950564712,
+      "n_orders": 19961,
       "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 20.38361111111111,
+      "mediana_h": 21.101666666666667,
       "detalle": [
         {
           "so": "S314045",
@@ -351,9 +351,9 @@
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 781,
-      "outgoing": 28910,
-      "internal": 20309,
+      "incoming": 791,
+      "outgoing": 28965,
+      "internal": 20244,
       "total": 50000,
       "error": null
     },
@@ -415,9 +415,9 @@
         },
         {
           "cliente": "Celmedia Fidelizacion SPA",
-          "total": 28,
-          "tarde": 26,
-          "on_time_pct": 0.07142857142857142
+          "total": 26,
+          "tarde": 24,
+          "on_time_pct": 0.07692307692307693
         },
         {
           "cliente": "COMERCIAL SMOKE SPA",
@@ -8783,42 +8783,49 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0375,
+      "valor": 0.0378,
       "total_pickings": 20000,
-      "on_time": 753,
-      "on_time_pct": 0.03765,
-      "in_full": 19987,
-      "in_full_pct": 0.99935,
-      "both": 750,
+      "on_time": 761,
+      "on_time_pct": 0.03805,
+      "in_full": 19985,
+      "in_full_pct": 0.99925,
+      "both": 756,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.03736263736263736,
-      "total_pickings": 455,
+      "valor": 0.037527593818984545,
+      "total_pickings": 453,
       "on_time": 18,
-      "on_time_pct": 0.03956043956043956,
-      "in_full": 448,
-      "in_full_pct": 0.9846153846153847,
+      "on_time_pct": 0.039735099337748346,
+      "in_full": 446,
+      "in_full_pct": 0.9845474613686535,
       "both": 17,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993559006655693,
-      "ok": 27928,
-      "total": 27946,
+      "valor": 0.9993409007689491,
+      "ok": 27292,
+      "total": 27310,
       "errores": 18,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 1.9624978665301247,
-      "n_recepciones": 1302,
+      "valor": 1.9639345802374242,
+      "n_recepciones": 1301,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
+        {
+          "picking": "CA1/RET/02152",
+          "proveedor": "Cliente Paris, Manuela Torres onate",
+          "horas": 0.0,
+          "scheduled": "2026-12-30 01:21",
+          "done": "2026-12-30 01:21"
+        },
         {
           "picking": "CA1/RET/02149",
           "proveedor": "Cliente Kitchen Center",
@@ -8951,13 +8958,6 @@
           "horas": 0.0,
           "scheduled": "2026-12-28 19:09",
           "done": "2026-12-28 19:09"
-        },
-        {
-          "picking": "BFP/RET/00038",
-          "proveedor": "Cliente Paris, Patricia Panta",
-          "horas": 0.0,
-          "scheduled": "2026-12-28 17:38",
-          "done": "2026-12-28 17:38"
         }
       ],
       "error": null
