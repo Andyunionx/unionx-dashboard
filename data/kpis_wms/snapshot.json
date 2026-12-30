@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-30T10:24:46.824370",
+  "generado_en": "2026-12-30T21:06:35.883459",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
@@ -23,176 +23,176 @@
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993409007689491,
-      "ok": 27292,
-      "total": 27310,
+      "valor": 0.9993468084334289,
+      "ok": 27539,
+      "total": 27557,
       "errores": 18,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 1.9639345802374242,
-      "n_recepciones": 1301,
+      "valor": 1.9298369838872103,
+      "n_recepciones": 1324,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
         {
-          "picking": "CA1/RET/02152",
-          "proveedor": "Cliente Paris, Manuela Torres onate",
+          "picking": "BFP/RET/00039",
+          "proveedor": "Cliente Paris, CARMEN JULIA CORTES",
           "horas": 0.0,
-          "scheduled": "2026-12-30 01:21",
-          "done": "2026-12-30 01:21"
+          "scheduled": "2026-12-30 20:36",
+          "done": "2026-12-30 20:36"
         },
         {
-          "picking": "CA1/RET/02149",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02174",
+          "proveedor": "Cliente Shopify, John Espina",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:36",
+          "done": "2026-12-30 20:36"
         },
         {
-          "picking": "CA1/RET/02150",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02172",
+          "proveedor": "Cliente Mercado Libre, Cecilia Farfan",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:35",
+          "done": "2026-12-30 20:35"
         },
         {
-          "picking": "CA1/RET/02151",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02173",
+          "proveedor": "Cliente Falabella Fcom, Maria Bolbaran Inostroza",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:35",
+          "done": "2026-12-30 20:35"
         },
         {
-          "picking": "CA1/RET/02148",
-          "proveedor": "Cliente Falabella Fcom, German Ortiz blasquez",
+          "picking": "CA1/RET/02171",
+          "proveedor": "Cliente Shopify, Paulina Donoso",
           "horas": 0.0,
-          "scheduled": "2026-12-29 17:13",
-          "done": "2026-12-29 17:13"
+          "scheduled": "2026-12-30 19:35",
+          "done": "2026-12-30 19:35"
         },
         {
-          "picking": "CA1/RET/02146",
-          "proveedor": "Cliente Mercado Libre, Benedicto Olivos",
+          "picking": "CA1/RET/02169",
+          "proveedor": "Cliente Falabella Fcom, jacqueline Paez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 19:34",
+          "done": "2026-12-30 19:34"
         },
         {
-          "picking": "CA1/RET/02147",
-          "proveedor": "Cliente Falabella Fcom, Marta Carranza Meza",
+          "picking": "CA1/RET/02170",
+          "proveedor": "Cliente Ripley, Cinthia Henriquez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 19:34",
+          "done": "2026-12-30 19:34"
         },
         {
-          "picking": "BFFa/RET/00232",
-          "proveedor": "Cliente Falabella Fcom, Eliana Riffo Rivera",
+          "picking": "CA1/RET/02167",
+          "proveedor": "Cliente Mercado Libre, Cristopher Alexander Cotal Peña",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 18:31",
+          "done": "2026-12-30 18:31"
         },
         {
-          "picking": "CA1/RET/02145",
-          "proveedor": "Cliente Falabella Fcom, Loreto Alcaino Villanueva",
+          "picking": "CA1/RET/02168",
+          "proveedor": "Lhotse Store, Pablo Jarufe",
           "horas": 0.0,
-          "scheduled": "2026-12-29 15:12",
-          "done": "2026-12-29 15:12"
+          "scheduled": "2026-12-30 18:31",
+          "done": "2026-12-30 18:31"
         },
         {
-          "picking": "BFFa/RET/00231",
-          "proveedor": "Cliente Falabella Fcom, Nicole Caballero Jorquera",
+          "picking": "CA1/RET/02163",
+          "proveedor": "Cliente Mercado Libre, Farid elías Naduris Castillo",
           "horas": 0.0,
-          "scheduled": "2026-12-29 15:12",
-          "done": "2026-12-29 15:12"
+          "scheduled": "2026-12-30 17:34",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02144",
-          "proveedor": "Cliente Falabella Fcom, macarena satorres Lisperguier",
+          "picking": "CA1/RET/02164",
+          "proveedor": "Cliente Paris, paula henriquez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:13",
-          "done": "2026-12-29 14:13"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02142",
-          "proveedor": "Cliente Falabella Fcom, Jessica Vega Araya",
+          "picking": "CA1/RET/02165",
+          "proveedor": "Cliente Falabella Fcom, Consuelo Rodriguez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:12",
-          "done": "2026-12-29 14:12"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02143",
-          "proveedor": "Cliente Paris, Teresa Laguna Martin",
+          "picking": "CA1/RET/02166",
+          "proveedor": "Lhotse Store, Diego Castro Moreno",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:12",
-          "done": "2026-12-29 14:12"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02140",
-          "proveedor": "Cliente Ripley, Joan Proboste Muñoz",
+          "picking": "CA1/RET/02162",
+          "proveedor": "Cliente Mercado Libre, Aldo Elvis Barquett Parada",
           "horas": 0.0,
-          "scheduled": "2026-12-29 13:12",
-          "done": "2026-12-29 13:12"
+          "scheduled": "2026-12-30 16:34",
+          "done": "2026-12-30 16:34"
         },
         {
-          "picking": "CA1/RET/02141",
-          "proveedor": "Cliente Mercado Libre, Erwin Aguayo Rodríguez",
+          "picking": "CA1/RET/02159",
+          "proveedor": "Lhotse Store, Constanza Campos",
           "horas": 0.0,
-          "scheduled": "2026-12-29 13:12",
-          "done": "2026-12-29 13:12"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02139",
-          "proveedor": "Cliente Mercado Libre, Andony elías Solís Quichiyao",
+          "picking": "CA1/RET/02160",
+          "proveedor": "Cliente Falabella Fcom, josefina puig",
           "horas": 0.0,
-          "scheduled": "2026-12-29 12:13",
-          "done": "2026-12-29 12:13"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02135",
-          "proveedor": "Cliente Mercado Libre, Gabriela Rodríguez",
+          "picking": "CA1/RET/02161",
+          "proveedor": "Lhotse Store, Leslie Montoya Sandoval",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:08",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02136",
-          "proveedor": "Cliente Mercado Libre, Francisca Javi del Carmen Salazar Oporto",
+          "picking": "CA1/RET/02156",
+          "proveedor": "Cliente Falabella Fcom, ana hidalgo",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         },
         {
-          "picking": "CA1/RET/02137",
-          "proveedor": "Cliente Mercado Libre, Verónica González Jara",
+          "picking": "CA1/RET/02157",
+          "proveedor": "Lhotse Store, Alejandra López Pino",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         },
         {
-          "picking": "CA1/RET/02138",
-          "proveedor": "Cliente Mercado Libre, Tamara lhotelin",
+          "picking": "CA1/RET/02158",
+          "proveedor": "Lhotse Store, Bárbara Navarrete",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         }
       ],
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.7760152602780985,
+      "valor": 0.7720997941870388,
       "total_so": 20000,
       "total_con_pickings": 19921,
-      "cumplidos": 15459,
-      "parciales": 25,
-      "sin_iniciar": 4437,
+      "cumplidos": 15381,
+      "parciales": 24,
+      "sin_iniciar": 4516,
       "error": null
     },
     "oct_30d": {
-      "valor": 31.79468950564712,
+      "valor": 31.83191949301137,
       "n_orders": 19961,
       "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 21.101666666666667,
+      "mediana_h": 21.109444444444446,
       "detalle": [
         {
           "so": "S314045",
@@ -346,7 +346,7 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 24593,
+      "lineas": 24840,
       "mes": "2026-12",
       "error": null
     },
@@ -8805,159 +8805,159 @@
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993409007689491,
-      "ok": 27292,
-      "total": 27310,
+      "valor": 0.9993468084334289,
+      "ok": 27539,
+      "total": 27557,
       "errores": 18,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 1.9639345802374242,
-      "n_recepciones": 1301,
+      "valor": 1.9298369838872103,
+      "n_recepciones": 1324,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
         {
-          "picking": "CA1/RET/02152",
-          "proveedor": "Cliente Paris, Manuela Torres onate",
+          "picking": "BFP/RET/00039",
+          "proveedor": "Cliente Paris, CARMEN JULIA CORTES",
           "horas": 0.0,
-          "scheduled": "2026-12-30 01:21",
-          "done": "2026-12-30 01:21"
+          "scheduled": "2026-12-30 20:36",
+          "done": "2026-12-30 20:36"
         },
         {
-          "picking": "CA1/RET/02149",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02174",
+          "proveedor": "Cliente Shopify, John Espina",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:36",
+          "done": "2026-12-30 20:36"
         },
         {
-          "picking": "CA1/RET/02150",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02172",
+          "proveedor": "Cliente Mercado Libre, Cecilia Farfan",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:35",
+          "done": "2026-12-30 20:35"
         },
         {
-          "picking": "CA1/RET/02151",
-          "proveedor": "Cliente Kitchen Center",
+          "picking": "CA1/RET/02173",
+          "proveedor": "Cliente Falabella Fcom, Maria Bolbaran Inostroza",
           "horas": 0.0,
-          "scheduled": "2026-12-29 20:13",
-          "done": "2026-12-29 20:13"
+          "scheduled": "2026-12-30 20:35",
+          "done": "2026-12-30 20:35"
         },
         {
-          "picking": "CA1/RET/02148",
-          "proveedor": "Cliente Falabella Fcom, German Ortiz blasquez",
+          "picking": "CA1/RET/02171",
+          "proveedor": "Cliente Shopify, Paulina Donoso",
           "horas": 0.0,
-          "scheduled": "2026-12-29 17:13",
-          "done": "2026-12-29 17:13"
+          "scheduled": "2026-12-30 19:35",
+          "done": "2026-12-30 19:35"
         },
         {
-          "picking": "CA1/RET/02146",
-          "proveedor": "Cliente Mercado Libre, Benedicto Olivos",
+          "picking": "CA1/RET/02169",
+          "proveedor": "Cliente Falabella Fcom, jacqueline Paez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 19:34",
+          "done": "2026-12-30 19:34"
         },
         {
-          "picking": "CA1/RET/02147",
-          "proveedor": "Cliente Falabella Fcom, Marta Carranza Meza",
+          "picking": "CA1/RET/02170",
+          "proveedor": "Cliente Ripley, Cinthia Henriquez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 19:34",
+          "done": "2026-12-30 19:34"
         },
         {
-          "picking": "BFFa/RET/00232",
-          "proveedor": "Cliente Falabella Fcom, Eliana Riffo Rivera",
+          "picking": "CA1/RET/02167",
+          "proveedor": "Cliente Mercado Libre, Cristopher Alexander Cotal Peña",
           "horas": 0.0,
-          "scheduled": "2026-12-29 16:12",
-          "done": "2026-12-29 16:12"
+          "scheduled": "2026-12-30 18:31",
+          "done": "2026-12-30 18:31"
         },
         {
-          "picking": "CA1/RET/02145",
-          "proveedor": "Cliente Falabella Fcom, Loreto Alcaino Villanueva",
+          "picking": "CA1/RET/02168",
+          "proveedor": "Lhotse Store, Pablo Jarufe",
           "horas": 0.0,
-          "scheduled": "2026-12-29 15:12",
-          "done": "2026-12-29 15:12"
+          "scheduled": "2026-12-30 18:31",
+          "done": "2026-12-30 18:31"
         },
         {
-          "picking": "BFFa/RET/00231",
-          "proveedor": "Cliente Falabella Fcom, Nicole Caballero Jorquera",
+          "picking": "CA1/RET/02163",
+          "proveedor": "Cliente Mercado Libre, Farid elías Naduris Castillo",
           "horas": 0.0,
-          "scheduled": "2026-12-29 15:12",
-          "done": "2026-12-29 15:12"
+          "scheduled": "2026-12-30 17:34",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02144",
-          "proveedor": "Cliente Falabella Fcom, macarena satorres Lisperguier",
+          "picking": "CA1/RET/02164",
+          "proveedor": "Cliente Paris, paula henriquez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:13",
-          "done": "2026-12-29 14:13"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02142",
-          "proveedor": "Cliente Falabella Fcom, Jessica Vega Araya",
+          "picking": "CA1/RET/02165",
+          "proveedor": "Cliente Falabella Fcom, Consuelo Rodriguez",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:12",
-          "done": "2026-12-29 14:12"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02143",
-          "proveedor": "Cliente Paris, Teresa Laguna Martin",
+          "picking": "CA1/RET/02166",
+          "proveedor": "Lhotse Store, Diego Castro Moreno",
           "horas": 0.0,
-          "scheduled": "2026-12-29 14:12",
-          "done": "2026-12-29 14:12"
+          "scheduled": "2026-12-30 17:35",
+          "done": "2026-12-30 17:35"
         },
         {
-          "picking": "CA1/RET/02140",
-          "proveedor": "Cliente Ripley, Joan Proboste Muñoz",
+          "picking": "CA1/RET/02162",
+          "proveedor": "Cliente Mercado Libre, Aldo Elvis Barquett Parada",
           "horas": 0.0,
-          "scheduled": "2026-12-29 13:12",
-          "done": "2026-12-29 13:12"
+          "scheduled": "2026-12-30 16:34",
+          "done": "2026-12-30 16:34"
         },
         {
-          "picking": "CA1/RET/02141",
-          "proveedor": "Cliente Mercado Libre, Erwin Aguayo Rodríguez",
+          "picking": "CA1/RET/02159",
+          "proveedor": "Lhotse Store, Constanza Campos",
           "horas": 0.0,
-          "scheduled": "2026-12-29 13:12",
-          "done": "2026-12-29 13:12"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02139",
-          "proveedor": "Cliente Mercado Libre, Andony elías Solís Quichiyao",
+          "picking": "CA1/RET/02160",
+          "proveedor": "Cliente Falabella Fcom, josefina puig",
           "horas": 0.0,
-          "scheduled": "2026-12-29 12:13",
-          "done": "2026-12-29 12:13"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02135",
-          "proveedor": "Cliente Mercado Libre, Gabriela Rodríguez",
+          "picking": "CA1/RET/02161",
+          "proveedor": "Lhotse Store, Leslie Montoya Sandoval",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:08",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:36",
+          "done": "2026-12-30 13:36"
         },
         {
-          "picking": "CA1/RET/02136",
-          "proveedor": "Cliente Mercado Libre, Francisca Javi del Carmen Salazar Oporto",
+          "picking": "CA1/RET/02156",
+          "proveedor": "Cliente Falabella Fcom, ana hidalgo",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         },
         {
-          "picking": "CA1/RET/02137",
-          "proveedor": "Cliente Mercado Libre, Verónica González Jara",
+          "picking": "CA1/RET/02157",
+          "proveedor": "Lhotse Store, Alejandra López Pino",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         },
         {
-          "picking": "CA1/RET/02138",
-          "proveedor": "Cliente Mercado Libre, Tamara lhotelin",
+          "picking": "CA1/RET/02158",
+          "proveedor": "Lhotse Store, Bárbara Navarrete",
           "horas": 0.0,
-          "scheduled": "2026-12-28 19:09",
-          "done": "2026-12-28 19:09"
+          "scheduled": "2026-12-30 13:35",
+          "done": "2026-12-30 13:35"
         }
       ],
       "error": null
