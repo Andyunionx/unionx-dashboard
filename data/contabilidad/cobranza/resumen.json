@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-29T22:56:05.795185",
+  "generado_en": "2026-12-30T03:59:21.469332",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 15090,
-  "total_monto_pendiente_clp": 734796838.0,
+  "total_documentos_pendientes": 14378,
+  "total_monto_pendiente_clp": 711346153.0,
   "monto_por_aging": {
-    "+90 días": 84561713.0,
-    "1-30 días": 434824683.0,
-    "31-60 días": 94037426.0,
-    "61-90 días": 22386292.0,
-    "Vigente": 98986724.0
+    "+90 días": 84876567.0,
+    "1-30 días": 387915111.0,
+    "31-60 días": 125366764.0,
+    "61-90 días": 22515185.0,
+    "Vigente": 90672526.0
   },
   "monto_por_tipo": {
-    "BOLETA": 621691057.0,
+    "BOLETA": 598240372.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 124466597.0
+      "monto": 126201582.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 107022596.0
+      "monto": 81478536.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -50,11 +50,11 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 19723032.0
+      "monto": 19775492.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 18746205.0
+      "monto": 18787145.0
     },
     {
       "partner": "Cliente Shopify",
@@ -66,7 +66,7 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 12328750.0
+      "monto": 12495849.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -74,7 +74,7 @@
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 9144722.0
+      "monto": 9242613.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -97,6 +97,6 @@
       "monto": 5725774.0
     }
   ],
-  "notas_credito_count": 854,
+  "notas_credito_count": 888,
   "pedidos_venta_count": 10000
 }
