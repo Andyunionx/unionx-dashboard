@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-30T03:59:21.469332",
+  "generado_en": "2026-12-30T13:19:24.708119",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 14378,
-  "total_monto_pendiente_clp": 711346153.0,
+  "total_documentos_pendientes": 14171,
+  "total_monto_pendiente_clp": 707065381.0,
   "monto_por_aging": {
-    "+90 días": 84876567.0,
-    "1-30 días": 387915111.0,
-    "31-60 días": 125366764.0,
+    "+90 días": 84861577.0,
+    "1-30 días": 385483018.0,
+    "31-60 días": 123495982.0,
     "61-90 días": 22515185.0,
-    "Vigente": 90672526.0
+    "Vigente": 90709619.0
   },
   "monto_por_tipo": {
-    "BOLETA": 598240372.0,
+    "BOLETA": 593959600.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 126201582.0
+      "monto": 127013582.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 81478536.0
+      "monto": 73627320.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -34,11 +34,11 @@
     },
     {
       "partner": "Cliente Kitchen Center",
-      "monto": 47155576.0
+      "monto": 47671445.0
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45608242.0
+      "monto": 45575272.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -54,7 +54,7 @@
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 18787145.0
+      "monto": 18822115.0
     },
     {
       "partner": "Cliente Shopify",
@@ -74,7 +74,7 @@
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 9242613.0
+      "monto": 9302603.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -86,7 +86,7 @@
     },
     {
       "partner": "Global Reward Solutions",
-      "monto": 7940326.0
+      "monto": 7977419.0
     },
     {
       "partner": "INVERSIONES BAUM LTDA.",
@@ -97,6 +97,6 @@
       "monto": 5725774.0
     }
   ],
-  "notas_credito_count": 888,
+  "notas_credito_count": 891,
   "pedidos_venta_count": 10000
 }
