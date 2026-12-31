@@ -168,7 +168,7 @@ def parsear_pulso(h):
         ventas[vid] = {"venta": vid, "cuenta": cuenta.group(1) if cuenta else "",
                        "razon": d.get("razon social", ""), "rut": d.get("rut", ""), "giro": d.get("giro", ""),
                        "direccion": d.get("direccion", ""), "productos": d.get("productos", ""),
-                       "total": monto(d.get("total"))}
+                       "total": monto(d.get("total pagado") or d.get("total"))}
     return ventas
 
 

@@ -42,9 +42,9 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           if [ -n "${{ github.event.inputs.solo }}" ]; then
-            python agente_factura_ml.py --prod --ejecutar --max 10 --solo "${{ github.event.inputs.solo }}"
+            python agente_factura_ml.py --prod --ejecutar --max 30 --solo "${{ github.event.inputs.solo }}"
           else
-            python agente_factura_ml.py --prod --ejecutar --max 10
+            python agente_factura_ml.py --prod --ejecutar --max 30
           fi
       - uses: actions/upload-artifact@v4
         if: always()
