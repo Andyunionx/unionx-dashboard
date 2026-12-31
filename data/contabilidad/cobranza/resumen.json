@@ -1,28 +1,28 @@
 {
-  "generado_en": "2026-12-30T23:03:26.455532",
+  "generado_en": "2026-12-31T04:08:55.224421",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 14070,
-  "total_monto_pendiente_clp": 700297490.0,
+  "total_documentos_pendientes": 14097,
+  "total_monto_pendiente_clp": 701123397.0,
   "monto_por_aging": {
-    "+90 días": 84861577.0,
-    "1-30 días": 380547280.0,
-    "31-60 días": 123702144.0,
-    "61-90 días": 21965195.0,
-    "Vigente": 89221294.0
+    "+90 días": 84909837.0,
+    "1-30 días": 322559164.0,
+    "31-60 días": 180981073.0,
+    "61-90 días": 24279794.0,
+    "Vigente": 88393529.0
   },
   "monto_por_tipo": {
-    "BOLETA": 587191709.0,
+    "BOLETA": 588017616.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 126964941.0
+      "monto": 127483600.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 74957382.0
+      "monto": 74986252.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -38,7 +38,7 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45805586.0
+      "monto": 45785597.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -50,11 +50,11 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 19848972.0
+      "monto": 19856952.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 19275035.0
+      "monto": 19285015.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -62,7 +62,7 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 15103476.0
+      "monto": 15246947.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -70,7 +70,7 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 9116860.0
+      "monto": 9208831.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
@@ -86,7 +86,7 @@
     },
     {
       "partner": "Cliente Simplit Home",
-      "monto": 7422476.0
+      "monto": 7506619.0
     },
     {
       "partner": "INVERSIONES BAUM LTDA.",
@@ -97,6 +97,6 @@
       "monto": 5725774.0
     }
   ],
-  "notas_credito_count": 912,
+  "notas_credito_count": 911,
   "pedidos_venta_count": 10000
 }
