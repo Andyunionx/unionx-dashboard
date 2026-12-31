@@ -1,28 +1,24 @@
 {
-  "generado_en": "2026-12-31T13:37:44.378480",
+  "generado_en": "2026-12-31T22:55:56.942870",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 14071,
-  "total_monto_pendiente_clp": 700528079.0,
+  "total_documentos_pendientes": 12737,
+  "total_monto_pendiente_clp": 653911778.0,
   "monto_por_aging": {
     "+90 días": 84807377.0,
-    "1-30 días": 322063374.0,
-    "31-60 días": 180853113.0,
+    "1-30 días": 279466218.0,
+    "31-60 días": 178302934.0,
     "61-90 días": 24279794.0,
-    "Vigente": 88524421.0
+    "Vigente": 87055455.0
   },
   "monto_por_tipo": {
-    "BOLETA": 587422298.0,
+    "BOLETA": 540805997.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 123975207.0
-    },
-    {
-      "partner": "Cliente Falabella Fcom",
-      "monto": 75109252.0
+      "monto": 122807953.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -38,7 +34,11 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 45616845.0
+      "monto": 46168465.0
+    },
+    {
+      "partner": "Cliente Falabella Fcom",
+      "monto": 30561091.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -50,11 +50,11 @@
     },
     {
       "partner": "Cliente Walmart",
-      "monto": 19856952.0
+      "monto": 19884922.0
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 19233035.0
+      "monto": 19327975.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -62,7 +62,7 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 15229777.0
+      "monto": 15309767.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
@@ -70,23 +70,19 @@
     },
     {
       "partner": "Lhotse Store",
-      "monto": 9422857.0
+      "monto": 9422434.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
       "monto": 8314198.0
     },
     {
-      "partner": "Global Reward Solutions",
-      "monto": 8260170.0
+      "partner": "Cliente Simplit Home",
+      "monto": 8154553.0
     },
     {
       "partner": "Showtime SpA",
       "monto": 8093626.0
-    },
-    {
-      "partner": "Cliente Simplit Home",
-      "monto": 7647280.0
     },
     {
       "partner": "INVERSIONES BAUM LTDA.",
@@ -95,8 +91,12 @@
     {
       "partner": "WALMART CHILE COM. LTDA",
       "monto": 5725774.0
+    },
+    {
+      "partner": "Comercial ECCSA S A",
+      "monto": 5373204.0
     }
   ],
-  "notas_credito_count": 928,
+  "notas_credito_count": 938,
   "pedidos_venta_count": 10000
 }
