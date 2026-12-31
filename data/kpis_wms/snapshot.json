@@ -1,37 +1,37 @@
 {
-  "generado_en": "2026-12-30T21:06:35.883459",
+  "generado_en": "2026-12-31T10:20:11.395644",
   "mes_actual": "2026-12",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.0378,
-      "total_pickings": 20000,
-      "on_time": 761,
-      "on_time_pct": 0.03805,
-      "in_full": 19985,
-      "in_full_pct": 0.99925,
-      "both": 756,
+      "valor": 0.044476850164053956,
+      "total_pickings": 19201,
+      "on_time": 859,
+      "on_time_pct": 0.044737253268058955,
+      "in_full": 19185,
+      "in_full_pct": 0.999166710067184,
+      "both": 854,
       "error": null
     },
     "otif_b2b_30d": {
-      "valor": 0.037527593818984545,
-      "total_pickings": 453,
+      "valor": 0.038461538461538464,
+      "total_pickings": 442,
       "on_time": 18,
-      "on_time_pct": 0.039735099337748346,
-      "in_full": 446,
-      "in_full_pct": 0.9845474613686535,
+      "on_time_pct": 0.04072398190045249,
+      "in_full": 435,
+      "in_full_pct": 0.9841628959276018,
       "both": 17,
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993468084334289,
-      "ok": 27539,
-      "total": 27557,
+      "valor": 0.9992753623188406,
+      "ok": 24822,
+      "total": 24840,
       "errores": 18,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 1.9298369838872103,
-      "n_recepciones": 1324,
+      "valor": 1.8039222726127488,
+      "n_recepciones": 1323,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.7720997941870388,
+      "valor": 0.7651990561775189,
       "total_so": 20000,
-      "total_con_pickings": 19921,
-      "cumplidos": 15381,
+      "total_con_pickings": 19919,
+      "cumplidos": 15242,
       "parciales": 24,
-      "sin_iniciar": 4516,
+      "sin_iniciar": 4653,
       "error": null
     },
     "oct_30d": {
-      "valor": 31.83191949301137,
-      "n_orders": 19961,
+      "valor": 32.460260911221745,
+      "n_orders": 19483,
       "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 21.109444444444446,
+      "mediana_h": 20.764166666666668,
       "detalle": [
         {
           "so": "S314045",
@@ -351,24 +351,18 @@
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 791,
-      "outgoing": 28965,
-      "internal": 20244,
+      "incoming": 805,
+      "outgoing": 29088,
+      "internal": 20107,
       "total": 50000,
       "error": null
     },
     "top_clientes_otif_30d": {
       "valor": [
         {
-          "cliente": "SOLUCIONES INFORMÁTICAS JATECH LIMITADA",
-          "total": 3,
-          "tarde": 3,
-          "on_time_pct": 0.0
-        },
-        {
           "cliente": "Sawa SPA",
-          "total": 160,
-          "tarde": 160,
+          "total": 152,
+          "tarde": 152,
           "on_time_pct": 0.0
         },
         {
@@ -8783,39 +8777,39 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.0378,
-      "total_pickings": 20000,
-      "on_time": 761,
-      "on_time_pct": 0.03805,
-      "in_full": 19985,
-      "in_full_pct": 0.99925,
-      "both": 756,
+      "valor": 0.044476850164053956,
+      "total_pickings": 19201,
+      "on_time": 859,
+      "on_time_pct": 0.044737253268058955,
+      "in_full": 19185,
+      "in_full_pct": 0.999166710067184,
+      "both": 854,
       "error": null
     },
     "b2b_30d": {
-      "valor": 0.037527593818984545,
-      "total_pickings": 453,
+      "valor": 0.038461538461538464,
+      "total_pickings": 442,
       "on_time": 18,
-      "on_time_pct": 0.039735099337748346,
-      "in_full": 446,
-      "in_full_pct": 0.9845474613686535,
+      "on_time_pct": 0.04072398190045249,
+      "in_full": 435,
+      "in_full_pct": 0.9841628959276018,
       "both": 17,
       "error": null
     }
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993468084334289,
-      "ok": 27539,
-      "total": 27557,
+      "valor": 0.9992753623188406,
+      "ok": 24822,
+      "total": 24840,
       "errores": 18,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 1.9298369838872103,
-      "n_recepciones": 1324,
+      "valor": 1.8039222726127488,
+      "n_recepciones": 1323,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
