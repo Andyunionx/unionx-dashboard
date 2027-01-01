@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-31T20:27:00.819004",
+  "generado_en": "2027-01-01T01:45:18.386457",
   "horizonte_dias": 90,
   "capacidad_posiciones": 1378,
   "capacidad_bodega_m3": 2480.3999999999996,
@@ -14,17 +14,17 @@
     "posiciones_ocupadas_hoy": 517,
     "posiciones_libres_hoy": 861,
     "pct_ocupacion_hoy": 37.5,
-    "m3_stock_calculado": 738.2
+    "m3_stock_calculado": 720.0
   },
   "pico_proyectado": {
-    "fecha": "2026-12-31",
-    "posiciones_ocupadas": 517.0,
-    "pct_ocupacion": 37.5
+    "fecha": "2027-01-01",
+    "posiciones_ocupadas": 508.6,
+    "pct_ocupacion": 36.9
   },
   "minimo_proyectado": {
     "fecha": "2027-03-01",
-    "posiciones_ocupadas": 370.0,
-    "pct_ocupacion": 26.8
+    "posiciones_ocupadas": 372.8,
+    "pct_ocupacion": 27.1
   },
   "primer_critico": null,
   "primer_atencion": null,
@@ -72,18 +72,18 @@
     }
   ],
   "pallets_total_entrantes_horizonte": 59.4,
-  "pallets_total_salientes_horizonte": 147.0,
+  "pallets_total_salientes_horizonte": 144.2,
   "m3_total_entrante_horizonte": 71.3,
-  "m3_total_saliente_horizonte": 176.5,
+  "m3_total_saliente_horizonte": 173.1,
   "salidas_debug": {
     "horizonte_dias": 90,
     "sku_con_vol_odoo": 787,
     "sku_fallback": 3,
     "fallback_vol_m3": 0.00593,
     "demanda_total_unidades_horizonte": 22627.0,
-    "demanda_cumplida_unidades": 13556.0,
-    "demanda_no_cubierta_unidades_total": 9071.0,
-    "pct_demanda_cumplida": 59.9,
+    "demanda_cumplida_unidades": 13222.0,
+    "demanda_no_cubierta_unidades_total": 9405.0,
+    "pct_demanda_cumplida": 58.4,
     "sku_sin_match_stock_count": 43,
     "top_no_cubiertos": [
       {
@@ -93,7 +93,7 @@
       },
       {
         "sku": "67933835121467",
-        "unid_no_cubiertas": 1194.0,
+        "unid_no_cubiertas": 1313.0,
         "sin_match_stock": true
       },
       {
@@ -103,7 +103,7 @@
       },
       {
         "sku": "TCMULTSTY5N1",
-        "unid_no_cubiertas": 349.0,
+        "unid_no_cubiertas": 365.0,
         "sin_match_stock": true
       },
       {
@@ -122,13 +122,28 @@
         "sin_match_stock": true
       },
       {
+        "sku": "LHMOMAK-BK",
+        "unid_no_cubiertas": 176.0,
+        "sin_match_stock": true
+      },
+      {
         "sku": "LHSWVIBCR",
-        "unid_no_cubiertas": 166.0,
+        "unid_no_cubiertas": 168.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "LVTECMCC-BK",
+        "unid_no_cubiertas": 163.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "1660857800718",
+        "unid_no_cubiertas": 162.0,
         "sin_match_stock": true
       },
       {
         "sku": "LVTEL-80",
-        "unid_no_cubiertas": 159.0,
+        "unid_no_cubiertas": 160.0,
         "sin_match_stock": true
       },
       {
@@ -137,23 +152,13 @@
         "sin_match_stock": true
       },
       {
-        "sku": "1660857800718",
-        "unid_no_cubiertas": 153.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LHMOMAK-BK",
-        "unid_no_cubiertas": 151.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "LVTECMCC-BK",
+        "sku": "1629726159155",
         "unid_no_cubiertas": 144.0,
         "sin_match_stock": true
       },
       {
-        "sku": "1629726159155",
-        "unid_no_cubiertas": 143.0,
+        "sku": "LHSWVIBBK",
+        "unid_no_cubiertas": 133.0,
         "sin_match_stock": true
       },
       {
@@ -162,8 +167,13 @@
         "sin_match_stock": true
       },
       {
-        "sku": "LHSWVIBBK",
-        "unid_no_cubiertas": 122.0,
+        "sku": "1652825295706",
+        "unid_no_cubiertas": 129.0,
+        "sin_match_stock": true
+      },
+      {
+        "sku": "XRCOOLPORT-GR",
+        "unid_no_cubiertas": 125.0,
         "sin_match_stock": true
       },
       {
@@ -172,18 +182,8 @@
         "sin_match_stock": true
       },
       {
-        "sku": "XRCOOLPORT-GR",
-        "unid_no_cubiertas": 109.0,
-        "sin_match_stock": true
-      },
-      {
-        "sku": "1652825295706",
-        "unid_no_cubiertas": 108.0,
-        "sin_match_stock": true
-      },
-      {
         "sku": "1650302269777",
-        "unid_no_cubiertas": 107.0,
+        "unid_no_cubiertas": 112.0,
         "sin_match_stock": true
       }
     ],
