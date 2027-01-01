@@ -1,15 +1,15 @@
 {
-  "generado_en": "2026-12-31T21:14:30.278636",
-  "mes_actual": "2026-12",
+  "generado_en": "2027-01-01T10:46:59.577865",
+  "mes_actual": "2027-01",
   "kpis": {
     "otif_b2c_30d": {
-      "valor": 0.03405,
+      "valor": 0.0321,
       "total_pickings": 20000,
-      "on_time": 686,
-      "on_time_pct": 0.0343,
+      "on_time": 647,
+      "on_time_pct": 0.03235,
       "in_full": 19985,
       "in_full_pct": 0.99925,
-      "both": 681,
+      "both": 642,
       "error": null
     },
     "otif_b2b_30d": {
@@ -23,15 +23,15 @@
       "error": null
     },
     "pick_accuracy_30d": {
-      "valor": 0.9993396918561995,
-      "ok": 27242,
-      "total": 27260,
+      "valor": 0.9993582430119795,
+      "ok": 28030,
+      "total": 28048,
       "errores": 18,
       "error": null
     },
     "tiempo_recepcion_90d": {
-      "valor": 1.7863789088489688,
-      "n_recepciones": 1336,
+      "valor": 1.7951201822590086,
+      "n_recepciones": 1329,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
@@ -179,20 +179,20 @@
       "error": null
     },
     "ofr_30d": {
-      "valor": 0.8696023297850974,
+      "valor": 0.9503364467208999,
       "total_so": 20000,
-      "total_con_pickings": 19916,
-      "cumplidos": 17319,
+      "total_con_pickings": 19914,
+      "cumplidos": 18925,
       "parciales": 25,
-      "sin_iniciar": 2572,
+      "sin_iniciar": 964,
       "error": null
     },
     "oct_30d": {
-      "valor": 60.74367465049857,
-      "n_orders": 19957,
+      "valor": 66.65723736665107,
+      "n_orders": 19956,
       "min_h": 0.0044444444444444444,
       "max_h": 666.1969444444444,
-      "mediana_h": 23.28361111111111,
+      "mediana_h": 24.781111111111112,
       "detalle": [
         {
           "so": "S314045",
@@ -346,14 +346,14 @@
       "error": "RuntimeError: Error después de 10 intentos en stock.move.search_read: <Fault 1: 'Traceback (most recent call last):\\n  File \"/home/odo"
     },
     "lineas_mes_actual": {
-      "lineas": 27260,
-      "mes": "2026-12",
+      "lineas": 0,
+      "mes": "2027-01",
       "error": null
     },
     "volumen_movs_90d": {
-      "incoming": 805,
-      "outgoing": 29089,
-      "internal": 20106,
+      "incoming": 799,
+      "outgoing": 29072,
+      "internal": 20129,
       "total": 50000,
       "error": null
     },
@@ -3654,7 +3654,7 @@
         {
           "CURIER": "BLUEXPRESS",
           "n_pedidos": 1083,
-          "ns_courier_pct": 86.4,
+          "ns_courier_pct": 86.3,
           "ns_empresa_pct": 97.0,
           "otif_total_pct": 83.7
         },
@@ -4645,9 +4645,9 @@
         "emp_ok": 8663,
         "cou_ok": 7843,
         "tot_ok": 7406,
-        "n_med_cou": 9163,
+        "n_med_cou": 9164,
         "otif_empresa": 0.9461555264307557,
-        "otif_courier": 0.8559423769507803,
+        "otif_courier": 0.8558489742470536,
         "otif_total": 0.808868501529052,
         "otif_empresa_pct": 94.6,
         "otif_courier_pct": 85.6,
@@ -8783,13 +8783,13 @@
   },
   "otif_ventanas": {
     "b2c_30d": {
-      "valor": 0.03405,
+      "valor": 0.0321,
       "total_pickings": 20000,
-      "on_time": 686,
-      "on_time_pct": 0.0343,
+      "on_time": 647,
+      "on_time_pct": 0.03235,
       "in_full": 19985,
       "in_full_pct": 0.99925,
-      "both": 681,
+      "both": 642,
       "error": null
     },
     "b2b_30d": {
@@ -8805,17 +8805,17 @@
   },
   "pick_ventanas": {
     "30d": {
-      "valor": 0.9993396918561995,
-      "ok": 27242,
-      "total": 27260,
+      "valor": 0.9993582430119795,
+      "ok": 28030,
+      "total": 28048,
       "errores": 18,
       "error": null
     }
   },
   "recepcion_ventanas": {
     "90d": {
-      "valor": 1.7863789088489688,
-      "n_recepciones": 1336,
+      "valor": 1.7951201822590086,
+      "n_recepciones": 1329,
       "min": -44.173611111111114,
       "max": 652.3113888888889,
       "detalle": [
