@@ -1,24 +1,24 @@
 {
-  "generado_en": "2026-12-31T22:55:56.942870",
+  "generado_en": "2027-01-01T04:26:36.339461",
   "ventana_dias": 365,
   "fuente": "https://unionxb2b.odoo.com (bmya-innovatek-sh-prd-6981800)",
-  "total_documentos_pendientes": 12737,
-  "total_monto_pendiente_clp": 653911778.0,
+  "total_documentos_pendientes": 12747,
+  "total_monto_pendiente_clp": 654556683.0,
   "monto_por_aging": {
-    "+90 días": 84807377.0,
-    "1-30 días": 279466218.0,
-    "31-60 días": 178302934.0,
-    "61-90 días": 24279794.0,
-    "Vigente": 87055455.0
+    "+90 días": 85332479.0,
+    "1-30 días": 275680293.0,
+    "31-60 días": 182804301.0,
+    "61-90 días": 23715721.0,
+    "Vigente": 87023889.0
   },
   "monto_por_tipo": {
-    "BOLETA": 540805997.0,
+    "BOLETA": 541450902.0,
     "FACTURA": 113105781.0
   },
   "top_20_deudores": [
     {
       "partner": "Cliente Mercado Libre",
-      "monto": 122807953.0
+      "monto": 120307059.0
     },
     {
       "partner": "Mercadolibre Chile Limitada",
@@ -34,11 +34,11 @@
     },
     {
       "partner": "Cliente Paris",
-      "monto": 46168465.0
+      "monto": 46177455.0
     },
     {
       "partner": "Cliente Falabella Fcom",
-      "monto": 30561091.0
+      "monto": 30540100.0
     },
     {
       "partner": "FALABELLA.COM",
@@ -54,7 +54,7 @@
     },
     {
       "partner": "Cliente Ripley",
-      "monto": 19327975.0
+      "monto": 19349955.0
     },
     {
       "partner": "Walmart Serv. Generales Ltda.",
@@ -62,23 +62,23 @@
     },
     {
       "partner": "Cliente Shopify",
-      "monto": 15309767.0
+      "monto": 15472005.0
     },
     {
       "partner": "Celmedia Fidelizacion SPA",
-      "monto": 10214170.0
+      "monto": 10263162.0
     },
     {
       "partner": "Lhotse Store",
-      "monto": 9422434.0
+      "monto": 9448676.0
+    },
+    {
+      "partner": "Cliente Simplit Home",
+      "monto": 8361153.0
     },
     {
       "partner": "JOSE RIVERO LLAMAZALES Y COMPANIA LIMITADA",
       "monto": 8314198.0
-    },
-    {
-      "partner": "Cliente Simplit Home",
-      "monto": 8154553.0
     },
     {
       "partner": "Showtime SpA",
@@ -97,6 +97,6 @@
       "monto": 5373204.0
     }
   ],
-  "notas_credito_count": 938,
+  "notas_credito_count": 939,
   "pedidos_venta_count": 10000
 }
