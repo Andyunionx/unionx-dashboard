@@ -3546,7 +3546,7 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-11-17 20:16:59Z",
-    "ts_actualizado": "2026-12-31 19:18:20Z",
+    "ts_actualizado": "2027-01-01 19:16:47Z",
     "log": [
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-B Dinasty SZ 40HQ.xlsx · descargado",
       "2026-11-17 20:17:00Z · PI detectado: 26TP1116PI-A Innovatek SZ 40HQ .xlsx · descargado",
@@ -3658,7 +3658,10 @@
       "2026-12-30 18:55:14Z · PO NO creada: sin líneas resolubles",
       "2026-12-31 19:18:12Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
       "2026-12-31 19:18:13Z · correo ya enviado con estos pendientes → no re-envío",
-      "2026-12-31 19:18:20Z · PO NO creada: sin líneas resolubles"
+      "2026-12-31 19:18:20Z · PO NO creada: sin líneas resolubles",
+      "2027-01-01 19:16:42Z · costeado · 8 prod · sobrecosto 180.0% · internado 14,469,406 CLP · SKU por crear: 0 · sin SKU: 8",
+      "2027-01-01 19:16:42Z · correo ya enviado con estos pendientes → no re-envío",
+      "2027-01-01 19:16:47Z · PO NO creada: sin líneas resolubles"
     ],
     "productos_sin_sku": [
       "PJ-1200W",
@@ -3901,13 +3904,14 @@
     "po_id": null,
     "po_name": null,
     "ts_creado": "2026-12-28 21:51:34Z",
-    "ts_actualizado": "2026-12-31 19:17:55Z",
+    "ts_actualizado": "2027-01-01 19:16:28Z",
     "log": [
       "2026-12-28 21:51:35Z · PL detectado: 26TP1225PI PL.xlsx · descargado",
       "2026-12-30 18:54:46Z · PI detectado: 26TP1225PI AIR.xlsx · descargado",
       "2026-12-30 18:54:46Z · fase 1 (ESPERANDO_DOCS) → 2 (ESPERANDO_FLETE) PI+PL completos (PI elegido: 26TP1225PI AIR.xlsx) → esperando flete Seimex",
       "2026-12-30 18:54:49Z · aún no aparece en Seimex (busqué PI1225 / 1225PI) → reintenta mañana",
-      "2026-12-31 19:17:55Z · aún no aparece en Seimex (busqué PI1225 / 1225PI) → reintenta mañana"
+      "2026-12-31 19:17:55Z · aún no aparece en Seimex (busqué PI1225 / 1225PI) → reintenta mañana",
+      "2027-01-01 19:16:28Z · aún no aparece en Seimex (busqué PI1225 / 1225PI) → reintenta mañana"
     ]
   }
 }
