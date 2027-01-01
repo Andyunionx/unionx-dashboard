@@ -1,5 +1,5 @@
 {
-  "generado_en": "2027-01-01T14:35:09.751244",
+  "generado_en": "2027-01-01T21:36:45.881475",
   "total_skus": 1762,
   "total_quants": 4285,
   "total_locations": 1439,
@@ -8,9 +8,9 @@
     "valor_total": 884261389.63,
     "unidades_total": 141729.0,
     "costo_promedio_sku": 501850.96,
-    "n_quiebre_critico": 154,
-    "n_bajo": 179,
-    "n_optimo": 107,
+    "n_quiebre_critico": 155,
+    "n_bajo": 180,
+    "n_optimo": 105,
     "n_sobrestock": 216,
     "n_sin_venta": 1106,
     "rot_30d_promedio": 1.61,
@@ -8303,15 +8303,15 @@
     },
     {
       "Categoria": "BAJO",
-      "SKUs": 179
+      "SKUs": 180
     },
     {
       "Categoria": "CRITICO",
-      "SKUs": 154
+      "SKUs": 155
     },
     {
       "Categoria": "OPTIMO",
-      "SKUs": 107
+      "SKUs": 105
     }
   ],
   "valor_bodega": [
