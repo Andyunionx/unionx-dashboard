@@ -1,5 +1,5 @@
 {
-  "generado_en": "2027-01-01T21:36:45.881475",
+  "generado_en": "2027-01-02T04:59:32.664422",
   "total_skus": 1762,
   "total_quants": 4285,
   "total_locations": 1439,
@@ -8,13 +8,13 @@
     "valor_total": 884261389.63,
     "unidades_total": 141729.0,
     "costo_promedio_sku": 501850.96,
-    "n_quiebre_critico": 155,
+    "n_quiebre_critico": 147,
     "n_bajo": 180,
-    "n_optimo": 105,
-    "n_sobrestock": 216,
-    "n_sin_venta": 1106,
-    "rot_30d_promedio": 1.61,
-    "rot_90d_promedio": 4.94
+    "n_optimo": 108,
+    "n_sobrestock": 218,
+    "n_sin_venta": 1109,
+    "rot_30d_promedio": 1.55,
+    "rot_90d_promedio": 4.9
   },
   "ocupacion": {
     "positions": [
@@ -8295,11 +8295,11 @@
   "semaforo": [
     {
       "Categoria": "SIN VENTA",
-      "SKUs": 1106
+      "SKUs": 1109
     },
     {
       "Categoria": "SOBRESTOCK",
-      "SKUs": 216
+      "SKUs": 218
     },
     {
       "Categoria": "BAJO",
@@ -8307,11 +8307,11 @@
     },
     {
       "Categoria": "CRITICO",
-      "SKUs": 155
+      "SKUs": 147
     },
     {
       "Categoria": "OPTIMO",
-      "SKUs": 105
+      "SKUs": 108
     }
   ],
   "valor_bodega": [
